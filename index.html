@@ -3,118 +3,113 @@
 <head>
 <meta charset="utf-8">
 <title>Henrique Silva</title>
-<meta name="description" content="Henrique Silva: da bancada aos dados. Explore meu currículo em um gráfico interativo ou consulte em SQL.">
+<meta name="description" content="Henrique Silva: infraestrutura, automação e dados. Derrube um servidor, teste um modelo e consulte meu currículo em SQL.">
 <meta property="og:title" content="Henrique Silva, infraestrutura, automação e dados">
-<meta property="og:description" content="Explore meu currículo em um gráfico interativo ou consulte em SQL.">
+<meta property="og:description" content="Derrube um servidor, teste um modelo e consulte meu currículo em SQL.">
 <meta property="og:url" content="https://86henriquesilva.github.io">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
-<header class="hero">
-  <nav aria-label="Seções"><b>Henrique Silva</b><a href="#historia">História</a><a href="#sql">Consulta SQL</a><a href="#projetos">Projetos</a><a href="#tecnologias">Tecnologias</a><a href="#trajetoria">Trajetória</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
-  <div class="top">
-    <h1>Em busca de conhecimento e crescimento constante</h1>
-    <div><p>Sou Henrique Silva, de Pernambuco. Comecei na bancada em 2008. Hoje construo servidores, automações e bases de dados. Cada ponto abaixo é uma formação minha.</p>
-    <div class="row"><a class="btn" href="#sql">Consultar em SQL</a><a class="btn o" href="#projetos">Ver projetos</a></div></div>
+<nav class="menu" aria-label="Seções"><b>Henrique Silva</b><a href="#quem">Quem sou</a><a href="#projetos">Projetos</a><a href="#churn">Modelo</a><a href="#margem">Margem</a><a href="#sql">SQL</a><a href="#tecnologias">Tecnologias</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+
+<header class="palco">
+  <div class="fundo"><canvas id="palco" role="img" aria-label="Cada ponto é uma formação de Henrique. Os pontos formam o nome dele e depois a linha do tempo da carreira."></canvas><p id="agora" aria-live="polite">Cada ponto é uma formação. Passe o mouse ou toque.</p></div>
+  <div class="passos">
+    <section class="passo abre"><div><h1>Em busca de conhecimento e crescimento constante</h1><p>Meu nome aí em cima é feito das minhas formações. Eu construo servidores, automações e bases de dados. Role para ver como cheguei aqui.</p></div></section>
+    <section class="passo"><div><h2>2008. Começo na bancada</h2><p>Consertando computadores, aprendi a descobrir por que as coisas param de funcionar. O técnico em Informática veio com 1.130 horas de hardware, eletrônica e redes.</p></div></section>
+    <section class="passo"><div><h2>2010. Hospital, obra e conta própria</h2><p>Fui analista no Instituto de Olhos do Recife, cuidei da TI de uma construtora e atendi clientes como consultor. Sempre perto de quem dependia do sistema no ar.</p></div></section>
+    <section class="passo"><div><h2>2022. Volto a estudar e não paro</h2><p>Decidi fazer minha primeira faculdade e mudar de direção. Java, front-end, Linux, Docker e nuvem, muitas vezes no mesmo mês.</p></div></section>
+    <section class="passo"><div><h2>2024. Os dados viram o centro</h2><p>Google Data Analytics, 240 horas de visão computacional e a volta à TI de um hospital, onde estou hoje. Escolha uma área:</p><div class="chips" id="areas" role="group" aria-label="Destacar área"></div></div></section>
+    <section class="passo"><div><h2>2026. Quatro diplomas, e sigo</h2><p>São 5.130 horas de sala. Agora curso Ciência da Computação e coloco sistemas próprios em operação. Os próximos, você pode testar aqui.</p><a class="btn" href="#quem">Conhecer quem fez</a></div></section>
   </div>
-  <div class="sky"><svg id="ceu" role="img" aria-label="Formações de 2007 a 2026. Cada círculo é uma formação e o tamanho representa as horas."></svg></div>
-  <div class="panel"><div class="row" id="filtros" role="group" aria-label="Filtrar por área"></div><p class="now" id="agora" aria-live="polite">Toque em um ponto ou escolha uma área.</p></div>
 </header>
+
 <main>
-<section class="band" id="historia"><div class="in story">
-  <h2>Do conserto de computadores aos dados</h2>
-  <div>
-    <p class="big">Minha escola foi a bancada. Antes de analisar dados, aprendi a descobrir por que as coisas param de funcionar.</p>
-    <p>Passei pela assistência técnica, por um hospital, por uma construtora e pela consultoria, sempre perto de quem dependia do sistema no ar. No caminho, o Linux e o software livre viraram paixão.</p>
-    <p>Depois de anos no suporte, decidi fazer minha primeira faculdade e mudar de direção. Me formei em Análise e Desenvolvimento de Sistemas, concluí o certificado de análise de dados do Google e hoje curso Ciência da Computação.</p>
-    <p>O que me move é pensar, criar e entender. Procuro um lugar onde eu possa transformar dados em decisão, com a base de quem já sustentou a operação por trás deles.</p>
-  </div>
+<section class="band eu" id="quem"><div class="in duo"><canvas id="retrato" role="img" aria-label="Retrato de Henrique, de óculos, blazer e gravata"></canvas>
+  <div><h2>Prazer, Henrique.</h2><p class="nome">Edson Henrique Ferreira da Silva</p>
+    <p>Sou de Pernambuco e trabalho com tecnologia desde 2008. Gosto do que me faz pensar e criar, e acredito em software livre e em compartilhar o que se aprende.</p>
+    <p>Procuro um lugar onde eu possa juntar as três coisas que sei fazer: manter servidores de pé, automatizar o que é repetitivo e transformar dados em decisão.</p>
+    <a class="btn" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn azul" href="https://github.com/86HenriqueSilva">GitHub</a></div></div></section>
+
+<section class="band noite" id="projetos"><div class="in"><h2>Três sistemas que construí e mantenho</h2><div class="vitrine">
+  <a href="dulce.html"><img src="imagens/dulce-grande.jpg" width="900" height="900" alt=""><b>D.U.L.C.E.</b><span>Estatística de loterias, do sorteio ao relatório, com cada palpite auditado.</span><u>Ver o projeto</u></a>
+  <a href="aton.html"><i class="sol-aton" aria-hidden="true"></i><b>Aton</b><span>O servidor de raspagem que ficou três dias desligado e recuperou tudo sozinho.</span><u>Ver o projeto</u></a>
+  <a href="nvcups.html"><i class="folhas" aria-hidden="true"></i><b>nvCUPS</b><span>Impressão com auditoria em um hospital. Tem um painel para você mexer.</span><u>Ver o projeto</u></a>
+</div></div></section>
+
+<section class="band sol" id="coleta"><div class="in duo">
+  <div><h2>Derrube a internet. A base se recupera.</h2>
+    <p>O D.U.L.C.E. é meu projeto de vida: uma plataforma de dados da Loteria Federal. Um servidor Ubuntu coleta três loterias sozinho, e uma auditoria diária procura e corrige o que faltou.</p>
+    <p>Sorteios são aleatórios. O valor está na engenharia: dados completos e prontos para análise com Python, TensorFlow e Keras.</p>
+    <button class="btn escuro" id="derrubar" aria-pressed="false">Derrubar a internet</button><a class="btn azul" href="dulce.html">Conhecer o D.U.L.C.E.</a>
+    <p class="nota">Simulação do funcionamento. Site público do projeto em breve.</p></div>
+  <div class="maquina"><div class="placar"><img src="imagens/dulce.jpg" width="104" height="119" alt="Logo do projeto DULCE: um cérebro feito de circuitos com um olho no centro"><p><b id="gravados">0</b>gravados</p><p><b id="lacunas">0</b>lacunas</p><p><b id="corrigidos">0</b>corrigidos</p></div><div id="quadro" aria-hidden="true"></div><ol id="log" aria-label="Registro do coletor"></ol></div>
 </div></section>
 
-<section class="band sql" id="sql"><div class="in">
-  <h2>Meu currículo é um banco de dados. Pergunte.</h2>
-  <p class="lead">Este console roda SQLite de verdade, dentro do seu navegador. Escolha uma pergunta ou escreva sua própria consulta.</p>
-  <div class="lab">
-    <div>
-      <label for="consulta">Consulta SQL</label>
-      <textarea id="consulta" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-      <button class="btn" id="rodar">Executar</button>
-      <div id="perguntas" style="margin-top:18px"></div>
-      <details><summary>Tabelas disponíveis</summary><p><code>formacoes</code> (titulo, instituicao, area, tipo, data, ano, horas)</p><p><code>projetos</code> (nome, problema, tecnologias, situacao)</p><p><code>experiencias</code> (periodo, onde, papel, entrega)</p></details>
-    </div>
-    <div><div class="out" id="saida" tabindex="0" aria-label="Resultado da consulta"></div><p class="msg" id="msg" aria-live="polite"></p></div>
-  </div>
+<section class="band noite" id="desastre"><div class="in">
+  <div class="cab"><h2>Desligue o servidor. O hospital continua imprimindo.</h2><div><p>Reconstruí do zero o servidor de impressão de um ambiente hospitalar, o nvCUPS. Ele conta páginas por impressora, setor e usuário, para reduzir papel.</p><p>O plano de recuperação foi testado ao vivo: desliguei o principal, e uma réplica assumiu o endereço e a impressão.</p></div></div>
+  <canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas>
+  <div class="barra"><button class="btn" id="desligar">Desligar o principal</button><p id="aviso" aria-live="polite">Tudo normal.</p><p><b id="paginas">0</b> folhas impressas</p></div>
+  <p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente. <a href="nvcups.html">Abrir o painel de demonstração</a></p>
 </div></section>
 
-<section class="band" id="projetos"><div class="in">
-  <h2>Projetos que nasceram de problemas reais</h2>
-  <article class="churn">
-    <div><h3 class="n">Quem vai cancelar?</h3>
-      <p>Modelo que aponta quais clientes de uma operadora estão prestes a sair, feito no desafio Telecom X, do programa Oracle Next Education com a Alura.</p>
-      <p>Tratei os dados, balanceei as classes com SMOTE e comparei Random Forest com regressão logística. Escolhi pelo recall: o modelo encontra cerca de 70% dos clientes que realmente cancelam.</p>
-      <p class="tec">Python, Pandas, Scikit-learn, Seaborn</p>
-      <div class="row"><a class="btn" href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Ver o modelo</a><a class="btn" href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Ver a análise</a></div></div>
-    <div class="duel" role="img" aria-label="Taxa de cancelamento: 25,7% entre todos os clientes e 71,2% nos 10% de maior risco"><p>Taxa de cancelamento</p><div style="--v:25.7%"><span class="n">25,7%</span>Todos os clientes</div><div class="hit" style="--v:71.2%"><span class="n">71,2%</span>Os 10% que o modelo aponta</div></div>
-  </article>
-  <article class="main">
-    <h3 class="n">D.U.L.C.E.</h3>
-    <div class="txt"><p>Meu projeto de vida: uma plataforma de análise estatística dos resultados da Loteria Federal, da coleta ao estudo com modelos em TensorFlow e Keras.</p><p>Sorteios são aleatórios, e o projeto parte disso. O valor está na engenharia: dados completos, auditados e prontos para análise, sem intervenção manual.</p></div>
-    <ol class="pipe"><li><b>Coleta</b>Três loterias, com timers do systemd em Ubuntu Server</li><li><b>Banco</b>SQLite em modo WAL, com milhares de concursos</li><li><b>Auditoria</b>Rotina diária que encontra e corrige lacunas</li><li><b>Proteção</b>Backup em dois locais, imagem do servidor e deploy por Git</li><li><b>Análise</b>Estatística e modelos em Python</li></ol>
-    <p class="st">Site público em breve</p>
-  </article>
-  <article class="fat" id="faturamento">
-    <div class="txt2"><h3 class="n">O relatório que se arruma sozinho</h3><div><p>No estágio no Gruner, grupo de neurocirurgia, automatizei em dupla o tratamento do relatório de faturamento. O script padroniza os itens e define quem cobra. Nesta versão refeita, a identidade do paciente também fica protegida por um código sem volta.</p><p class="tec">Python, Pandas, regras de negócio, LGPD</p></div></div>
-    <div class="ad"><figure><figcaption>Antes: nomes à vista, itens sem padrão</figcaption><div class="scroll"><table><thead><tr><th>Paciente</th><th>Idade</th><th>Convênio</th><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Ana Exemplo</td><td>27</td><td>Particular</td><td>consulta 01</td><td>300</td></tr><tr><td>Bruno Modelo</td><td>53</td><td>Azul - Parceira</td><td>CONSULTA A1</td><td>115</td></tr><tr><td>Carla Amostra</td><td>71</td><td>Convênio Sol</td><td>consulta 03</td><td>100</td></tr><tr><td>Ana Exemplo</td><td>27</td><td>Particular</td><td>Exame</td><td>180</td></tr><tr><td>Davi Teste</td><td>41</td><td>Convênio Lua</td><td>Consulta 02</td><td>115</td></tr></tbody></table></div></figure><figure class="ok"><figcaption>Depois: pronto para analisar</figcaption><div class="scroll"><table><thead><tr><th>Paciente</th><th>Idade</th><th>Convênio</th><th>Item</th><th>Valor</th><th>Cobrança</th></tr></thead><tbody><tr><td>P-df0616dd</td><td>18 a 39</td><td>Particular</td><td>Consulta</td><td>300</td><td>Clínica</td></tr><tr><td>P-4141ff5e</td><td>40 a 59</td><td>Azul - Parceira</td><td>Consulta</td><td>115</td><td>Parceira</td></tr><tr><td>P-83e58b5d</td><td>60 ou mais</td><td>Convênio Sol</td><td>Consulta</td><td>100</td><td>Cooperativa</td></tr><tr><td>P-df0616dd</td><td>18 a 39</td><td>Particular</td><td>Exame</td><td>180</td><td>Clínica</td></tr><tr><td>P-0af88012</td><td>40 a 59</td><td>Convênio Lua</td><td>Consulta</td><td>115</td><td>Cooperativa</td></tr></tbody></table></div></figure></div>
-    <p class="tec">Demonstração refeita com dados fictícios. Nenhuma pessoa ou convênio é real.</p>
-  </article>
-  <div class="three">
-    <article><h3>nvCUPS, gestão de impressão</h3><p>Servidor de impressão que reconstruí do zero para um ambiente hospitalar. Conta páginas por impressora, setor e usuário em um painel web, para reduzir papel e desperdício.</p><p>O plano de recuperação foi provado ao vivo: uma réplica assumiu a impressão no lugar do servidor principal.</p><p class="tec">Ubuntu Server, CUPS, containers, Python, HTML</p></article>
-    <article><h3>Automação de chamados</h3><p>Rotina que abre, responde e fecha ordens de serviço de inspeção no GLPI. Transforma uma tarefa repetitiva em um processo padronizado.</p><p>Também criei o agendador que toca os avisos sonoros do hospital, com registro de cada execução.</p><p class="tec">Python, Selenium, PowerShell</p></article>
-    <article><h3>Laboratório de servidores</h3><p>Infraestrutura própria em casa, com virtualização, acesso remoto por VPN e backup cifrado. É onde testo antes de levar para a produção.</p><p class="tec">Proxmox, Linux, VPN, SSH</p></article>
-  </div>
+<section class="band" id="churn"><div class="in">
+  <div class="cab"><h2>Para quantos clientes você ligaria?</h2><div><p>Cada quadrado é um cliente da base de teste, do maior para o menor risco segundo meu modelo. Os vermelhos cancelaram de verdade. Arraste e veja quantos você encontraria.</p></div></div>
+  <canvas id="clientes" role="img" aria-label="1.454 clientes ordenados por risco"></canvas>
+  <label for="quantos">Clientes contatados</label><input type="range" id="quantos" min="1" max="100" value="10">
+  <div class="conta"><p class="frase">Ligando para <b id="contatos">145</b> clientes, você fala com <b class="verm" id="achados">103</b> que iam cancelar. Taxa de acerto: <b id="taxa">71%</b>.</p>
+    <div class="barras"><p>Com o modelo</p><i><s id="barraModelo"></s></i><p>Ligando ao acaso: <span id="acaso">37</span></p><i><s id="barraAcaso" class="cinza"></s></i></div></div>
+  <p class="nota">Projeto do programa Oracle Next Education com a Alura, sobre uma empresa fictícia. Random Forest com SMOTE, em Python. <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Ver o modelo</a> · <a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Ver a análise</a></p>
 </div></section>
 
-<section class="band stack" id="tecnologias"><div class="in">
-  <h2>Tecnologias, com a prova ao lado</h2>
-  <p class="lead">Onde usei cada uma e quantas formações do meu acervo tratam do assunto. O número é calculado na hora, a partir da mesma base do console.</p>
-  <ul id="stack"></ul>
+<section class="band azulao" id="margem"><div class="in">
+  <div class="cab"><h2>Por que o lucro encolheu? Descubra mexendo.</h2><div><p>Quando a margem cai, cada área culpa uma coisa. Esta conta separa quanto cada causa pesou, sem sobrar nem faltar.</p><p>Usei a técnica em um desafio recente de análise de dados, da base bruta ao painel. Como aquele material é confidencial, aqui está uma padaria inventada.</p></div></div>
+  <div class="mesa"><div class="ajustes">
+    <label for="c-mix">Clientes trocaram pão por bolo <b id="v-mix"></b></label><input type="range" id="c-mix" min="0" max="30" value="15">
+    <label for="c-preco">Reajuste de preço <b id="v-preco"></b></label><input type="range" id="c-preco" min="0" max="15" value="6">
+    <label for="c-desconto">Descontos dados <b id="v-desconto"></b></label><input type="range" id="c-desconto" min="0" max="15" value="5">
+    <label for="c-custo">Alta da farinha <b id="v-custo"></b></label><input type="range" id="c-custo" min="0" max="20" value="8"></div>
+  <div><div id="ponte" aria-hidden="true"></div><p id="leitura" aria-live="polite"></p></div></div>
 </div></section>
 
-<section class="band path" id="trajetoria"><div class="in">
-  <h2>Cada etapa abriu a próxima</h2>
-  <ol>
-    <li><span class="n">2009</span><div><h3>Técnico em Informática</h3><p>Hardware, eletrônica e redes na ECPIE (Leiaut), no Recife, com estágio supervisionado. Trabalho em assistência técnica.</p></div></li>
-    <li><span class="n">2010 a 2013</span><div><h3>Analista de sistemas no IOR, hospital no Recife</h3><p>No Instituto de Olhos do Recife, cuidei de sistemas de saúde e validei guias e cobranças em XML nos padrões TISS e TUSS. Foi meu primeiro trabalho com dados de negócio.</p></div></li>
-    <li><span class="n">2013 a 2016</span><div><h3>Analista de TI na Ponto Forte, construtora, filial Recife</h3><p>Servidores Windows e Linux, suporte a ERP e gestão de ativos. Implantei um firewall open source com pfSense: VPN, balanceamento de carga e monitoramento de tráfego. A empresa registrou o resultado em carta de reconhecimento.</p></div></li>
-    <li><span class="n">2017 a 2023</span><div><h3>Consultor de tecnologia autônomo, H. Info</h3><p>Trabalhei por conta própria. Servidores, redes e integração de soluções para clientes, com Windows, Linux, AWS e Docker, além de treinamento de equipes.</p></div></li>
-    <li><span class="n">2022 e 2023</span><div><h3>A volta aos estudos</h3><p>716 horas de programação em Java e front-end. No estágio no Gruner, grupo de neurocirurgia, automatizei em dupla o tratamento dos relatórios de faturamento com Python e Pandas.</p></div></li>
-    <li><span class="n">2024</span><div><h3>A virada para dados</h3><p>Google Data Analytics e 240 horas de inteligência artificial aplicada à visão computacional. Em novembro, entrei na TI de um hospital em Pernambuco, onde estou hoje.</p></div></li>
-    <li><span class="n">2025 e 2026</span><div><h3>Formação e entrega andando juntas</h3><p>Três diplomas, certificação Oracle Cloud e sistemas próprios em operação, enquanto curso Ciência da Computação.</p></div></li>
-  </ol>
+<section class="band tinta" id="relatorio"><div class="in">
+  <div class="cab"><h2>O relatório que se arruma sozinho</h2><div><p>No estágio no Gruner, grupo de neurocirurgia, automatizei em dupla o tratamento do faturamento com Python e Pandas. Nesta versão refeita, o paciente vira um código sem volta.</p><button class="btn azul" id="proteger">Rodar o script</button></div></div>
+  <div class="scroll"><table><thead><tr><th>Paciente</th><th>Idade</th><th>Convênio</th><th>Item</th><th>Valor</th><th>Cobrança</th></tr></thead><tbody id="linhas"></tbody></table></div>
+  <p class="nota">Dados fictícios. Nenhuma pessoa ou convênio é real.</p>
 </div></section>
 
-<section class="band edu" id="formacao"><div class="in">
-  <h2>Quatro diplomas e 5.130 horas de sala</h2>
-  <ul class="dip"><li><span class="n">2.000 h</span>Tecnólogo em Análise e Desenvolvimento de Sistemas<br>Uninassau, 2025</li><li><span class="n">1.200 h</span>Técnico em Desenvolvimento de Sistemas<br>Escola Técnica FAT, 2026</li><li><span class="n">1.130 h</span>Técnico em Informática<br>ECPIE (Leiaut), 2009</li><li><span class="n">800 h</span>Técnico em Marketing<br>Escola Técnica FAT, 2025</li></ul>
-  <div class="cert">
-    <div><h3>Oracle Cloud Infrastructure 2025 Foundations Associate</h3><p>Oracle, junho de 2026</p></div>
-    <div><h3>Google Data Analytics</h3><p>Certificado profissional com 8 cursos, maio de 2024</p><a href="https://coursera.org/verify/professional-cert/JKJ3ZJYKZZ8L">Verificar no Coursera</a></div>
-    <div><h3>Google AI Essentials</h3><p>Google, junho de 2025</p><a href="https://coursera.org/verify/6VFOSU2VO1Q1">Verificar no Coursera</a></div>
-  </div>
-  <div class="dev"><div><span class="n">716 h</span><br>de programação em dois cursos profissionalizantes</div><div><h3>Programação de Software, Java</h3><p>440 h, programa Novos Talentos (ADM&amp;TEC e Seteq), 2022</p></div><div><h3>Desenvolvedor Front-End</h3><p>276 h, Softex Pernambuco, 2022 a 2023</p></div></div>
-  <h3>O acervo completo</h3>
-  <div class="find"><input id="busca" type="search" placeholder="Buscar: python, aws, linux, 2024" aria-label="Buscar formação"><span id="conta" aria-live="polite"></span></div>
-  <ul class="all" id="lista"></ul>
-  <button class="btn" id="mais">Mostrar mais</button>
+<section class="band noite" id="sql"><div class="in">
+  <div class="cab"><h2>Meu currículo é um banco de dados. Pergunte.</h2><div><p>SQLite de verdade, rodando no seu navegador. Escolha uma pergunta ou escreva a sua.</p></div></div>
+  <div class="lab"><div><label for="consulta">Consulta SQL</label><textarea id="consulta" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button class="btn" id="rodar">Executar</button><div id="perguntas"></div>
+    <details><summary>Tabelas disponíveis</summary><p><code>formacoes</code> (titulo, instituicao, area, tipo, data, ano, horas)</p><p><code>projetos</code> (nome, problema, tecnologias, situacao)</p><p><code>experiencias</code> (periodo, onde, papel, entrega)</p></details></div>
+  <div><div class="out" id="saida" tabindex="0" aria-label="Resultado da consulta"></div><p class="msg" id="msg" aria-live="polite"></p></div></div>
 </div></section>
 
-<section class="band" id="contato"><div class="in">
-  <div class="end"><div><h2>Vamos conversar?</h2><p>Estou aberto a oportunidades em infraestrutura Linux, automação e análise de dados. Me chame no LinkedIn ou veja meu código no GitHub.</p></div>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn" href="https://github.com/86HenriqueSilva">GitHub</a></div></div>
-  <p class="foot">Feito com HTML, CSS e JavaScript puros, dados em JSON e SQLite rodando no navegador (sql.js). Cursos de um mesmo bootcamp podem ter horas sobrepostas, por isso o destaque é para os diplomas.</p>
+<section class="band" id="tecnologias"><div class="in"><div class="cab"><h2>Tecnologias, com a prova ao lado</h2><div><p>Onde usei cada uma e quantas formações do acervo tratam do assunto.</p></div></div><ul id="stack"></ul></div></section>
+
+<section class="band tinta" id="experiencia"><div class="in"><h2>Por onde passei</h2><ol class="exp">
+  <li><b>2024 até hoje</b><div><h3>Técnico de informática, hospital em Pernambuco</h3><p>Suporte ao MV SOUL, servidores e redes. Automatizo chamados no GLPI e os avisos sonoros com Python, Selenium e PowerShell.</p></div></li>
+  <li><b>2023</b><div><h3>Estágio em sistemas, Gruner</h3><p>Relatório de faturamento, requisitos e testes de software.</p></div></li>
+  <li><b>2017 a 2023</b><div><h3>Consultor de tecnologia autônomo, H. Info</h3><p>Servidores, redes e integração para clientes, com Windows, Linux, AWS e Docker.</p></div></li>
+  <li><b>2013 a 2016</b><div><h3>Analista de TI, Ponto Forte, filial Recife</h3><p>Implantei um firewall open source com pfSense, reconhecido pela empresa em carta. Servidores, ativos e suporte a ERP.</p></div></li>
+  <li><b>2010 a 2013</b><div><h3>Analista de sistemas, Instituto de Olhos do Recife</h3><p>Sistemas de saúde, guias e cobranças em XML nos padrões TISS e TUSS.</p></div></li></ol></div></section>
+
+<section class="band noite" id="marca"><div class="in">
+  <div class="cab"><h2>A marca cresceu junto comigo.</h2><p>A H.info nasceu vendendo soluções em informática. A nova identidade fala de análise de dados e inteligência artificial, que é para onde eu fui. Arraste a linha para ver a mudança.</p></div>
+  <div class="evolui" id="evolui"><img src="imagens/hinfo-antes.jpg" width="1400" height="787" alt="Primeira marca: H.info, soluções em informática, em branco e amarelo"><img class="nova" src="imagens/hinfo-hoje.jpg" width="1400" height="787" alt="Nova marca: H.info, análise de dados e inteligência artificial, com um cérebro de circuitos em azul"><i></i><input type="range" id="tempo" min="0" max="100" value="0" step="any" aria-label="Comparar a primeira marca com a nova"></div>
+  <div class="pontas"><button id="ver-antes" aria-pressed="true">Primeira marca</button><button id="ver-hoje" aria-pressed="false">Marca nova</button></div>
 </div></section>
+
+<section class="band azulao" id="formacao"><div class="in"><h2>Formação e certificações</h2>
+  <ul class="dip"><li><b>2.000 h</b>Tecnólogo em Análise e Desenvolvimento de Sistemas<br>Uninassau, 2025</li><li><b>1.200 h</b>Técnico em Desenvolvimento de Sistemas<br>Escola Técnica FAT, 2026</li><li><b>1.130 h</b>Técnico em Informática<br>ECPIE (Leiaut), 2009</li><li><b>800 h</b>Técnico em Marketing<br>Escola Técnica FAT, 2025</li></ul>
+  <div class="cert"><div><img src="imagens/oci.jpg" width="150" height="150" alt="Selo Oracle Certified Foundations Associate 2025"><h3>Oracle Cloud Infrastructure 2025 Foundations Associate</h3><p>Oracle, junho de 2026</p></div><div><img src="imagens/google.png" width="158" height="150" alt="Selo do Certificado Profissional de Análise de Dados do Google"><h3>Google Data Analytics</h3><p>8 cursos, maio de 2024</p><a href="https://coursera.org/verify/professional-cert/JKJ3ZJYKZZ8L">Verificar no Coursera</a></div><div><h3>Google AI Essentials</h3><p>Google, junho de 2025</p><a href="https://coursera.org/verify/6VFOSU2VO1Q1">Verificar no Coursera</a></div><div><h3>DIO, 111 certificados</h3><p>Bootcamps de Kotlin (112 h), AWS (73 h), Python para dados (68 h), Linux (44 h) e IA (42 h), de 2023 a 2024</p><button class="link" id="verDio">Ver todos no acervo</button></div><div><h3>Java, 440 h</h3><p>ADM&amp;TEC e Seteq, 2022</p></div><div><h3>Front-End, 276 h</h3><p>Softex Pernambuco, 2023</p></div><div><h3>IA e visão computacional, 240 h</h3><p>Facti e Softex, 2024</p></div></div>
+  <h3>O acervo completo</h3><div class="find"><input id="busca" type="search" placeholder="Buscar: python, aws, linux, 2024" aria-label="Buscar formação"><span id="conta" aria-live="polite"></span></div><ul class="all" id="lista"></ul><button class="btn" id="mais">Mostrar mais</button>
+</div></section>
+
+<section class="band sol fim" id="contato"><div class="in"><h2>Vamos construir algo juntos?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><p>Estou aberto a oportunidades em infraestrutura Linux, automação e análise de dados.</p><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  <p class="nota">Feito com TypeScript, Node, Python, CSS e SQLite. Sem framework. <a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io">Ver o código deste site</a></p></div></section>
 </main>
 <script src="assets/app.js"></script>
 </body>

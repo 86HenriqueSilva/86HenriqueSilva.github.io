@@ -1,34 +1,51 @@
 # Site de carreira de Henrique Silva
 
-Portfólio interativo: as formações viram um gráfico navegável, e o currículo pode ser consultado em SQL, com SQLite rodando no navegador.
+Portfólio interativo: 190 formações viram pontos animados, e o visitante pode derrubar servidores simulados, testar um modelo de churn e consultar o currículo em SQL.
 
 **Acesse:** https://86henriquesilva.github.io
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript puros, sem framework e sem etapa de build
-- SQLite no navegador com [sql.js](https://github.com/sql-js/sql.js) (licença em `assets/sql-js-LICENSE.txt`)
-- Dados em JSON
+- **TypeScript** nas animações e simulações, com Canvas 2D e sem framework
+- **Node** para verificar os tipos e montar o site (esbuild)
+- **Python** para treinar o modelo de churn e gerar os dados do simulador
+- **SQLite** no navegador, com [sql.js](https://github.com/sql-js/sql.js) (licença em `assets/sql-js-LICENSE.txt`)
+- **CSS** com tema claro e escuro, e **JSON** como formato dos dados
 
 ## Estrutura
 
 | Arquivo | Função |
 | --- | --- |
-| `index.html` | Conteúdo e seções da página |
-| `assets/estilo.css` | Aparência, com tema claro e escuro |
-| `assets/app.js` | Gráfico, console SQL, tecnologias e busca |
-| `dados/certificados.json` | Formações, só com campos públicos |
+| `src/particulas.ts` | Palco de pontos. Cada cena é uma estratégia que define o destino de cada ponto |
+| `src/coleta.ts` | Simulação da coleta e da auditoria do D.U.L.C.E. |
+| `src/impressao.ts` | Simulação da recuperação de desastre do nvCUPS |
+| `src/retrato.ts` | Retrato que se forma em pontos |
+| `src/margem.ts` | Ponte de margem, com dados fictícios |
+| `src/marca.ts` | Evolução da marca H.info |
+| `src/churn.ts` | Simulador com o resultado real do modelo na base de teste |
+| `src/consulta.ts` | Console SQL |
+| `ferramentas/gerar_churn.py` | Treina o modelo e gera `dados/churn.json` |
+| `assets/app.js` | Arquivo montado. Não edite: altere `src/` e monte de novo |
 
-O código usa três padrões: **Repositório** (carga dos dados), **Observador** (filtro por área) e **Fachada** (acesso ao SQLite). Os comentários em `app.js` explicam cada um.
-
-## Como rodar localmente
+## Como montar
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run montar
 ```
 
-Depois, abra `http://localhost:8000`. Abrir o `index.html` direto não funciona, porque o navegador bloqueia a leitura do JSON.
+Para desenvolver com atualização automática, use `npm run desenvolver`.
 
-## Como incluir uma formação
+## Acessibilidade
 
-Adicione uma linha em `dados/certificados.json`. Gráfico, busca, contagens e consultas se atualizam sozinhos.
+Quem pede menos movimento no sistema vê o site sem animações, com o mesmo conteúdo.
+
+## Páginas de projeto
+
+| Página | O que mostra |
+|---|---|
+| `dulce.html` | Sequência de processos do D.U.L.C.E. e teste de métodos contra o acaso |
+| `aton.html` | Recuperação do servidor de coleta depois de três dias desligado |
+| `nvcups.html` | Painel de demonstração do servidor de impressão, com dados fictícios |
+
+Os dados do painel são gerados por `python3 ferramentas/gerar_painel_nvcups.py`.

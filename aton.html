@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aton</title>
+<meta name="description" content="O coletor de loterias que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
+<meta property="og:title" content="Aton, projeto de Henrique Silva">
+<meta property="og:description" content="O coletor de loterias que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
+<meta property="og:url" content="https://86henriquesilva.github.io/aton.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/projetos.css">
+</head>
+<body class="proj">
+<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html" aria-current=page>Aton</a><a href="nvcups.html">nvCUPS</a></nav>
+<main>
+<header class="band sol"><div class="in cab"><h1>Três dias desligado. Nenhum sorteio perdido.</h1><p>O Aton é o servidor que busca resultados de loteria na web e alimenta o D.U.L.C.E. Em dezembro de 2026 ele apagou, e isso foi o melhor teste que já teve.</p></div></header>
+
+<section class="band noite" id="queda"><div class="in">
+  <div class="cab"><h2>Reveja a queda de dezembro</h2><div><p>Cada quadrado é um sorteio que o Aton deveria ter gravado. Ligue o servidor e veja a recuperação.</p><button class="btn" id="religar">Religar o Aton</button></div></div>
+  <div class="dias" id="dias"></div>
+  <div class="placar grande"><p><b id="faltam">30</b>faltando</p><p><b id="voltaram">0</b>recuperados</p></div>
+  <ol id="log" aria-label="Registro da recuperação"></ol>
+  <p class="nota">Quantidades reais do incidente. A recuperação aqui está acelerada.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="cab"><h2>Raspar a página é a parte fácil</h2><p>Difícil é confiar no dado seis meses depois. Por isso o Aton desconfia de tudo, até dele mesmo.</p></div>
+  <dl class="ficha">
+  <div><dt>Espera e insiste</dt><dd>O resultado atrasa com frequência. O coletor da Federal tenta quatro vezes, a cada 15 minutos, antes de avisar que desistiu.</dd></div>
+  <div><dt>Confere todo dia</dt><dd>Uma auditoria compara o que deveria existir com o que está gravado e busca só o que falta.</dd></div>
+  <div><dt>Acorda e se arruma</dt><dd>Ao ligar, uma rotina procura os buracos deixados pela parada antes de liberar os dados.</dd></div>
+  <div><dt>Vigia o calendário</dt><dd>Uma sentinela consulta o concurso mais recente a cada 10 minutos, porque as datas de sorteio mudam.</dd></div>
+  <div><dt>Fala pouco</dt><dd>Falha avisa por e-mail na hora. O que deu certo vai num resumo no fim do dia.</dd></div>
+  <div><dt>Tem para onde voltar</dt><dd>Cópia diária em dois lugares. Em dezembro migrei a máquina física para uma virtual e conferi a contagem de mais de 47 mil registros.</dd></div></dl>
+</div></section>
+
+<section class="band tinta" id="ideia"><div class="in duo"><div><h2>A ideia em poucas linhas</h2><p>O segredo é perguntar ao banco o que falta, em vez de confiar que a coleta rodou. Rodar duas vezes não duplica nada.</p><p class="nota">Versão simplificada, para explicar a técnica.</p></div>
+<pre><code>def fechar_lacunas(banco, fonte, dia):
+    """Busca só os sorteios que deveriam existir e não existem."""
+    esperados = calendario(dia)
+    gravados = banco.sorteios_do(dia)
+
+    for sorteio in esperados - gravados:
+        resultado = fonte.buscar(dia, sorteio)
+        if resultado is None:
+            avisar(f"{dia} {sorteio}: ainda sem resultado")
+            continue
+        banco.gravar_se_novo(resultado)</code></pre></div></section>
+
+<section class="band noite"><div class="in"><h2>O que esse susto me ensinou</h2><p class="licao">Máquina desligada não avisa que está desligada. O alerta precisa vir de quem ficou de pé.</p></div></section>
+
+<section class="band sol fim"><div class="in"><h2>Quer ver isso funcionando na sua equipe?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><p>Escreva para mim no LinkedIn ou conheça os outros projetos.</p><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="dulce.html">D.U.L.C.E.</a><a class="btn escuro" href="nvcups.html">nvCUPS</a></div></section>
+</main>
+<script src="assets/aton.js"></script>
+</body>
+</html>
