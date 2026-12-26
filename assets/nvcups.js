@@ -11,7 +11,7 @@
   var semAcento = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226i`);
+    const r = await fetch(`dados/${nome}.json?v=20261226l`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }

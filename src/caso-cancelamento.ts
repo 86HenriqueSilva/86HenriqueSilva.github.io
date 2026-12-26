@@ -2,6 +2,7 @@
 import { $, el } from './base';
 import { iniciarContato } from './contato';
 import { iniciarNobreak } from './energia';
+import { iniciarModelo } from './modelo';
 import { Estudos, abrirEstudos, barras, br, mostrarSql } from './graficos';
 
 const TEMPOS = ['até 6 meses', '7 a 12', '13 a 24', '25 a 48', 'mais de 48'];
@@ -18,7 +19,7 @@ function explorar(cubo: Estudos['cubo']) {
     barras($('e-tempo'), TEMPOS.map((nome, t) => { const f = l.filter(c => c[4] === t), q = soma(5, f), v = q ? soma(6, f) / q * 100 : 0; return { nome, valor: v, texto: q ? br(v, 1) + '%' : 'sem clientes', nota: `${br(q)} clientes${q && q < MINIMO ? ', amostra pequena' : ''}`, forte: q >= MINIMO }; }), 80);
     $('e-leitura').textContent = !n ? 'Nenhum cliente reúne essas escolhas.' : n < MINIMO ? 'Poucos clientes neste recorte. Eu não decidiria nada com ele.' : taxa > media * 1.3 ? `Este grupo cancela ${br(taxa / media, 1)} vezes a média. Vale agir aqui.` : taxa < media * .7 ? 'Este grupo cancela bem menos que a média. Serve para entender o que segura o cliente.' : 'Este grupo cancela perto da média. O recorte ajuda pouco a decidir.'; }; ver();
 }
-iniciarContato(); iniciarNobreak();
+iniciarContato(); iniciarNobreak(); void iniciarModelo();
 void abrirEstudos().then(({ cancelamento: c, cubo }) => {
   barras($('g-contrato'), c.contrato.linhas.map((l, i) => ({ nome: String(l[0]), nota: `${br(+l[1])} clientes`, valor: +l[2], texto: br(+l[2], 1) + '%', forte: !i }))); mostrarSql($('s-contrato'), c.contrato);
   const t = $('g-controle'); c.controle.linhas.forEach(l => { const tr = el('tr'); tr.append(el('th', String(l[0])), el('td', br(+l[1], 1) + '%', 'alto'), el('td', br(+l[2], 1) + '%'), el('td', br(+l[3]))); t.append(tr); }); mostrarSql($('s-controle'), c.controle);

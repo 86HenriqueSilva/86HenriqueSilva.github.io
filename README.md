@@ -11,6 +11,7 @@ Estudos de caso em dados, automação em ambiente hospitalar e um currículo que
 | `index.html` | Apresentação, estudos, currículo por vaga, competências, experiência e formação |
 | `caso-cancelamento.html` | Quem vai cancelar? Base pública, SQL, filtros e recomendação |
 | `caso-impressao.html` | Onde poupar papel? Dados simulados |
+| `caso-margem.html` | Por que o lucro caiu? Dados simulados, com valor de Shapley |
 | `caso-nvcups.html` | Estudo de engenharia do nvCUPS |
 | `historia.html` | Minha trajetória, em uma página interativa |
 | `dulce.html`, `aton.html`, `nvcups.html`, `laboratorio.html` | Projetos e demonstrações |
@@ -36,6 +37,7 @@ python3 ferramentas/montar_paginas.py           # página principal e estudos
 
 pip install duckdb                              # só para refazer as análises
 python3 analises/gerar.py TelecomX_Data_Final_Ajustado.csv
+python3 analises/modelo.py TelecomX_Data_Final_Ajustado.csv   # pede scikit-learn e imbalanced-learn
 ```
 
 A base dos clientes está em [Challenge-Telecon-x_2-](https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-).

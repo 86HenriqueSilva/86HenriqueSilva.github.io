@@ -17,12 +17,12 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226i">
-<link rel="stylesheet" href="assets/b.css?v=20261226i">
+<link rel="stylesheet" href="assets/estilo.css?v=20261226l">
+<link rel="stylesheet" href="assets/b.css?v=20261226l">
 </head>
 <body class="b">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html" aria-current=page>Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html">nvCUPS</a></nav>
+<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html" aria-current=page>Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html">nvCUPS</a><a href="caso-margem.html">Lucro</a></nav>
 <main id="conteudo">
 <header class="capa azulao"><div class="in"><p class="tipo">Estudo de caso com base pública</p><h1>Quem vai cancelar, e para quem ligar primeiro?</h1><p class="lead">A Telecom X perdeu 1 em cada 4 clientes. A equipe de retenção não consegue ligar para todos. Por onde ela começa?</p></div></header>
 <div class="resumo sol"><div class="in"><p>Pelos 568 clientes ativos com contrato mensal, fibra óptica e cheque eletrônico. No histórico, 58% de quem tinha os três sinais cancelou.</p></div></div>
@@ -37,14 +37,21 @@
 <h2>Explore você</h2><p>Combine os filtros e veja onde o risco cresce ou some.</p>
 <div class="painel-ex"><div id="filtros"></div><button class="btn escuro" id="limpar">Limpar filtros</button><dl class="medidas"><div><dt>Clientes no recorte</dt><dd id="e-clientes"></dd></div><div><dt>Cancelaram</dt><dd id="e-taxa"></dd></div><div><dt>Pontos em relação à média</dt><dd id="e-dif"></dd></div></dl><h3>Cancelamento por meses de casa</h3><div id="e-tempo"></div><p id="e-leitura" class="leitura" aria-live="polite"></p></div>
 <h2>Os três sinais juntos</h2><p>Contrato mensal, fibra óptica e cheque eletrônico. Contei quantos sinais cada cliente tem:</p><div id="g-alvo"></div><div id="s-alvo"></div>
-<h2>O modelo confirma</h2><p>Treinei um Random Forest e testei com 1.454 clientes que ele nunca tinha visto. Entre os 145 que ele apontou como mais arriscados, 103 tinham cancelado, ou 71%. Ligando ao acaso, seriam 37.</p><p><a href="laboratorio.html#churn">Testar o modelo com outros números</a></p>
+<h2>O modelo, e por que "taxa de acerto" engana</h2><p>Treinei um Random Forest para calcular o risco de cada cliente. Ele acerta 78% dos casos. Parece ótimo, até lembrar que responder sempre "ninguém cancela" acertaria <span id="m-ingenuo"></span>, sem encontrar um único cliente em risco.</p><p>Por isso uso outras duas medidas. <strong>Precisão:</strong> de cada 100 avisos, quantos estavam certos? <strong>Recall:</strong> de cada 100 que cancelaram, quantos o modelo encontrou? Uma costuma subir quando a outra cai. Mexa no corte e veja:</p>
+<div class="painel-ex"><label class="regua" for="corte">Avisar quando o risco passar de <b id="corte-v"></b></label><input type="range" id="corte" min="0" max="16" value="8">
+<div class="modelo"><div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab matriz"><caption>Matriz de confusão</caption><thead><tr><td></td><th>Modelo não avisou</th><th>Modelo avisou</th></tr></thead><tbody><tr><th>Ficou</th><td class="bom"><b id="vn"></b>acerto</td><td class="ruim"><b id="fp"></b>alarme falso</td></tr><tr><th>Cancelou</th><td class="ruim"><b id="fn"></b>escapou</td><td class="bom"><b id="vp"></b>encontrado</td></tr></tbody></table></div>
+<figure><figcaption>Curva ROC, AUC de <span id="m-auc"></span></figcaption><svg id="roc" viewBox="0 0 300 310" role="img" aria-label="Curva ROC do modelo, acima da linha do acaso"></svg></figure></div>
+<dl class="medidas quatro"><div><dt>Acurácia</dt><dd id="acu"></dd></div><div><dt>Precisão</dt><dd id="pre"></dd></div><div><dt>Recall</dt><dd id="rec"></dd></div><div><dt>F1, equilíbrio das duas</dt><dd id="f1"></dd></div></dl><p id="m-leitura" class="leitura" aria-live="polite"></p></div>
+<p>Treino com <span id="m-treino"></span> e teste com <span id="m-teste"></span>, sem mistura. Como só um quarto cancela, equilibrei as classes com SMOTE, apenas no treino.</p>
+<p>Qual corte escolher? Ligar é barato perto de perder um cliente. Eu começaria em 40%: encontra 79% de quem ia sair, e pouco mais da metade das ligações acerta o alvo.</p>
+<p class="nota">Resultados refeitos em dezembro de 2026. O caderno original no GitHub mostra recall de 72%, porque as versões das bibliotecas eram outras. <a href="laboratorio.html#churn">Ver os clientes ordenados por risco</a></p>
 <h2>O que eu recomendo</h2><ol class="reco"><li><b>Ligar primeiro para os 568 clientes com três sinais.</b> Eles representam cerca de 50 mil em mensalidades.</li><li><b>Oferecer contrato de um ano ainda nos primeiros seis meses,</b> quando metade dos novos vai embora.</li><li><b>Investigar a fibra óptica.</b> O dado mostra que esses clientes saem mais, mas não diz se é preço ou qualidade.</li><li><b>Medir com um grupo de controle.</b> Ligar para metade do grupo e comparar, para saber se a ação funciona.</li></ol>
-<h2>O que este estudo não prova</h2><p>Ele mostra associação, e não causa. Quem escolhe contrato longo pode já ser mais fiel. Só o teste com grupo de controle separa as duas coisas.</p>
+<h2>O que este estudo não prova</h2><p>Ele mostra associação, e não causa. Quem escolhe contrato longo pode já ser mais fiel. Só o teste com grupo de controle separa as duas coisas.</p><p>O modelo tem limites parecidos. Ele aprendeu com uma foto da base, sem datas, então não diz quando o cliente vai sair. E a empresa é fictícia: em uma real, eu treinaria de novo e acompanharia o acerto mês a mês.</p>
 <p class="codigo"><a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Análise no GitHub</a> <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Modelo no GitHub</a></p>
 </article>
 <section class="band sol fim" id="contato"><div class="in"><h2>Tem um número que ninguém explica?</h2><p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
   <button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a></div></section>
 </main>
-<script src="assets/cancelamento.js?v=20261226i"></script>
+<script src="assets/cancelamento.js?v=20261226l"></script>
 </body>
 </html>

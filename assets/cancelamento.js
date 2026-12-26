@@ -10,7 +10,7 @@
   }
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226i`);
+    const r = await fetch(`dados/${nome}.json?v=20261226l`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -92,6 +92,47 @@
     alvo.append(d);
   }
 
+  // src/modelo.ts
+  var NS = "http://www.w3.org/2000/svg";
+  var no = (t, a, texto) => {
+    const e = document.createElementNS(NS, t);
+    Object.entries(a).forEach(([k, v]) => e.setAttribute(k, String(v)));
+    if (texto) e.textContent = texto;
+    return e;
+  };
+  async function iniciarModelo() {
+    const m = await carregar("modelo"), regua = $("corte"), svg = $("roc"), X = (v) => 40 + v * 250, Y = (v) => 270 - v * 250, pct = (v) => br(v * 100, 1) + "%";
+    $("m-treino").textContent = `${br(m.treino)} (${br(m.treino_sim)} cancelaram)`;
+    $("m-teste").textContent = `${br(m.teste)} (${br(m.teste_sim)} cancelaram)`;
+    $("m-auc").textContent = br(m.auc, 2);
+    $("m-ingenuo").textContent = pct(1 - m.teste_sim / m.teste);
+    svg.append(no("path", { d: `M${X(0)} ${Y(1)}V${Y(0)}H${X(1)}`, class: "eixo" }), no("path", { d: `M${X(0)} ${Y(0)}L${X(1)} ${Y(1)}`, class: "sorte" }), no("path", { d: "M" + m.roc.map(([a, b]) => `${X(a)} ${Y(b)}`).join("L"), class: "curva" }), no("text", { x: X(0.5), y: 300 }, "Alarmes falsos"), no("text", { x: -Y(0.5), y: 24, transform: "rotate(-90)" }, "Encontrados"));
+    const ponto = no("circle", { r: 9 });
+    svg.append(ponto);
+    regua.max = String(m.cortes.length - 1);
+    const ver = () => {
+      const [c, vn, fp, fn, vp] = m.cortes[+regua.value], prec = vp / (vp + fp), rec = vp / (vp + fn), txt = (id, t) => {
+        $(id).textContent = t;
+      };
+      regua.setAttribute("aria-valuetext", `Risco de ${br(c * 100)}%`);
+      txt("corte-v", `${br(c * 100)}%`);
+      txt("vn", br(vn));
+      txt("fp", br(fp));
+      txt("fn", br(fn));
+      txt("vp", br(vp));
+      txt("acu", pct((vn + vp) / m.teste));
+      txt("pre", pct(prec));
+      txt("rec", pct(rec));
+      txt("f1", br(2 * prec * rec / (prec + rec), 2));
+      ponto.setAttribute("cx", String(X(fp / (fp + vn))));
+      ponto.setAttribute("cy", String(Y(rec)));
+      txt("m-leitura", `A equipe liga para ${br(vp + fp)} pessoas. Encontra ${br(vp)} das ${br(m.teste_sim)} que iam cancelar, deixa ${br(fn)} escaparem e gasta ${br(fp)} ligações com quem ia ficar.`);
+    };
+    regua.oninput = ver;
+    regua.value = "8";
+    ver();
+  }
+
   // src/caso-cancelamento.ts
   var TEMPOS = ["até 6 meses", "7 a 12", "13 a 24", "25 a 48", "mais de 48"];
   var FILTROS = [["Contrato", 0], ["Internet", 1], ["Pagamento", 2], ["Suporte técnico", 3]];
@@ -131,6 +172,7 @@
   }
   iniciarContato();
   iniciarNobreak();
+  void iniciarModelo();
   void abrirEstudos().then(({ cancelamento: c, cubo }) => {
     barras($("g-contrato"), c.contrato.linhas.map((l, i) => ({ nome: String(l[0]), nota: `${br(+l[1])} clientes`, valor: +l[2], texto: br(+l[2], 1) + "%", forte: !i })));
     mostrarSql($("s-contrato"), c.contrato);
