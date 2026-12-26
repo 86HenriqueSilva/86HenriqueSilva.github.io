@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // src/base.ts
+  // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   function el(tag, texto, classe) {
     const e = document.createElement(tag);
@@ -10,8 +10,9 @@
   }
   var semAcento = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var VERSAO = new URL(document.currentScript.src).search;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226r`);
+    const r = await fetch(`dados/${nome}.json${VERSAO}`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -41,7 +42,7 @@
     return [g, l, a];
   }
 
-  // src/contato.ts
+  // src/nucleo/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
   var assunto = "o seu trabalho";
@@ -51,8 +52,10 @@
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-contato]");
       if (!b) return;
-      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
-      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "whatsapp")
+        window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email")
+        location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
       if (b.dataset.contato === "copiar") {
         const antes = b.textContent;
         try {
@@ -69,12 +72,13 @@
     });
   }
 
-  // src/energia.ts
+  // src/nucleo/energia.ts
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
-    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
-    });
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname))
+      navigator.serviceWorker.register("sw.js").catch(() => {
+      });
     const aviso = document.createElement("p");
     aviso.className = "sem-rede";
     aviso.setAttribute("role", "status");
@@ -89,7 +93,7 @@
     });
   }
 
-  // src/impressao.ts
+  // src/componentes/impressao.ts
   function iniciarImpressao() {
     const c = $("rede"), botao = $("desligar"), aviso = $("aviso");
     let [g, l, h] = ajustar(c), estado = "normal", espera = 0, proxima = 0, fila = 0, impressas = 0, folhas2 = [];
@@ -141,7 +145,8 @@
     };
     animar(c, (dt, t) => {
       const x0 = l * 0.1, xs = l * 0.48, x1 = l * 0.87, meio = h / 2, ys = [h * 0.25, h * 0.75];
-      if (estado === "parado" && (espera -= dt) <= 0) mudar("replica", "A réplica assumiu o endereço. A fila voltou a andar.");
+      if (estado === "parado" && (espera -= dt) <= 0)
+        mudar("replica", "A réplica assumiu o endereço. A fila voltou a andar.");
       if ((proxima -= dt) <= 0) {
         proxima = fila && estado !== "parado" ? 0.16 : 0.55;
         if (estado === "parado") fila++;
@@ -198,7 +203,7 @@
     });
   }
 
-  // src/projetos/nvcups.ts
+  // src/paginas/nvcups.ts
   var inteiro = (n) => Math.round(n).toLocaleString("pt-BR");
   var soma = (v) => v.reduce((a, b) => a + b, 0);
   var folhas = (paginas, duplex) => duplex ? Math.ceil(paginas / 2) : paginas;
@@ -246,7 +251,13 @@
         p.duplex = !p.duplex;
         atualizar();
       };
-      tr.append(el("td", p.setor), el("td", `${p.andar}º`), n, el("td", `${p.toner}%`, p.toner < 20 ? "baixo" : ""), el("td"));
+      tr.append(
+        el("td", p.setor),
+        el("td", `${p.andar}º`),
+        n,
+        el("td", `${p.toner}%`, p.toner < 20 ? "baixo" : ""),
+        el("td")
+      );
       tr.lastElementChild.append(b);
       $("t-imp").append(tr);
       return { p, n, b };
@@ -308,20 +319,34 @@
     const busca = $("codigo"), so = (s) => semAcento(s).replace(/[^a-z0-9]/g, "");
     const achar = () => {
       const t = so(busca.value.replace(/^\s*c[oó]d\.?\s/i, ""));
-      return d.registros.filter((r) => !t || so(r.codigo).includes(t) || so(r.usuario).includes(t) || so(porId[r.impressora].setor).includes(t));
+      return d.registros.filter(
+        (r) => !t || so(r.codigo).includes(t) || so(r.usuario).includes(t) || so(porId[r.impressora].setor).includes(t)
+      );
     };
     const listar = () => {
       const r = achar();
-      $("t-reg").replaceChildren(...r.slice(0, busca.value ? 20 : 8).map((x) => {
-        const tr = el("tr");
-        tr.append(el("td", x.codigo, "cod"), el("td", x.quando), el("td", x.usuario), el("td", porId[x.impressora].setor), el("td", x.origem), el("td", x.paginas, "n"));
-        return tr;
-      }));
+      $("t-reg").replaceChildren(
+        ...r.slice(0, busca.value ? 20 : 8).map((x) => {
+          const tr = el("tr");
+          tr.append(
+            el("td", x.codigo, "cod"),
+            el("td", x.quando),
+            el("td", x.usuario),
+            el("td", porId[x.impressora].setor),
+            el("td", x.origem),
+            el("td", x.paginas, "n")
+          );
+          return tr;
+        })
+      );
       $("achou").textContent = busca.value ? r.length ? `${r.length} ${r.length > 1 ? "impressões encontradas" : "impressão encontrada"}.` : "Nenhuma impressão com esse código." : `Mostrando as 8 mais recentes de ${d.registros.length}. Experimente o código ${d.registros[20].codigo}.`;
     };
     busca.oninput = listar;
     $("csv").onclick = () => {
-      const csv = ["codigo;quando;usuario;setor;origem;paginas", ...achar().map((r) => [r.codigo, r.quando, r.usuario, porId[r.impressora].setor, r.origem, r.paginas].join(";"))].join("\n"), a = el("a");
+      const csv = [
+        "codigo;quando;usuario;setor;origem;paginas",
+        ...achar().map((r) => [r.codigo, r.quando, r.usuario, porId[r.impressora].setor, r.origem, r.paginas].join(";"))
+      ].join("\n"), a = el("a");
       a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv" }));
       a.download = "nvcups-demonstracao.csv";
       a.click();

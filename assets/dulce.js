@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // src/base.ts
+  // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   function el(tag, texto, classe) {
     const e = document.createElement(tag);
@@ -9,6 +9,7 @@
     return e;
   }
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var VERSAO = new URL(document.currentScript.src).search;
   function ajustar(c) {
     const d = Math.min(2, devicePixelRatio || 1), l = c.clientWidth, a = c.clientHeight, g = c.getContext("2d");
     c.width = l * d;
@@ -17,7 +18,7 @@
     return [g, l, a];
   }
 
-  // src/contato.ts
+  // src/nucleo/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
   var assunto = "o seu trabalho";
@@ -27,8 +28,10 @@
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-contato]");
       if (!b) return;
-      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
-      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "whatsapp")
+        window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email")
+        location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
       if (b.dataset.contato === "copiar") {
         const antes = b.textContent;
         try {
@@ -45,12 +48,13 @@
     });
   }
 
-  // src/energia.ts
+  // src/nucleo/energia.ts
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
-    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
-    });
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname))
+      navigator.serviceWorker.register("sw.js").catch(() => {
+      });
     const aviso = document.createElement("p");
     aviso.className = "sem-rede";
     aviso.setAttribute("role", "status");
@@ -65,14 +69,38 @@
     });
   }
 
-  // src/projetos/dulce.ts
+  // src/paginas/dulce.ts
   var ETAPAS = [
-    ["Aton", "coleta", "O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura."],
-    ["Ingestor", "traz os dados", "A cada 15 minutos ele pergunta se há resultado novo, traz só a diferença e grava no PostgreSQL."],
-    ["Resumos", "calcula", "Recalcula frequências, intervalos e testes estatísticos sobre o histórico inteiro, já prontos para consulta."],
-    ["Auditor", "confere", "Compara as previsões gravadas antes com o que aconteceu e mostra, ao lado, o que o acaso teria feito."],
-    ["IA", "aprende", "Lê o histórico atualizado e registra a próxima previsão, com o nome do método e até onde ele tinha treinado."],
-    ["Relatório", "explica", "Envia por e-mail o que saiu, o que era raro e como cada método se saiu, em linguagem simples."]
+    [
+      "Aton",
+      "coleta",
+      "O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura."
+    ],
+    [
+      "Ingestor",
+      "traz os dados",
+      "A cada 15 minutos ele pergunta se há resultado novo, traz só a diferença e grava no PostgreSQL."
+    ],
+    [
+      "Resumos",
+      "calcula",
+      "Recalcula frequências, intervalos e testes estatísticos sobre o histórico inteiro, já prontos para consulta."
+    ],
+    [
+      "Auditor",
+      "confere",
+      "Compara as previsões gravadas antes com o que aconteceu e mostra, ao lado, o que o acaso teria feito."
+    ],
+    [
+      "IA",
+      "aprende",
+      "Lê o histórico atualizado e registra a próxima previsão, com o nome do método e até onde ele tinha treinado."
+    ],
+    [
+      "Relatório",
+      "explica",
+      "Envia por e-mail o que saiu, o que era raro e como cada método se saiu, em linguagem simples."
+    ]
   ];
   function iniciarCiclo() {
     const lista = $("etapas"), detalhe = $("detalhe"), rodar = $("rodarCiclo");
@@ -113,12 +141,22 @@
     const c = $("corrida"), botao = $("sortear"), veredito = $("veredito"), sorte = () => Math.floor(Math.random() * VALORES);
     let ultima = new Array(VALORES).fill(-1), recentes = [], n = 0, acertos = [0, 0, 0], linhas = [[], [], []], rodando = false;
     const metodos = [
-      { nome: "Nêmesis", faz: "escolhe o mais atrasado", cor: "#e0361f", previsao: () => ultima.indexOf(Math.min(...ultima)) },
-      { nome: "Kairós", faz: "escolhe o mais frequente dos últimos 10", cor: "#0a56e8", previsao: () => {
-        const q = new Array(VALORES).fill(0);
-        recentes.forEach((r) => q[r]++);
-        return q.indexOf(Math.max(...q));
-      } },
+      {
+        nome: "Nêmesis",
+        faz: "escolhe o mais atrasado",
+        cor: "#e0361f",
+        previsao: () => ultima.indexOf(Math.min(...ultima))
+      },
+      {
+        nome: "Kairós",
+        faz: "escolhe o mais frequente dos últimos 10",
+        cor: "#0a56e8",
+        previsao: () => {
+          const q = new Array(VALORES).fill(0);
+          recentes.forEach((r) => q[r]++);
+          return q.indexOf(Math.max(...q));
+        }
+      },
       { nome: "Fortuna", faz: "escolhe ao acaso", cor: "#b27a00", previsao: sorte }
     ];
     const placares = metodos.map((m) => {

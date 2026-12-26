@@ -1,0 +1,147 @@
+{
+  "endereco": "https://86henriquesilva.github.io",
+  "familias": {
+    "estudo": {
+      "classe": "b",
+      "estilos": ["estilo", "estudos"]
+    },
+    "historia": {
+      "classe": "",
+      "estilos": ["estilo"]
+    },
+    "projeto": {
+      "classe": "proj",
+      "estilos": ["estilo", "projetos"]
+    }
+  },
+  "menus": {
+    "estudo": {
+      "rotulo": "Principal",
+      "itens": [
+        ["index.html", "Início"],
+        ["caso-cancelamento.html", "Clientes"],
+        ["caso-impressao.html", "Hospital"],
+        ["caso-nvcups.html", "nvCUPS"],
+        ["caso-margem.html", "Lucro"]
+      ]
+    },
+    "historia": {
+      "rotulo": "Seções",
+      "itens": [
+        ["index.html", "Início"],
+        ["#trajetoria", "Trajetória"],
+        ["#hospital", "Hospital"],
+        ["#projetos", "Projetos"],
+        ["#visao", "Visão"],
+        ["#formacao", "Formação"],
+        ["#contato", "Contato"]
+      ]
+    },
+    "projeto": {
+      "rotulo": "Projetos",
+      "itens": [
+        ["index.html", "Início"],
+        ["historia.html", "Minha história"],
+        ["dulce.html", "D.U.L.C.E."],
+        ["aton.html", "Aton"],
+        ["nvcups.html", "nvCUPS"],
+        ["homelab.html", "Homelab"],
+        ["laboratorio.html", "Laboratório"]
+      ]
+    },
+    "inicio": {
+      "rotulo": "Principal",
+      "itens": [
+        ["#nvcups", "nvCUPS"],
+        ["#estudos", "Estudos"],
+        ["#dulce", "D.U.L.C.E."],
+        ["#curriculo", "Currículo"],
+        ["#experiencia", "Experiência"],
+        ["#formacao", "Formação"],
+        ["#sobre", "Sobre"],
+        ["#contato", "Contato"],
+        ["historia.html", "Minha história"]
+      ]
+    }
+  },
+  "paginas": [
+    {
+      "id": "index",
+      "titulo": "Henrique Silva | Análise de dados, Python e automação",
+      "descricao": "Estudos de caso em dados com SQL e Python, automação em ambiente hospitalar e currículo que se monta para a sua vaga.",
+      "familia": "estudo",
+      "menu": "inicio"
+    },
+    {
+      "id": "caso-cancelamento",
+      "titulo": "Quem vai cancelar? | Henrique Silva",
+      "descricao": "Estudo de cancelamento com SQL e Python: 7.267 clientes, filtros para explorar e recomendação de por onde começar.",
+      "familia": "estudo"
+    },
+    {
+      "id": "caso-impressao",
+      "titulo": "Onde poupar papel? | Henrique Silva",
+      "descricao": "Estudo com dados simulados de um hospital: por que cobrar quem imprime mais não funciona e onde está a economia.",
+      "familia": "estudo"
+    },
+    {
+      "id": "caso-nvcups",
+      "titulo": "nvCUPS, estudo de caso | Henrique Silva",
+      "descricao": "Como criei um servidor de impressão auditado, com réplica ensaiada e rotinas automáticas, para uma unidade hospitalar.",
+      "familia": "estudo"
+    },
+    {
+      "id": "caso-margem",
+      "titulo": "Por que o lucro caiu? | Henrique Silva",
+      "descricao": "Estudo com dados simulados: como separar o peso de cada causa na queda do lucro e comparar cenários.",
+      "familia": "estudo"
+    },
+    {
+      "id": "historia",
+      "titulo": "Minha história | Henrique Silva",
+      "tituloSocial": "Minha história, Henrique Silva",
+      "descricao": "Comecei consertando nobreak e sigo sem deixar nada parar. Infraestrutura, automação e dados. Corte a energia, acompanhe a trajetória e teste meus projetos.",
+      "familia": "historia"
+    },
+    {
+      "id": "dulce",
+      "titulo": "D.U.L.C.E.",
+      "tituloSocial": "D.U.L.C.E., projeto de Henrique Silva",
+      "descricao": "Plataforma própria de estatística e análise preditiva: coleta, confere, testa e explica os dados sem ninguém apertar um botão.",
+      "familia": "projeto",
+      "atalhos": ["aton", "nvcups", "homelab"]
+    },
+    {
+      "id": "aton",
+      "titulo": "Aton",
+      "tituloSocial": "Aton, projeto de Henrique Silva",
+      "descricao": "O coletor de dados que ficou três dias desligado e recuperou sozinho tudo o que perdeu.",
+      "familia": "projeto",
+      "atalhos": ["dulce", "nvcups", "laboratorio"]
+    },
+    {
+      "id": "nvcups",
+      "titulo": "nvCUPS",
+      "tituloSocial": "nvCUPS, projeto de Henrique Silva",
+      "descricao": "Servidor de impressão com auditoria. Mexa no painel de demonstração: páginas, folhas, frente e verso e busca por código.",
+      "familia": "projeto",
+      "atalhos": ["dulce", "aton", "laboratorio"]
+    },
+    {
+      "id": "homelab",
+      "titulo": "Homelab | Henrique Silva",
+      "tituloSocial": "Homelab, laboratório de Henrique Silva",
+      "descricao": "Meu laboratório em casa com Proxmox: onde rodam meus projetos e onde ensaio mudanças antes da produção.",
+      "familia": "projeto",
+      "atalhos": ["dulce", "nvcups", "aton"]
+    },
+    {
+      "id": "laboratorio",
+      "titulo": "Laboratório",
+      "tituloSocial": "Laboratório, projeto de Henrique Silva",
+      "descricao": "Teste um modelo que prevê cancelamento, descubra por que o lucro encolheu e veja um relatório se organizar.",
+      "familia": "projeto",
+      "atalhos": ["dulce", "aton", "nvcups"]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Henrique Silva | Análise de dados, Python e automação</title>
 <meta name="description" content="Estudos de caso em dados com SQL e Python, automação em ambiente hospitalar e currículo que se monta para a sua vaga.">
 <link rel="canonical" href="https://86henriquesilva.github.io/">
@@ -13,75 +14,307 @@
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2b30">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226r">
-<link rel="stylesheet" href="assets/b.css?v=20261226r">
+<link rel="stylesheet" href="assets/estilo.css?v=a95519be5e">
+<link rel="stylesheet" href="assets/estudos.css?v=a95519be5e">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Edson Henrique Ferreira da Silva", "alternateName": "Henrique Silva", "url": "https://86henriquesilva.github.io", "image": "https://86henriquesilva.github.io/imagens/henrique.jpg", "jobTitle": "Técnico de informática", "address": {"@type": "PostalAddress", "addressRegion": "PE", "addressCountry": "BR"}, "sameAs": ["https://www.linkedin.com/in/henriquesilvatech/", "https://github.com/86HenriqueSilva"], "knowsAbout": ["Análise de dados", "Python", "SQL", "Automação", "Linux"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uninassau"}]}}</script>
 </head>
 <body class="b">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="#nvcups">nvCUPS</a><a href="#estudos">Estudos</a><a href="#dulce">D.U.L.C.E.</a><a href="#curriculo">Currículo</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="historia.html">Minha história</a></nav>
 <main id="conteudo">
-<header class="heroi"><div class="in">
-  <div class="fala"><h1>Descubro por que o número mudou. E construo o que resolve.</h1>
-    <p class="lead"><strong>Análise de dados, Python e automação.</strong> Sou Edson Henrique Ferreira da Silva e trago mais de 15 anos de tecnologia, com servidores Linux e vivência em hospitais.</p>
-    <a class="btn escuro" href="#estudos">Ver os estudos</a><a class="btn contorno" href="#curriculo">Currículo por vaga</a>
-    <p class="lema-topo"><a href="#sobre">Em busca de conhecimento e crescimento, de forma constante.</a></p></div>
-  <figure class="achado"><figcaption>De cada dois clientes novos, um vai embora. Depois de quatro anos, sai menos de um em cada dez.</figcaption><svg id="curva" role="img" aria-label="Taxa de cancelamento por tempo de casa: 51% até 6 meses, 34,7% de 7 a 12, 28,1% de 13 a 24, 19,7% de 25 a 48 e 9,2% depois disso"></svg><p>Taxa de cancelamento por meses de casa. <a href="caso-cancelamento.html">Ver como cheguei aqui</a></p></figure>
-</div></header>
-
-<section class="band vitrine-nv" id="nvcups"><div class="in"><div class="cab"><h2>Este sistema eu criei, e um hospital usa todo dia</h2><div><p>O nvCUPS cuida de mais de 50 impressoras: mostra quem imprimiu, qual fila travou e quanto o papel poupado vale em reais. O relatório chega à gestão por e-mail.</p></div></div>
-  <a class="janela" href="caso-nvcups.html#telas"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" alt="Painel do nvCUPS com impressões, páginas, folhas, linha do tempo e análise automática do mês"></a>
-  <p class="nota">Tela do programa real, com dados inventados.</p>
-  <a class="btn" href="caso-nvcups.html#telas">Ver todas as telas</a><a class="btn vazado" href="caso-nvcups.html#relatorio">Ver o relatório</a><a class="btn vazado" href="nvcups.html">Mexer na demonstração</a></div></section>
-
-<section class="band" id="estudos"><div class="in"><h2>Quatro perguntas, do problema à recomendação</h2>
-  <ol class="casos">
-    <li><a href="caso-cancelamento.html"><h3>Quem vai cancelar, e para quem ligar primeiro?</h3><p class="resposta">568 clientes ativos reúnem três sinais de risco. São 1 em cada 10, e é por eles que eu começaria.</p><p>Python, SQL e aprendizado de máquina, com a base pública de um desafio da Alura.</p><u>Ler o estudo</u></a></li>
-    <li><a href="caso-impressao.html"><h3>Onde um hospital pode poupar papel?</h3><p class="resposta">Não é onde mais se imprime. Dois setores guardam 70% da economia que falta.</p><p>SQL, indicadores e um plano que você monta. Dados simulados.</p><u>Ler o estudo</u></a></li>
-    <li><a href="caso-nvcups.html"><h3>Como trocar um servidor que não pode parar?</h3><p class="resposta">Com réplica ensaiada: cerca de 16 minutos para voltar, e a impressão continuou.</p><p>Linux, Python, PostgreSQL e Docker, em produção em uma unidade hospitalar.</p><u>Ler o estudo</u></a></li>
-    <li><a href="caso-margem.html"><h3>As vendas subiram. Por que o lucro caiu?</h3><p class="resposta">Quatro causas mudaram juntas. Dá para medir o peso de cada uma, sem sobra.</p><p>Decomposição de margem e comparação de cenários. Dados simulados.</p><u>Ler o estudo</u></a></li>
-  </ol></div></section>
-
-<section class="band dulce" id="dulce"><div class="in"><div class="duo"><div><h2>Oito métodos contra o acaso. Nenhum venceu, e eu sei provar.</h2><p>A D.U.L.C.E. é minha plataforma de estatística e análise preditiva. Ela coleta, testa e explica os dados sozinha, a cada 15 minutos.</p><p>Ela me ensinou o mais difícil em dados: não me enganar. Previsão gravada antes, teste final aberto uma única vez e o acaso como adversário.</p><a class="btn" href="dulce.html">Conhecer a D.U.L.C.E.</a></div><img src="imagens/dulce-grande.jpg" width="900" height="900" loading="lazy" alt="Logo DULCE: um cérebro de circuitos em ciano e roxo com um olho no centro"></div>
-  <div class="parceiros"><a href="aton.html"><h3>Aton, quem busca</h3><p>Coleta os dados, encontra as lacunas e corrige sozinho. Ficou três dias desligado e não perdeu nenhum.</p><u>Conhecer o Aton</u></a><a href="homelab.html"><h3>Homelab, onde eu ensaio</h3><p>Meu Proxmox em casa hospeda os dois. Foi ali que ensaiei reconstruir o nvCUPS do zero antes de fazer isso no hospital.</p><u>Entrar no homelab</u></a></div></div></section>
-
-<section class="band nevoa" id="curriculo"><div class="in">
-  <div class="cab nao"><h2>Qual vaga você precisa preencher?</h2><div><p>Escolha e o currículo se monta na hora. Dá para salvar em PDF ou copiar o link já na vaga certa.</p></div></div>
-  <div class="vagas nao" id="vagas" role="group" aria-label="Vagas"></div>
-  <p class="frase-vaga nao" id="frase" aria-live="polite"></p>
-  <div class="mesa-cv" id="mesa-curriculo"><article id="folha" tabindex="0" aria-label="Currículo montado para a vaga"></article>
-  <div class="nao"><div id="graficos"></div></div></div>
-  <div class="acoes nao"><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" id="pdf">Salvar em PDF</button><button class="btn claro" id="link">Copiar link desta vaga</button></div>
-</div></section>
-
-<section class="band" id="competencias"><div class="in"><div class="cab"><h2>O que sei fazer, e onde provei</h2><p>Só entra aqui o que tem projeto, certificado ou uso no trabalho por trás.</p></div><div class="provas"><div><h3>Análise de dados</h3><dl><div><dt>Python e Pandas</dt><dd>Tratamento e modelo do estudo de cancelamento</dd></div><div><dt>SQL</dt><dd>Consultas abertas nos dois estudos, em DuckDB</dd></div><div><dt>Análise exploratória e indicadores</dt><dd>Taxas, recortes e controle de variáveis no estudo 1</dd></div><div><dt>Aprendizado de máquina</dt><dd>Random Forest no estudo 1, equipe do FinSight AI</dd></div><div><dt>Power BI</dt><dd>Em estudo, com 11 horas de cursos</dd></div></dl></div><div><h3>Automação</h3><dl><div><dt>Python e Selenium</dt><dd>Rotinas do nvCUPS e robô de chamados em teste</dd></div><div><dt>PowerShell</dt><dd>Avisos sonoros do hospital, com código aberto</dd></div><div><dt>Agendamento e alertas</dt><dd>20 rotinas próprias no servidor de impressão</dd></div><div><dt>Integração de sistemas</dt><dd>Active Directory, contadores de impressoras e e-mail</dd></div></dl></div><div><h3>Infraestrutura</h3><dl><div><dt>Linux</dt><dd>Servidores Ubuntu no trabalho e em casa</dd></div><div><dt>CUPS</dt><dd>Serviço de impressão de uma unidade hospitalar</dd></div><div><dt>pfSense e VPN</dt><dd>Firewall implantado e reconhecido em carta</dd></div><div><dt>Docker e Proxmox</dt><dd>Teste e produção separados, réplica para desastre</dd></div><div><dt>Oracle Cloud</dt><dd>Certificação Foundations Associate</dd></div></dl></div><div><h3>Desenvolvimento</h3><dl><div><dt>FastAPI e PostgreSQL</dt><dd>Painel do nvCUPS</dd></div><div><dt>Git e GitHub</dt><dd>Versão e publicação dos servidores e deste site</dd></div><div><dt>TypeScript, HTML e CSS</dt><dd>Este site, sem framework</dd></div><div><dt>Testes automatizados</dt><dd>276 no projeto D.U.L.C.E.</dd></div></dl></div></div></div></section>
-
-<section class="band grafite" id="experiencia"><div class="in"><div class="cab"><h2>Comecei consertando nobreak. Sigo sem deixar nada parar.</h2><p>Essa experiência é meu diferencial em dados: sei como a informação nasce, o que a estraga no caminho e quem depende dela.</p></div><ol class="exp"><li><b>2024 até hoje</b><div><h3>Técnico de informática</h3><p class="onde">Hospital Nossa Senhora das Graças (Hospital Alfa), FGH</p><p>Criei o nvCUPS, automatizei os avisos sonoros e contribuí para a acreditação ONA Nível 1. Atendo o MV SOUL em 1º e 2º níveis.</p></div></li><li><b>2023</b><div><h3>Estágio em sistemas</h3><p class="onde">Gruner</p><p>Automatizei em dupla o relatório de faturamento, com Python e Pandas.</p></div></li><li><b>2017 a 2023</b><div><h3>Consultor por conta própria</h3><p class="onde">H.info</p><p>Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte.</p></div></li><li><b>2013 a 2016</b><div><h3>Analista de TI</h3><p class="onde">Ponto Forte Construções, filial Recife</p><p>Implantei o firewall pfSense e cuidei de servidores e ERP.</p></div></li><li><b>2010 a 2013</b><div><h3>Analista de sistemas</h3><p class="onde">Instituto de Olhos do Recife</p><p>Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde.</p></div></li><li><b>2008 a 2010</b><div><h3>Técnico de bancada</h3><p class="onde">Tamar Informática</p><p>Comecei pelo conserto de nobreaks.</p></div></li></ol></div></section>
-
-<section class="band eu" id="sobre"><div class="in duo"><img src="imagens/henrique.jpg" width="880" height="1100" loading="lazy" alt="Henrique, de óculos, blazer e gravata"><div><h2>Prazer, Henrique.</h2><p class="lema">Em busca de conhecimento e crescimento, de forma constante.</p><p>Sou de Pernambuco. Fiz minha primeira faculdade depois de anos de prática, porque quis sair do suporte e chegar aos dados. Hoje curso Ciência da Computação.</p><p>Gosto de software livre, de documentar o que faço e de perguntas difíceis. Procuro uma equipe onde eu possa analisar, automatizar e ver o resultado sendo usado.</p><figure class="versiculo"><p>Estou onde estou primeiro por Deus, e depois pelas minhas escolhas.</p><blockquote>“Assim, pois, isto não depende do que quer, nem do que corre, mas de Deus, que se compadece.”</blockquote><figcaption>Romanos 9:16, Almeida Revista e Corrigida</figcaption></figure><a class="btn escuro" href="historia.html">Conhecer minha história</a></div></div></section>
-
-<section class="band nevoa" id="formacao"><div class="in"><h2>Formação e certificações</h2><div class="duas"><div><h3>Graduação</h3><ul class="lisa"><li><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b>Uninassau, 2.000 h. Concluído em 2025</li><li><b>Bacharelado em Ciência da Computação</b>Wyden. Em andamento, previsão de 2029</li></ul></div><div><h3>Certificações profissionais</h3><ul class="lisa"><li><b>Oracle Cloud Infrastructure 2025 Foundations Associate</b>Oracle, junho de 2026</li><li><b>Google Data Analytics</b>Google, 8 cursos, 2024. <a href="https://coursera.org/verify/professional-cert/JKJ3ZJYKZZ8L">Verificar</a></li></ul></div><div><h3>Cursos técnicos</h3><ul class="lisa"><li><b>Desenvolvimento de Sistemas</b>Escola Técnica FAT, 1.200 h. Concluído em 2026</li><li><b>Informática</b>Leiaut, com o professor Carielo, 1.130 h. Concluído em 2009</li><li><b>Marketing</b>Escola Técnica FAT, 800 h. Concluído em 2025</li></ul></div><div><h3>Bootcamps</h3><ul class="lisa"><li><b>Back-end com Kotlin</b>DIO e TQI, 112 h, 2023</li><li><b>Cloud AWS</b>DIO, 73 h, 2023</li><li><b>Python para análise de dados</b>DIO, 68 h, 2024</li></ul></div><div><h3>Cursos livres mais longos</h3><ul class="lisa"><li><b>Programação Java</b>ADM&amp;TEC e Seteq, 440 h, 2022</li><li><b>Front-end</b>Softex Pernambuco, 276 h, 2023</li><li><b>IA aplicada à visão computacional</b>Facti e Softex, 240 h, 2024</li><li><b>Google AI Essentials</b>Google, 2025. <a href="https://coursera.org/verify/6VFOSU2VO1Q1">Verificar</a></li></ul></div></div>
-  <h3 class="sub">Acervo completo</h3><div class="find"><input id="busca" type="search" placeholder="Buscar: python, sql, linux, 2024" aria-label="Buscar formação"><span id="conta" aria-live="polite"></span></div><ul class="all" id="lista"></ul></div></section>
-
-<section class="band" id="codigo"><div class="in"><div class="cab"><h2>Projetos e código</h2><p>O que é público está aberto para leitura. O que é interno ou pessoal tem página própria, com o código explicado.</p></div><ul class="outros">
-  <li><h3>nvCUPS</h3><p>Servidor de impressão auditado, em Python, FastAPI, PostgreSQL e Docker.</p><p class="elos"><a href="caso-nvcups.html">Estudo de caso</a> <a href="caso-nvcups.html#telas">Telas</a> <a href="nvcups.html">Demonstração</a> <span>Código fechado, é interno</span></p></li>
-  <li><h3>FinSight AI</h3><p>Saúde financeira com aprendizado de máquina, em equipe, no hackathon ONE G9 de 2026. Fui o analista de dados.</p><p class="elos"><a href="https://github.com/No-Country-simulation/G9-BR-TEAM-20">Código</a></p></li>
-  <li><h3>Cancelamento de clientes</h3><p>Análise da base e modelo de previsão, em Python.</p><p class="elos"><a href="caso-cancelamento.html">Estudo de caso</a> <a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Análise</a> <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Modelo</a></p></li>
-  <li><h3>Consultas deste site</h3><p>O SQL e os scripts que geraram os números dos estudos.</p><p class="elos"><a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/main/analises">Código</a></p></li>
-  <li><h3>Avisos sonoros do hospital</h3><p>Horários fixos, sorteio equilibrado e registro, em PowerShell.</p><p class="elos"><a href="historia.html#avisos">Demonstração</a> <a href="https://github.com/86HenriqueSilva/execucao_de_audio_powershell">Código</a></p></li>
-  <li><h3>Visão computacional</h3><p>Cadernos do curso, com redes neurais, OCR e reconhecimento facial.</p><p class="elos"><a href="historia.html#visao">Demonstração</a> <a href="https://github.com/86HenriqueSilva/Facti_Visao_Computacional">Cadernos</a></p></li>
-  <li><h3>D.U.L.C.E.</h3><p>Estatística e análise preditiva, com previsões gravadas antes e conferidas depois. PostgreSQL, Docker e 276 testes.</p><p class="elos"><a href="dulce.html">Página do projeto</a> <span>Código fechado</span></p></li>
-  <li><h3>Aton</h3><p>Coletor que ficou três dias desligado e recuperou sozinho os 30 registros que faltavam.</p><p class="elos"><a href="aton.html">Página do projeto</a> <span>Código fechado</span></p></li>
-  <li><h3>Homelab</h3><p>Proxmox em um notebook, com servidores virtuais, VPN e cópias testadas. É onde ensaio antes de mexer em produção.</p><p class="elos"><a href="homelab.html">Página do projeto</a></p></li>
-</ul></div></section>
-
-<section class="band sol fim" id="contato"><div class="in"><h2>Tem um número que ninguém explica?</h2><p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
-  <button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a></div></section>
+<header class="heroi">
+  <div class="in">
+    <div class="fala">
+      <h1>Descubro por que o número mudou. E construo o que resolve.</h1>
+      <p class="lead"><strong>Análise de dados, Python e automação.</strong> Sou Edson Henrique Ferreira da Silva e
+        trago mais de 15 anos de tecnologia, com servidores Linux e vivência em hospitais.</p>
+      <a class="btn escuro" href="#estudos">Ver os estudos</a><a class="btn contorno" href="#curriculo">Currículo
+        por vaga</a>
+      <p class="lema-topo"><a href="#sobre">Em busca de conhecimento e crescimento, de forma constante.</a></p>
+    </div>
+    <figure class="achado">
+      <figcaption>De cada dois clientes novos, um vai embora. Depois de quatro anos, sai menos de um em cada
+        dez.</figcaption>
+      <svg id="curva" role="img" aria-label="Taxa de cancelamento por tempo de casa: 51% até 6 meses, 34,7% de 7 a 12, 28,1% de 13 a 24, 19,7% de 25 a 48 e 9,2% depois disso"></svg>
+      <p>Taxa de cancelamento por meses de casa. <a href="caso-cancelamento.html">Ver como cheguei aqui</a></p>
+    </figure>
+  </div>
+</header>
+<section class="band vitrine-nv" id="nvcups">
+  <div class="in">
+    <div class="cab">
+      <h2>Este sistema eu criei, e um hospital usa todo dia</h2>
+      <div>
+        <p>O nvCUPS cuida de mais de 50 impressoras: mostra quem imprimiu, qual fila travou e quanto o papel poupado
+          vale em reais. O relatório chega à gestão por e-mail.</p>
+      </div>
+    </div>
+    <a class="janela" href="caso-nvcups.html#telas"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" alt="Painel do nvCUPS com impressões, páginas, folhas, linha do tempo e análise automática do mês"></a>
+    <p class="nota">Tela do programa real, com dados inventados.</p>
+    <a class="btn" href="caso-nvcups.html#telas">Ver todas as
+      telas</a><a class="btn vazado" href="caso-nvcups.html#relatorio">Ver o
+      relatório</a><a class="btn vazado" href="nvcups.html">Mexer na demonstração</a>
+  </div>
+</section>
+<section class="band" id="estudos">
+  <div class="in">
+    <h2>Quatro perguntas, do problema à recomendação</h2>
+    <ol class="casos">
+      <li><a href="caso-cancelamento.html">
+      <h3>Quem vai cancelar, e para quem ligar primeiro?</h3>
+      <p class="resposta">568 clientes ativos reúnem três sinais de risco. São 1 em cada 10, e é por eles que eu
+        começaria.</p>
+      <p>Python, SQL e aprendizado de máquina, com a base pública de um desafio da Alura.</p>
+      <u>Ler o estudo</u></a></li>
+      <li><a href="caso-impressao.html">
+      <h3>Onde um hospital pode poupar papel?</h3>
+      <p class="resposta">Não é onde mais se imprime. Dois setores guardam 70% da economia que falta.</p>
+      <p>SQL, indicadores e um plano que você monta. Dados simulados.</p>
+      <u>Ler o estudo</u></a></li>
+      <li><a href="caso-nvcups.html">
+      <h3>Como trocar um servidor que não pode parar?</h3>
+      <p class="resposta">Com réplica ensaiada: cerca de 16 minutos para voltar, e a impressão continuou.</p>
+      <p>Linux, Python, PostgreSQL e Docker, em produção em uma unidade hospitalar.</p>
+      <u>Ler o estudo</u></a></li>
+      <li><a href="caso-margem.html">
+      <h3>As vendas subiram. Por que o lucro caiu?</h3>
+      <p class="resposta">Quatro causas mudaram juntas. Dá para medir o peso de cada uma, sem sobra.</p>
+      <p>Decomposição de margem e comparação de cenários. Dados simulados.</p>
+      <u>Ler o estudo</u></a></li>
+    </ol>
+  </div>
+</section>
+<section class="band dulce" id="dulce">
+  <div class="in">
+    <div class="duo">
+      <div>
+        <h2>Oito métodos contra o acaso. Nenhum venceu, e eu sei provar.</h2>
+        <p>A D.U.L.C.E. é minha plataforma de estatística e análise preditiva. Ela coleta, testa e explica os dados
+          sozinha, a cada 15 minutos.</p>
+        <p>Ela me ensinou o mais difícil em dados: não me enganar. Previsão gravada antes, teste final aberto uma
+          única vez e o acaso como adversário.</p>
+        <a class="btn" href="dulce.html">Conhecer a D.U.L.C.E.</a>
+      </div>
+      <img src="imagens/dulce-grande.jpg" width="900" height="900" loading="lazy" alt="Logo DULCE: um cérebro de circuitos em ciano e roxo com um olho no centro">
+    </div>
+    <div class="parceiros">
+      <a href="aton.html">
+      <h3>Aton, quem busca</h3>
+      <p>Coleta os dados, encontra as lacunas e corrige sozinho. Ficou três dias desligado e não perdeu nenhum.</p>
+      <u>Conhecer o Aton</u></a><a href="homelab.html">
+      <h3>Homelab, onde eu ensaio</h3>
+      <p>Meu Proxmox em casa hospeda os dois. Foi ali que ensaiei reconstruir o nvCUPS do zero antes de fazer isso
+        no hospital.</p>
+      <u>Entrar no homelab</u></a>
+    </div>
+  </div>
+</section>
+<section class="band nevoa" id="curriculo">
+  <div class="in">
+    <div class="cab nao">
+      <h2>Qual vaga você precisa preencher?</h2>
+      <div>
+        <p>Escolha e o currículo se monta na hora. Dá para salvar em PDF ou copiar o link já na vaga certa.</p>
+      </div>
+    </div>
+    <div class="vagas nao" id="vagas" role="group" aria-label="Vagas"></div>
+    <p class="frase-vaga nao" id="frase" aria-live="polite"></p>
+    <div class="mesa-cv" id="mesa-curriculo">
+      <article id="folha" tabindex="0" aria-label="Currículo montado para a vaga"></article>
+      <div class="nao">
+        <div id="graficos"></div>
+      </div>
+    </div>
+    <div class="acoes nao">
+      <button class="btn azul" data-contato="whatsapp">Chamar no
+        WhatsApp</button><button class="btn azul" data-contato="email">Enviar
+        e-mail</button><button class="btn escuro" id="pdf">Salvar em
+        PDF</button><button class="btn claro" id="link">Copiar link desta vaga</button>
+    </div>
+  </div>
+</section>
+<section class="band" id="competencias">
+  <div class="in">
+    <div class="cab">
+      <h2>O que sei fazer, e onde provei</h2>
+      <p>Só entra aqui o que tem projeto, certificado ou uso no trabalho por trás.</p>
+    </div>
+    <div class="provas">
+      <div><h3>Análise de dados</h3><dl><div><dt>Python e Pandas</dt><dd>Tratamento e modelo do estudo de cancelamento</dd></div><div><dt>SQL</dt><dd>Consultas abertas nos dois estudos, em DuckDB</dd></div><div><dt>Análise exploratória e indicadores</dt><dd>Taxas, recortes e controle de variáveis no estudo 1</dd></div><div><dt>Aprendizado de máquina</dt><dd>Random Forest no estudo 1, equipe do FinSight AI</dd></div><div><dt>Power BI</dt><dd>Em estudo, com 11 horas de cursos</dd></div></dl></div>
+<div><h3>Automação</h3><dl><div><dt>Python e Selenium</dt><dd>Rotinas do nvCUPS e robô de chamados em teste</dd></div><div><dt>PowerShell</dt><dd>Avisos sonoros do hospital, com código aberto</dd></div><div><dt>Agendamento e alertas</dt><dd>20 rotinas próprias no servidor de impressão</dd></div><div><dt>Integração de sistemas</dt><dd>Active Directory, contadores de impressoras e e-mail</dd></div></dl></div>
+<div><h3>Infraestrutura</h3><dl><div><dt>Linux</dt><dd>Servidores Ubuntu no trabalho e em casa</dd></div><div><dt>CUPS</dt><dd>Serviço de impressão de uma unidade hospitalar</dd></div><div><dt>pfSense e VPN</dt><dd>Firewall implantado e reconhecido em carta</dd></div><div><dt>Docker e Proxmox</dt><dd>Teste e produção separados, réplica para desastre</dd></div><div><dt>Oracle Cloud</dt><dd>Certificação Foundations Associate</dd></div></dl></div>
+<div><h3>Desenvolvimento</h3><dl><div><dt>FastAPI e PostgreSQL</dt><dd>Painel do nvCUPS</dd></div><div><dt>Git e GitHub</dt><dd>Versão e publicação dos servidores e deste site</dd></div><div><dt>TypeScript, HTML e CSS</dt><dd>Este site, sem framework</dd></div><div><dt>Testes automatizados</dt><dd>276 no projeto D.U.L.C.E.</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+<section class="band grafite" id="experiencia">
+  <div class="in">
+    <div class="cab">
+      <h2>Comecei consertando nobreak. Sigo sem deixar nada parar.</h2>
+      <p>Essa experiência é meu diferencial em dados: sei como a informação nasce, o que a estraga no caminho e quem
+        depende dela.</p>
+    </div>
+    <ol class="exp">
+      <li><b>2024 até hoje</b><div><h3>Técnico de informática</h3><p class="onde">Hospital Nossa Senhora das Graças (Hospital Alfa), FGH</p><p>Criei o nvCUPS, automatizei os avisos sonoros e contribuí para a acreditação ONA Nível 1. Atendo o MV SOUL em 1º e 2º níveis.</p></div></li>
+<li><b>2023</b><div><h3>Estágio em sistemas</h3><p class="onde">Gruner</p><p>Automatizei em dupla o relatório de faturamento, com Python e Pandas.</p></div></li>
+<li><b>2017 a 2023</b><div><h3>Consultor por conta própria</h3><p class="onde">H.info</p><p>Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte.</p></div></li>
+<li><b>2013 a 2016</b><div><h3>Analista de TI</h3><p class="onde">Ponto Forte Construções, filial Recife</p><p>Implantei o firewall pfSense e cuidei de servidores e ERP.</p></div></li>
+<li><b>2010 a 2013</b><div><h3>Analista de sistemas</h3><p class="onde">Instituto de Olhos do Recife</p><p>Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde.</p></div></li>
+<li><b>2008 a 2010</b><div><h3>Técnico de bancada</h3><p class="onde">Tamar Informática</p><p>Comecei pelo conserto de nobreaks.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="band eu" id="sobre">
+  <div class="in duo">
+    <img src="imagens/henrique.jpg" width="880" height="1100" loading="lazy" alt="Henrique, de óculos, blazer e gravata">
+    <div>
+      <h2>Prazer, Henrique.</h2>
+      <p class="lema">Em busca de conhecimento e crescimento, de forma constante.</p>
+      <p>Sou de Pernambuco. Fiz minha primeira faculdade depois de anos de prática, porque quis sair do suporte e
+        chegar aos dados. Hoje curso Ciência da Computação.</p>
+      <p>Gosto de software livre, de documentar o que faço e de perguntas difíceis. Procuro uma equipe onde eu possa
+        analisar, automatizar e ver o resultado sendo usado.</p>
+      <figure class="versiculo">
+        <p>Estou onde estou primeiro por Deus, e depois pelas minhas escolhas.</p>
+        <blockquote>“Assim, pois, isto não depende do que quer, nem do que corre, mas de Deus, que se
+          compadece.”</blockquote>
+        <figcaption>Romanos 9:16, Almeida Revista e Corrigida</figcaption>
+      </figure>
+      <a class="btn escuro" href="historia.html">Conhecer minha história</a>
+    </div>
+  </div>
+</section>
+<section class="band nevoa" id="formacao">
+  <div class="in">
+    <h2>Formação e certificações</h2>
+    <div class="duas">
+      <div>
+        <h3>Graduação</h3>
+        <ul class="lisa">
+          <li><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b>Uninassau, 2.000 h. Concluído em 2025</li>
+          <li><b>Bacharelado em Ciência da Computação</b>Wyden. Em andamento, previsão de 2029</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificações profissionais</h3>
+        <ul class="lisa">
+          <li><b>Oracle Cloud Infrastructure 2025 Foundations Associate</b>Oracle, junho de 2026</li>
+          <li><b>Google Data Analytics</b>Google, 8 cursos, 2024.
+            <a href="https://coursera.org/verify/professional-cert/JKJ3ZJYKZZ8L">Verificar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cursos técnicos</h3>
+        <ul class="lisa">
+          <li><b>Desenvolvimento de Sistemas</b>Escola Técnica FAT, 1.200 h. Concluído em 2026</li>
+          <li><b>Informática</b>Leiaut, com o professor Carielo, 1.130 h. Concluído em 2009</li>
+          <li><b>Marketing</b>Escola Técnica FAT, 800 h. Concluído em 2025</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bootcamps</h3>
+        <ul class="lisa">
+          <li><b>Back-end com Kotlin</b>DIO e TQI, 112 h, 2023</li>
+          <li><b>Cloud AWS</b>DIO, 73 h, 2023</li>
+          <li><b>Python para análise de dados</b>DIO, 68 h, 2024</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cursos livres mais longos</h3>
+        <ul class="lisa">
+          <li><b>Programação Java</b>ADM&amp;TEC e Seteq, 440 h, 2022</li>
+          <li><b>Front-end</b>Softex Pernambuco, 276 h, 2023</li>
+          <li><b>IA aplicada à visão computacional</b>Facti e Softex, 240 h, 2024</li>
+          <li><b>Google AI Essentials</b>Google, 2025.
+            <a href="https://coursera.org/verify/6VFOSU2VO1Q1">Verificar</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Acervo completo</h3>
+    <div class="find">
+      <input id="busca" type="search" placeholder="Buscar: python, sql, linux, 2024" aria-label="Buscar formação"><span id="conta" aria-live="polite"></span>
+    </div>
+    <ul class="all" id="lista"></ul>
+  </div>
+</section>
+<section class="band" id="codigo">
+  <div class="in">
+    <div class="cab">
+      <h2>Projetos e código</h2>
+      <p>O que é público está aberto para leitura. O que é interno ou pessoal tem página própria, com o código
+        explicado.</p>
+    </div>
+    <ul class="outros">
+      <li>
+      <h3>nvCUPS</h3>
+      <p>Servidor de impressão auditado, em Python, FastAPI, PostgreSQL e Docker.</p>
+      <p class="elos"><a href="caso-nvcups.html">Estudo de caso</a> <a href="caso-nvcups.html#telas">Telas</a>
+        <a href="nvcups.html">Demonstração</a> <span>Código fechado, é interno</span></p>
+      </li>
+      <li>
+      <h3>FinSight AI</h3>
+      <p>Saúde financeira com aprendizado de máquina, em equipe, no hackathon ONE G9 de 2026. Fui o analista de
+        dados.</p>
+      <p class="elos"><a href="https://github.com/No-Country-simulation/G9-BR-TEAM-20">Código</a></p>
+      </li>
+      <li>
+      <h3>Cancelamento de clientes</h3>
+      <p>Análise da base e modelo de previsão, em Python.</p>
+      <p class="elos"><a href="caso-cancelamento.html">Estudo de caso</a>
+        <a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Análise</a>
+        <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Modelo</a></p>
+      </li>
+      <li>
+      <h3>Consultas deste site</h3>
+      <p>O SQL e os scripts que geraram os números dos estudos.</p>
+      <p class="elos"><a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/main/analises">Código</a></p>
+      </li>
+      <li>
+      <h3>Avisos sonoros do hospital</h3>
+      <p>Horários fixos, sorteio equilibrado e registro, em PowerShell.</p>
+      <p class="elos"><a href="historia.html#avisos">Demonstração</a>
+        <a href="https://github.com/86HenriqueSilva/execucao_de_audio_powershell">Código</a></p>
+      </li>
+      <li>
+      <h3>Visão computacional</h3>
+      <p>Cadernos do curso, com redes neurais, OCR e reconhecimento facial.</p>
+      <p class="elos"><a href="historia.html#visao">Demonstração</a>
+        <a href="https://github.com/86HenriqueSilva/Facti_Visao_Computacional">Cadernos</a></p>
+      </li>
+      <li>
+      <h3>D.U.L.C.E.</h3>
+      <p>Estatística e análise preditiva, com previsões gravadas antes e conferidas depois. PostgreSQL, Docker e 276
+        testes.</p>
+      <p class="elos"><a href="dulce.html">Página do projeto</a> <span>Código fechado</span></p>
+      </li>
+      <li>
+      <h3>Aton</h3>
+      <p>Coletor que ficou três dias desligado e recuperou sozinho os 30 registros que faltavam.</p>
+      <p class="elos"><a href="aton.html">Página do projeto</a> <span>Código fechado</span></p>
+      </li>
+      <li>
+      <h3>Homelab</h3>
+      <p>Proxmox em um notebook, com servidores virtuais, VPN e cópias testadas. É onde ensaio antes de mexer em
+        produção.</p>
+      <p class="elos"><a href="homelab.html">Página do projeto</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="band sol fim" id="contato">
+  <div class="in">
+    <h2>Tem um número que ninguém explica?</h2>
+    <p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar
+      e-mail</button><button class="btn escuro" data-contato="copiar">Copiar
+      e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  </div>
+</section>
 </main>
-<script src="assets/inicio.js?v=20261226r"></script>
+<script src="assets/index.js?v=a95519be5e"></script>
 </body>
 </html>

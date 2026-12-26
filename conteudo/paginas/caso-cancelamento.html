@@ -1,0 +1,159 @@
+<header class="capa azulao">
+  <div class="in">
+    <p class="tipo">Estudo de caso com base pública</p>
+    <h1>Quem vai cancelar, e para quem ligar primeiro?</h1>
+    <p class="lead">A Telecom X perdeu 1 em cada 4 clientes. A equipe de retenção não consegue ligar para todos. Por
+      onde ela começa?</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>Pelos 568 clientes ativos com contrato mensal, fibra óptica e cheque eletrônico. No histórico, 58% de quem
+      tinha os três sinais cancelou.</p>
+  </div>
+</div>
+<article class="texto">
+  <h2>Os dados</h2>
+  <p>São 7.267 clientes e 21 colunas: perfil, serviços contratados, tipo de contrato, forma de pagamento, valores e
+    se a pessoa cancelou. A base é pública, do programa Oracle Next Education com a Alura, e a empresa é fictícia.</p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+    <table class="tab dic">
+      <caption>Colunas que decidiram a análise</caption>
+      <thead>
+        <tr><th>Coluna</th><th>O que diz</th><th>Exemplo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Evasao</td><td>Se o cliente cancelou</td><td>Sim, Não</td></tr>
+        <tr><td>Meses_Contrato</td><td>Tempo de casa</td><td>9</td></tr>
+        <tr><td>Tipo_Contrato</td><td>Prazo assumido</td><td>Mês a mês, Um ano, Dois anos</td></tr>
+        <tr><td>Metodo_Pagamento</td><td>Como paga a conta</td><td>Cheque eletrônico</td></tr>
+        <tr><td>Valor_Mensal</td><td>Mensalidade</td><td>65,60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>A preparação</h2>
+  <p>Os dados chegam em JSON com campos dentro de campos. Abri a estrutura em tabela, traduzi as colunas e converti
+    valores que vinham como texto.</p>
+  <p>Havia 224 clientes sem informação de cancelamento. O perfil deles se parece com o de quem ficou, então os
+    tratei como ativos. É uma premissa minha. Se fossem retirados, a taxa iria de 25,7% para 26,5%, e a conclusão
+    seria a mesma.</p>
+  <h2>O que aparece primeiro</h2>
+  <p>O contrato mensal cancela quase quatro vezes mais que o de um ano.</p>
+  <div id="g-contrato"></div>
+  <div id="s-contrato"></div>
+  <h2>Mas será que é o contrato?</h2>
+  <p>Esta é a pergunta que evita um erro caro. Cliente novo cancela mais e também costuma ter contrato mensal. O
+    culpado poderia ser só o tempo de casa. Então comparei pessoas com o <strong>mesmo tempo</strong>:</p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+    <table class="tab">
+      <caption>Taxa de cancelamento por tempo de casa e contrato</caption>
+      <thead>
+        <tr><th>Tempo de casa</th><th>Contrato mensal</th><th>Um ano ou mais</th><th>Clientes com prazo</th></tr>
+      </thead>
+      <tbody id="g-controle"></tbody>
+    </table>
+  </div>
+  <p>A diferença continua em todas as linhas. O contrato importa mesmo entre clientes com o mesmo tempo de casa.</p>
+  <div id="s-controle"></div>
+  <h2>Explore você</h2>
+  <p>Combine os filtros e veja onde o risco cresce ou some.</p>
+  <div class="painel-ex">
+    <div id="filtros"></div>
+    <button class="btn escuro" id="limpar">Limpar filtros</button>
+    <dl class="medidas">
+      <div>
+        <dt>Clientes no recorte</dt>
+        <dd id="e-clientes"></dd>
+      </div>
+      <div>
+        <dt>Cancelaram</dt>
+        <dd id="e-taxa"></dd>
+      </div>
+      <div>
+        <dt>Pontos em relação à média</dt>
+        <dd id="e-dif"></dd>
+      </div>
+    </dl>
+    <h3>Cancelamento por meses de casa</h3>
+    <div id="e-tempo"></div>
+    <p id="e-leitura" class="leitura" aria-live="polite"></p>
+  </div>
+  <h2>Os três sinais juntos</h2>
+  <p>Contrato mensal, fibra óptica e cheque eletrônico. Contei quantos sinais cada cliente tem:</p>
+  <div id="g-alvo"></div>
+  <div id="s-alvo"></div>
+  <h2>O modelo, e por que "taxa de acerto" engana</h2>
+  <p>Treinei um Random Forest para calcular o risco de cada cliente. Ele acerta 78% dos casos. Parece ótimo, até
+    lembrar que responder sempre "ninguém cancela" acertaria <span id="m-ingenuo"></span>, sem encontrar um único
+    cliente em risco.</p>
+  <p>Por isso uso outras duas medidas. <strong>Precisão:</strong> de cada 100 avisos, quantos estavam certos?
+    <strong>Recall:</strong> de cada 100 que cancelaram, quantos o modelo encontrou? Uma costuma subir quando a outra
+    cai. Mexa no corte e veja:</p>
+  <div class="painel-ex">
+    <label class="regua" for="corte">Avisar quando o risco passar de
+      <b id="corte-v"></b></label><input type="range" id="corte" min="0" max="16" value="8">
+    <div class="modelo">
+      <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+        <table class="tab matriz">
+          <caption>Matriz de confusão</caption>
+          <thead>
+            <tr><td></td><th>Modelo não avisou</th><th>Modelo avisou</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Ficou</th><td class="bom"><b id="vn"></b>acerto</td><td class="ruim"><b id="fp"></b>alarme
+              falso</td></tr>
+            <tr><th>Cancelou</th><td class="ruim"><b id="fn"></b>escapou</td><td class="bom"><b id="vp"></b>encontrado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <figcaption>Curva ROC, AUC de <span id="m-auc"></span></figcaption>
+        <svg id="roc" viewBox="0 0 300 310" role="img" aria-label="Curva ROC do modelo, acima da linha do acaso"></svg>
+      </figure>
+    </div>
+    <dl class="medidas quatro">
+      <div>
+        <dt>Acurácia</dt>
+        <dd id="acu"></dd>
+      </div>
+      <div>
+        <dt>Precisão</dt>
+        <dd id="pre"></dd>
+      </div>
+      <div>
+        <dt>Recall</dt>
+        <dd id="rec"></dd>
+      </div>
+      <div>
+        <dt>F1, equilíbrio das duas</dt>
+        <dd id="f1"></dd>
+      </div>
+    </dl>
+    <p id="m-leitura" class="leitura" aria-live="polite"></p>
+  </div>
+  <p>Treino com <span id="m-treino"></span> e teste com <span id="m-teste"></span>, sem mistura. Como só um quarto
+    cancela, equilibrei as classes com SMOTE, apenas no treino.</p>
+  <p>Qual corte escolher? Ligar é barato perto de perder um cliente. Eu começaria em 40%: encontra 79% de quem ia
+    sair, e pouco mais da metade das ligações acerta o alvo.</p>
+  <p class="nota">Resultados refeitos em dezembro de 2026. O caderno original no GitHub mostra recall de 72%, porque
+    as versões das bibliotecas eram outras. <a href="laboratorio.html#churn">Ver os clientes ordenados por
+    risco</a></p>
+  <h2>O que eu recomendo</h2>
+  <ol class="reco">
+    <li><b>Ligar primeiro para os 568 clientes com três sinais.</b> Eles representam cerca de 50 mil em
+      mensalidades.</li>
+    <li><b>Oferecer contrato de um ano ainda nos primeiros seis meses,</b> quando metade dos novos vai embora.</li>
+    <li><b>Investigar a fibra óptica.</b> O dado mostra que esses clientes saem mais, mas não diz se é preço ou
+      qualidade.</li>
+    <li><b>Medir com um grupo de controle.</b> Ligar para metade do grupo e comparar, para saber se a ação
+      funciona.</li>
+  </ol>
+  <h2>O que este estudo não prova</h2>
+  <p>Ele mostra associação, e não causa. Quem escolhe contrato longo pode já ser mais fiel. Só o teste com grupo de
+    controle separa as duas coisas.</p>
+  <p>O modelo tem limites parecidos. Ele aprendeu com uma foto da base, sem datas, então não diz quando o cliente
+    vai sair. E a empresa é fictícia: em uma real, eu treinaria de novo e acompanharia o acerto mês a mês.</p>
+  <p class="codigo"><a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Análise no GitHub</a>
+    <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Modelo no GitHub</a></p>
+</article>
+{{contato}}

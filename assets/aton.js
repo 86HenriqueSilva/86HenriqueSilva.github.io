@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // src/base.ts
+  // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   function el(tag, texto, classe) {
     const e = document.createElement(tag);
@@ -9,6 +9,7 @@
     return e;
   }
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var VERSAO = new URL(document.currentScript.src).search;
   function animar(alvo, quadro) {
     let ativo = false, antes = 0;
     const passo = (t) => {
@@ -28,7 +29,7 @@
     }).observe(alvo);
   }
 
-  // src/coleta.ts
+  // src/componentes/coleta.ts
   var TOTAL = 96;
   function iniciarColeta() {
     const quadro = $("quadro"), log = $("log"), botao = $("derrubar");
@@ -105,7 +106,7 @@
     });
   }
 
-  // src/contato.ts
+  // src/nucleo/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
   var assunto = "o seu trabalho";
@@ -115,8 +116,10 @@
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-contato]");
       if (!b) return;
-      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
-      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "whatsapp")
+        window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email")
+        location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
       if (b.dataset.contato === "copiar") {
         const antes = b.textContent;
         try {
@@ -133,12 +136,13 @@
     });
   }
 
-  // src/energia.ts
+  // src/nucleo/energia.ts
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
-    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
-    });
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname))
+      navigator.serviceWorker.register("sw.js").catch(() => {
+      });
     const aviso = document.createElement("p");
     aviso.className = "sem-rede";
     aviso.setAttribute("role", "status");
@@ -153,8 +157,13 @@
     });
   }
 
-  // src/projetos/aton.ts
-  var DIAS = [["Dom, 6", 4, 1], ["Seg, 7", 9, 9], ["Ter, 8", 9, 9], ["Qua, 9", 9, 9]];
+  // src/paginas/aton.ts
+  var DIAS = [
+    ["Dom, 6", 4, 1],
+    ["Seg, 7", 9, 9],
+    ["Ter, 8", 9, 9],
+    ["Qua, 9", 9, 9]
+  ];
   var OUTRAS = ["Federal", "Mega-Sena"];
   function iniciarQueda() {
     const area = $("dias"), botao = $("religar"), log = $("log-queda");
@@ -182,9 +191,11 @@
     botao.onclick = () => {
       const voltar = botao.dataset.fim;
       if (voltar) {
-        buracos.forEach((b) => b.itens.forEach((i) => {
-          i.className = "falta";
-        }));
+        buracos.forEach(
+          (b) => b.itens.forEach((i) => {
+            i.className = "falta";
+          })
+        );
         placar(0);
         log.replaceChildren();
         anotar("servidor sem resposta", "mau");
@@ -194,7 +205,9 @@
       }
       botao.disabled = true;
       anotar("servidor ligado, procurando lacunas");
-      const fila = buracos.flatMap((b) => b.itens.map((i, k) => ({ i, nome: b.nome, fim: k === b.itens.length - 1, q: b.itens.length })));
+      const fila = buracos.flatMap(
+        (b) => b.itens.map((i, k) => ({ i, nome: b.nome, fim: k === b.itens.length - 1, q: b.itens.length }))
+      );
       let v = 0;
       const passo = () => {
         const f = fila.shift();

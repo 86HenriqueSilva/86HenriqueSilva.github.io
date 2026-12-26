@@ -1,0 +1,10 @@
+# gerados
+*.html
+assets/*.js
+sw.js
+dados/
+# conteúdo e moldes são HTML com marcadores
+conteudo/**/*.html
+moldes/
+package-lock.json
+README.md

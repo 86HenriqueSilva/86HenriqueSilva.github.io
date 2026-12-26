@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // src/base.ts
+  // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   function el(tag, texto, classe) {
     const e = document.createElement(tag);
@@ -10,8 +10,9 @@
   }
   var numero = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var VERSAO = new URL(document.currentScript.src).search;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226r`);
+    const r = await fetch(`dados/${nome}.json${VERSAO}`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -41,7 +42,7 @@
     return [g, l, a];
   }
 
-  // src/churn.ts
+  // src/componentes/churn.ts
   function iniciarChurn(b) {
     const c = $("clientes"), controle = $("quantos"), real = [...b.ordem].map(Number);
     const acumulado = real.reduce((s, v) => (s.push(s[s.length - 1] + v), s), [0]);
@@ -96,7 +97,7 @@
     });
   }
 
-  // src/contato.ts
+  // src/nucleo/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
   var assunto = "o seu trabalho";
@@ -106,8 +107,10 @@
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-contato]");
       if (!b) return;
-      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
-      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "whatsapp")
+        window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email")
+        location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
       if (b.dataset.contato === "copiar") {
         const antes = b.textContent;
         try {
@@ -124,12 +127,13 @@
     });
   }
 
-  // src/energia.ts
+  // src/nucleo/energia.ts
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
-    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
-    });
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname))
+      navigator.serviceWorker.register("sw.js").catch(() => {
+      });
     const aviso = document.createElement("p");
     aviso.className = "sem-rede";
     aviso.setAttribute("role", "status");
@@ -144,14 +148,35 @@
     });
   }
 
-  // src/margem.ts
-  var PAES = { parte: 0.5, custo: 0.45 };
-  var BOLOS = { custo: 0.75 };
-  function margem(c) {
-    const parte = PAES.parte - c.mix / 100, custo = (parte * PAES.custo + (1 - parte) * BOLOS.custo) * (1 + c.custo / 100);
-    return 1 - custo / ((1 + c.preco / 100) * (1 - c.desconto / 100));
+  // src/calculos/margem.ts
+  var CAUSAS = ["mix", "preco", "desconto", "custo"];
+  var VENDA = 1e5;
+  var PAO = { parte: 0.5, custo: 0.45 };
+  var BOLO = { custo: 0.75 };
+  function resultado(c) {
+    const partePao = PAO.parte - c.mix / 100;
+    const custoMedio = partePao * PAO.custo + (1 - partePao) * BOLO.custo;
+    const receita = VENDA * (1 + c.preco / 100) * (1 - c.desconto / 100);
+    const custos = VENDA * custoMedio * (1 + c.custo / 100);
+    const lucro = receita - custos;
+    return { receita, custos, lucro, margem: lucro / receita };
   }
-  var NOMES = [["mix", "Venda mudou"], ["preco", "Preço"], ["desconto", "Descontos"], ["custo", "Farinha"]];
+  function ordens(itens) {
+    if (itens.length < 2) return [itens];
+    return itens.flatMap(
+      (item, i) => ordens([...itens.slice(0, i), ...itens.slice(i + 1)]).map((resto) => [item, ...resto])
+    );
+  }
+  var TODAS_AS_ORDENS = ordens(CAUSAS);
+
+  // src/componentes/margem.ts
+  var margem = (c) => resultado(c).margem;
+  var NOMES = [
+    ["mix", "Venda mudou"],
+    ["preco", "Preço"],
+    ["desconto", "Descontos"],
+    ["custo", "Farinha"]
+  ];
   var pct = (v, sinal = false) => (sinal && v > 0 ? "+" : "") + (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   function iniciarMargem() {
     const ponte = $("ponte"), colunas = ["Antes", ...NOMES.map((n) => n[1]), "Agora"].map((n) => {
@@ -192,9 +217,21 @@
     desenhar();
   }
 
-  // src/relatorio.ts
-  var ANTES = [["Ana Exemplo", "27", "Particular", "consulta 01", "300", ""], ["Bruno Modelo", "53", "Azul - Parceira", "CONSULTA A1", "115", ""], ["Carla Amostra", "71", "Convênio Sol", "consulta 03", "100", ""], ["Ana Exemplo", "27", "Particular", "Exame", "180", ""], ["Davi Teste", "41", "Convênio Lua", "Consulta 02", "115", ""]];
-  var DEPOIS = [["P-df0616dd", "18 a 39", "Particular", "Consulta", "300", "Clínica"], ["P-4141ff5e", "40 a 59", "Azul - Parceira", "Consulta", "115", "Parceira"], ["P-83e58b5d", "60 ou mais", "Convênio Sol", "Consulta", "100", "Cooperativa"], ["P-df0616dd", "18 a 39", "Particular", "Exame", "180", "Clínica"], ["P-0af88012", "40 a 59", "Convênio Lua", "Consulta", "115", "Cooperativa"]];
+  // src/componentes/relatorio.ts
+  var ANTES = [
+    ["Ana Exemplo", "27", "Particular", "consulta 01", "300", ""],
+    ["Bruno Modelo", "53", "Azul - Parceira", "CONSULTA A1", "115", ""],
+    ["Carla Amostra", "71", "Convênio Sol", "consulta 03", "100", ""],
+    ["Ana Exemplo", "27", "Particular", "Exame", "180", ""],
+    ["Davi Teste", "41", "Convênio Lua", "Consulta 02", "115", ""]
+  ];
+  var DEPOIS = [
+    ["P-df0616dd", "18 a 39", "Particular", "Consulta", "300", "Clínica"],
+    ["P-4141ff5e", "40 a 59", "Azul - Parceira", "Consulta", "115", "Parceira"],
+    ["P-83e58b5d", "60 ou mais", "Convênio Sol", "Consulta", "100", "Cooperativa"],
+    ["P-df0616dd", "18 a 39", "Particular", "Exame", "180", "Clínica"],
+    ["P-0af88012", "40 a 59", "Convênio Lua", "Consulta", "115", "Cooperativa"]
+  ];
   var SINAIS = "abcdef0123456789#%&*";
   function decifrar(td, final, atraso) {
     if (calmo || td.textContent === final) {
@@ -228,7 +265,7 @@
     botao.onclick = trocar;
   }
 
-  // src/projetos/laboratorio.ts
+  // src/paginas/laboratorio.ts
   iniciarContato();
   iniciarNobreak();
   iniciarMargem();

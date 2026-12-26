@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Edson Henrique Ferreira da Silva",
+    "alternateName": "Henrique Silva",
+    "url": "https://86henriquesilva.github.io",
+    "image": "https://86henriquesilva.github.io/imagens/henrique.jpg",
+    "jobTitle": "Técnico de informática",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "PE",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.linkedin.com/in/henriquesilvatech/", "https://github.com/86HenriqueSilva"],
+    "knowsAbout": ["Análise de dados", "Python", "SQL", "Automação", "Linux"],
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Uninassau"
+      }
+    ]
+  }
+}

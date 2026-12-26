@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Por que o lucro caiu? | Henrique Silva</title>
 <meta name="description" content="Estudo com dados simulados: como separar o peso de cada causa na queda do lucro e comparar cenários.">
 <link rel="canonical" href="https://86henriquesilva.github.io/caso-margem.html">
@@ -13,34 +14,100 @@
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2b30">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226r">
-<link rel="stylesheet" href="assets/b.css?v=20261226r">
+<link rel="stylesheet" href="assets/estilo.css?v=a95519be5e">
+<link rel="stylesheet" href="assets/estudos.css?v=a95519be5e">
+
 </head>
 <body class="b">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html">nvCUPS</a><a href="caso-margem.html" aria-current=page>Lucro</a></nav>
+<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html">nvCUPS</a><a href="caso-margem.html" aria-current="page">Lucro</a></nav>
 <main id="conteudo">
-<header class="capa grafite"><div class="in"><p class="tipo">Estudo de caso com dados simulados</p><h1>As vendas subiram. Por que o lucro caiu?</h1><p class="lead">Uma padaria reajustou os preços, vendeu mais em reais e terminou o mês com menos lucro. Cada pessoa culpa uma coisa. Quem tem razão?</p></div></header>
-<div class="resumo sol"><div class="in"><p>O desconto foi o que mais pesou, por pouco. Ingredientes e troca de pão por bolo vieram logo atrás, e o reajuste compensou só uma parte.</p></div></div>
+<header class="capa grafite">
+  <div class="in">
+    <p class="tipo">Estudo de caso com dados simulados</p>
+    <h1>As vendas subiram. Por que o lucro caiu?</h1>
+    <p class="lead">Uma padaria reajustou os preços, vendeu mais em reais e terminou o mês com menos lucro. Cada
+      pessoa culpa uma coisa. Quem tem razão?</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>O desconto foi o que mais pesou, por pouco. Ingredientes e troca de pão por bolo vieram logo atrás, e o
+      reajuste compensou só uma parte.</p>
+  </div>
+</div>
 <article class="texto">
-<p class="aviso-sim">A padaria e os valores são inventados. Usei esta técnica em um desafio profissional de análise de dados, mas aquele material é confidencial.</p>
-<h2>O que aconteceu</h2><p>Em um mês, quatro coisas mudaram ao mesmo tempo: o cliente trocou parte do pão por bolo, que rende menos por real vendido. O preço subiu 6%. A loja deu 5% de desconto. E os ingredientes ficaram 8% mais caros.</p>
-<h2>Quanto pesou cada causa</h2><p>Efeito de cada mudança no lucro do mês, em uma loja que vendia R$ 100 mil:</p><div id="g-real"></div><p id="total-real" class="leitura"></p>
-<h2>Como separei as causas</h2><p>O caminho comum é mudar uma causa por vez e anotar a diferença. O problema é que <strong>a ordem altera o resultado</strong>. Se o desconto entra antes ou depois do reajuste, o peso dele muda.</p><p>Para não escolher uma ordem a dedo, calculei as 24 ordens possíveis e tirei a média. Essa técnica se chama valor de Shapley. Ela trata todas as causas do mesmo jeito, e a soma dos efeitos fecha com a queda total, sem sobra.</p><p>Faz diferença de verdade. No <a href="laboratorio.html#margem">laboratório</a>, com uma ordem só, a culpada parece ser a farinha. Com a média de todas, é o desconto.</p>
-<h2>Monte outro cenário</h2><p>E se a loja não tivesse dado desconto? E se o reajuste fosse maior? As diferenças abaixo comparam com o que aconteceu.</p>
-<div class="painel-ex"><div class="escolhas"><button data-cenario="{}">O que aconteceu</button><button data-cenario='{"desconto":0}'>Sem desconto</button><button data-cenario='{"preco":12}'>Reajuste de 12%</button><button data-cenario='{"mix":0}'>Sem troca por bolo</button></div>
-<div class="regua-dupla"><div><label for="c-mix">Troca de pão por bolo <b id="v-mix"></b></label><input type="range" id="c-mix" min="0" max="30" value="15"></div><div><label for="c-preco">Reajuste de preço <b id="v-preco"></b></label><input type="range" id="c-preco" min="0" max="15" value="6"></div><div><label for="c-desconto">Descontos dados <b id="v-desconto"></b></label><input type="range" id="c-desconto" min="0" max="15" value="5"></div><div><label for="c-custo">Alta dos ingredientes <b id="v-custo"></b></label><input type="range" id="c-custo" min="0" max="20" value="8"></div></div>
-<div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><caption>Comparação por mês</caption><thead><tr><td></td><th>Antes</th><th>Aconteceu</th><th>Seu cenário</th></tr></thead><tbody id="dre"></tbody></table></div><h3>Causas no seu cenário</h3><div id="g-cenario"></div><p id="m-cenario" class="leitura" aria-live="polite"></p></div>
-<h2>O que eu recomendo</h2><ol class="reco"><li><b>Rever o desconto primeiro.</b> Foi a maior causa, depende só da loja e pode mudar amanhã.</li><li><b>Olhar a margem por produto,</b> e não só a venda total. O bolo aumenta o movimento e reduz o que sobra.</li><li><b>Negociar os ingredientes</b> ou comparar fornecedores. Foi a segunda maior causa.</li><li><b>Subir preço por último.</b> O modelo supõe que o cliente não compra menos, e isso precisa de teste.</li></ol>
-<h2>O que este estudo não mostra</h2><p>A quantidade vendida ficou fixa para isolar as causas. Na vida real, preço maior costuma derrubar parte das vendas. Também ficaram fora aluguel, salários e impostos: é lucro bruto, e não o que sobra no fim.</p>
+  <p class="aviso-sim">A padaria e os valores são inventados. Usei esta técnica em um desafio profissional de
+    análise de dados, mas aquele material é confidencial.</p>
+  <h2>O que aconteceu</h2>
+  <p>Em um mês, quatro coisas mudaram ao mesmo tempo: o cliente trocou parte do pão por bolo, que rende menos por
+    real vendido. O preço subiu 6%. A loja deu 5% de desconto. E os ingredientes ficaram 8% mais caros.</p>
+  <h2>Quanto pesou cada causa</h2>
+  <p>Efeito de cada mudança no lucro do mês, em uma loja que vendia R$ 100 mil:</p>
+  <div id="g-real"></div>
+  <p id="total-real" class="leitura"></p>
+  <h2>Como separei as causas</h2>
+  <p>O caminho comum é mudar uma causa por vez e anotar a diferença. O problema é que <strong>a ordem altera o
+    resultado</strong>. Se o desconto entra antes ou depois do reajuste, o peso dele muda.</p>
+  <p>Para não escolher uma ordem a dedo, calculei as 24 ordens possíveis e tirei a média. Essa técnica se chama
+    valor de Shapley. Ela trata todas as causas do mesmo jeito, e a soma dos efeitos fecha com a queda total, sem
+    sobra.</p>
+  <p>Faz diferença de verdade. No <a href="laboratorio.html#margem">laboratório</a>, com uma ordem só, a culpada
+    parece ser a farinha. Com a média de todas, é o desconto.</p>
+  <h2>Monte outro cenário</h2>
+  <p>E se a loja não tivesse dado desconto? E se o reajuste fosse maior? As diferenças abaixo comparam com o que
+    aconteceu.</p>
+  <div class="painel-ex">
+    <div class="escolhas">
+      <button data-cenario="{}">O que aconteceu</button><button data-cenario='{"desconto":0}'>Sem
+        desconto</button><button data-cenario='{"preco":12}'>Reajuste de
+        12%</button><button data-cenario='{"mix":0}'>Sem troca por bolo</button>
+    </div>
+    <div class="regua-dupla">
+      <div><label for="c-mix">Troca de pão por bolo <b id="v-mix"></b></label><input type="range" id="c-mix" min="0" max="30" value="15"></div>
+<div><label for="c-preco">Reajuste de preço <b id="v-preco"></b></label><input type="range" id="c-preco" min="0" max="15" value="6"></div>
+<div><label for="c-desconto">Descontos dados <b id="v-desconto"></b></label><input type="range" id="c-desconto" min="0" max="15" value="5"></div>
+<div><label for="c-custo">Alta dos ingredientes <b id="v-custo"></b></label><input type="range" id="c-custo" min="0" max="20" value="8"></div>
+    </div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table class="tab">
+        <caption>Comparação por mês</caption>
+        <thead>
+          <tr><td></td><th>Antes</th><th>Aconteceu</th><th>Seu cenário</th></tr>
+        </thead>
+        <tbody id="dre"></tbody>
+      </table>
+    </div>
+    <h3>Causas no seu cenário</h3>
+    <div id="g-cenario"></div>
+    <p id="m-cenario" class="leitura" aria-live="polite"></p>
+  </div>
+  <h2>O que eu recomendo</h2>
+  <ol class="reco">
+    <li><b>Rever o desconto primeiro.</b> Foi a maior causa, depende só da loja e pode mudar amanhã.</li>
+    <li><b>Olhar a margem por produto,</b> e não só a venda total. O bolo aumenta o movimento e reduz o que
+      sobra.</li>
+    <li><b>Negociar os ingredientes</b> ou comparar fornecedores. Foi a segunda maior causa.</li>
+    <li><b>Subir preço por último.</b> O modelo supõe que o cliente não compra menos, e isso precisa de teste.</li>
+  </ol>
+  <h2>O que este estudo não mostra</h2>
+  <p>A quantidade vendida ficou fixa para isolar as causas. Na vida real, preço maior costuma derrubar parte das
+    vendas. Também ficaram fora aluguel, salários e impostos: é lucro bruto, e não o que sobra no fim.</p>
 </article>
-<section class="band sol fim" id="contato"><div class="in"><h2>Tem um número que ninguém explica?</h2><p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
-  <button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a></div></section>
+<section class="band sol fim" id="contato">
+  <div class="in">
+    <h2>Tem um número que ninguém explica?</h2>
+    <p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar
+      e-mail</button><button class="btn escuro" data-contato="copiar">Copiar
+      e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  </div>
+</section>
 </main>
-<script src="assets/margem.js?v=20261226r"></script>
+<script src="assets/caso-margem.js?v=a95519be5e"></script>
 </body>
 </html>

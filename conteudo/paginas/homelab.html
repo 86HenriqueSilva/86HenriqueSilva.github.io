@@ -1,0 +1,137 @@
+<header class="band sol">
+  <div class="in cab">
+    <h1>Quebro em casa para não quebrar no trabalho.</h1>
+    <p>Meu homelab é um notebook com Proxmox. Nele rodam meus projetos, e nele ensaio mudanças, falhas e
+      recuperações antes de chegar perto de um servidor de verdade.</p>
+  </div>
+</header>
+<section class="band noite" id="mapa">
+  <div class="in">
+    <div class="cab">
+      <h2>Cabe em cima da mesa</h2>
+      <p>Um Dell com Core i5 de sétima geração e 16 GB de memória. Equipamento simples, tratado com regra de
+        produção.</p>
+    </div>
+    <div class="predio">
+      <div class="andar">
+        <b>Aton</b><span>Máquina virtual que coleta os dados</span>
+      </div>
+      <div class="andar">
+        <b>D.U.L.C.E.</b><span>Máquina virtual com PostgreSQL, Docker e modelos</span>
+      </div>
+      <div class="andar livre">
+        <b>Área de ensaio</b><span>Máquinas criadas para testar e descartar</span>
+      </div>
+      <div class="base">
+        <b>Proxmox</b><span>Um notebook, uma rede e um disco externo de 2 TB</span>
+      </div>
+    </div>
+    <p class="nota">Acesso de fora só por VPN de código aberto. Cópias de segurança também fora de casa.</p>
+  </div>
+</section>
+<section class="band" id="caminho">
+  <div class="in">
+    <div class="cab">
+      <h2>Laboratório, teste, produção. Nessa ordem.</h2>
+      <p>É a minha regra, e foi assim com o <a href="caso-nvcups.html">nvCUPS</a>, o servidor de impressão que criei
+        para o hospital. A capacidade de executar veio dos testes.</p>
+    </div>
+    <ol class="ensaio">
+      <li><b>Escrever o roteiro</b>
+      <p>O que fazer se o servidor sumir virou um script, e não uma lembrança. Ele confere a integridade de cada
+        arquivo antes de usar.</p>
+      </li>
+      <li><b>Destruir e refazer em casa</b>
+      <p>Em uma máquina isolada, o script reconstruiu o serviço do zero em 56 segundos, com os dados íntegros.</p>
+      </li>
+      <li><b>Validar em ambiente de teste</b>
+      <p>No hospital, teste e produção têm painéis e bancos separados. Mudança nova passa primeiro pelo teste.</p>
+      </li>
+      <li><b>Fazer ao vivo, com volta garantida</b>
+      <p>Desliguei o servidor principal e uma réplica assumiu a impressão. O original ficou preservado, pronto para
+        voltar.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band nevoa" id="heranca">
+  <div class="in">
+    <div class="cab">
+      <h2>O que saiu daqui e foi trabalhar</h2>
+      <p>Ideias que nasceram nos meus projetos de casa e hoje fazem parte do nvCUPS.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table class="tab heranca">
+        <thead>
+          <tr><th>Aprendi em casa</th><th>Virou no hospital</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E-mails da D.U.L.C.E. com análise explicada</td><td>Relatório semanal e mensal para a gestão, com
+            custo em reais</td></tr>
+          <tr><td>Alerta de falha do Aton, na hora</td><td>Aviso automático quando uma cópia falha ou uma fila
+            trava</td></tr>
+          <tr><td>Desconfiar do dado antes de concluir</td><td>Anomalias tratadas como indício, com verificação
+            humana</td></tr>
+          <tr><td>Restaurar a D.U.L.C.E. depois da pane do disco</td><td>Plano de recuperação escrito, ensaiado e
+            cronometrado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="band azulao" id="pane">
+  <div class="in">
+    <div class="cab">
+      <h2>Quando o disco morreu de verdade</h2>
+      <div>
+        <p>Em 16 de novembro de 2026 troquei o SSD do Proxmox, que vinha falhando, e a D.U.L.C.E. ficou sem disco. A
+          recuperação levou cerca de 40 minutos.</p>
+        <button class="btn" id="reviver">Reviver a recuperação</button>
+      </div>
+    </div>
+    <ol class="linha-pane" id="linha-pane">
+      <li><b>18h22</b><span>Começa o diagnóstico, só com comandos de leitura</span></li>
+      <li><b>18h30</b><span>As imagens de segurança passam no teste de integridade</span></li>
+      <li><b>18h34</b><span>A máquina é restaurada em 127 segundos, com a rede desligada</span></li>
+      <li><b>18h49</b><span>Rotinas pausadas. Só então a rede volta</span></li>
+      <li><b>18h58</b><span>O banco recebe a cópia da madrugada, em uma só transação</span></li>
+      <li><b>19h00</b><span>276 testes aprovados. O serviço está de volta</span></li>
+    </ol>
+    <p class="nota">Horários do relatório do incidente. A rede ficou desligada para nenhuma automação trabalhar com
+      dados antigos.</p>
+  </div>
+</section>
+<section class="band" id="regras">
+  <div class="in">
+    <h2>O que esse laboratório me ensinou</h2>
+    <dl class="ficha">
+      <div>
+        <dt>Três cópias, dois meios, uma fora</dt>
+        <dd>Quem tem uma cópia não tem nenhuma. O banco é salvo todo dia, e a máquina inteira, toda semana.</dd>
+      </div>
+      <div>
+        <dt>Cópia boa é a que já voltou</dt>
+        <dd>Cada imagem passa por teste de integridade, e a restauração já foi feita para valer.</dd>
+      </div>
+      <div>
+        <dt>A causa não era o disco</dt>
+        <dd>O SSD antigo registrava 248 desligamentos bruscos. O problema era energia, e a falha do disco foi a
+          consequência.</dd>
+      </div>
+      <div>
+        <dt>Mudar sem perder a volta</dt>
+        <dd>Migrei o Aton de uma máquina física para uma virtual, conferi mais de 47 mil registros e guardei a
+          antiga, desligada, como reserva.</dd>
+      </div>
+      <div>
+        <dt>Escrever enquanto acontece</dt>
+        <dd>Todo incidente vira relatório, com linha do tempo, causa e prevenção.</dd>
+      </div>
+      <div>
+        <dt>Próximos estudos</dt>
+        <dd>Firewall dedicado e um controlador de domínio em Linux, cada um em sua máquina virtual.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+{{convite}}

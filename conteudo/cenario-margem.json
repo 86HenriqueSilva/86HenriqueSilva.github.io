@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mix",
+    "nome": "Troca de pão por bolo",
+    "maximo": 30,
+    "valor": 15
+  },
+  {
+    "id": "preco",
+    "nome": "Reajuste de preço",
+    "maximo": 15,
+    "valor": 6
+  },
+  {
+    "id": "desconto",
+    "nome": "Descontos dados",
+    "maximo": 15,
+    "valor": 5
+  },
+  {
+    "id": "custo",
+    "nome": "Alta dos ingredientes",
+    "maximo": 20,
+    "valor": 8
+  }
+]

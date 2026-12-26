@@ -1,0 +1,94 @@
+[
+  {
+    "grupo": "Análise de dados",
+    "itens": [
+      {
+        "nome": "Python e Pandas",
+        "prova": "Tratamento e modelo do estudo de cancelamento"
+      },
+      {
+        "nome": "SQL",
+        "prova": "Consultas abertas nos dois estudos, em DuckDB"
+      },
+      {
+        "nome": "Análise exploratória e indicadores",
+        "prova": "Taxas, recortes e controle de variáveis no estudo 1"
+      },
+      {
+        "nome": "Aprendizado de máquina",
+        "prova": "Random Forest no estudo 1, equipe do FinSight AI"
+      },
+      {
+        "nome": "Power BI",
+        "prova": "Em estudo, com 11 horas de cursos"
+      }
+    ]
+  },
+  {
+    "grupo": "Automação",
+    "itens": [
+      {
+        "nome": "Python e Selenium",
+        "prova": "Rotinas do nvCUPS e robô de chamados em teste"
+      },
+      {
+        "nome": "PowerShell",
+        "prova": "Avisos sonoros do hospital, com código aberto"
+      },
+      {
+        "nome": "Agendamento e alertas",
+        "prova": "20 rotinas próprias no servidor de impressão"
+      },
+      {
+        "nome": "Integração de sistemas",
+        "prova": "Active Directory, contadores de impressoras e e-mail"
+      }
+    ]
+  },
+  {
+    "grupo": "Infraestrutura",
+    "itens": [
+      {
+        "nome": "Linux",
+        "prova": "Servidores Ubuntu no trabalho e em casa"
+      },
+      {
+        "nome": "CUPS",
+        "prova": "Serviço de impressão de uma unidade hospitalar"
+      },
+      {
+        "nome": "pfSense e VPN",
+        "prova": "Firewall implantado e reconhecido em carta"
+      },
+      {
+        "nome": "Docker e Proxmox",
+        "prova": "Teste e produção separados, réplica para desastre"
+      },
+      {
+        "nome": "Oracle Cloud",
+        "prova": "Certificação Foundations Associate"
+      }
+    ]
+  },
+  {
+    "grupo": "Desenvolvimento",
+    "itens": [
+      {
+        "nome": "FastAPI e PostgreSQL",
+        "prova": "Painel do nvCUPS"
+      },
+      {
+        "nome": "Git e GitHub",
+        "prova": "Versão e publicação dos servidores e deste site"
+      },
+      {
+        "nome": "TypeScript, HTML e CSS",
+        "prova": "Este site, sem framework"
+      },
+      {
+        "nome": "Testes automatizados",
+        "prova": "276 no projeto D.U.L.C.E."
+      }
+    ]
+  }
+]

@@ -2,57 +2,119 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aton</title>
 <meta name="description" content="O coletor de dados que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
 <link rel="canonical" href="https://86henriquesilva.github.io/aton.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Aton, projeto de Henrique Silva">
 <meta property="og:description" content="O coletor de dados que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
 <meta property="og:url" content="https://86henriquesilva.github.io/aton.html">
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2b30">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226r">
-<link rel="stylesheet" href="assets/projetos.css?v=20261226r">
+<link rel="stylesheet" href="assets/estilo.css?v=a95519be5e">
+<link rel="stylesheet" href="assets/projetos.css?v=a95519be5e">
+
 </head>
 <body class="proj">
-<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html" aria-current=page>Aton</a><a href="nvcups.html">nvCUPS</a><a href="homelab.html">Homelab</a><a href="laboratorio.html">Laboratório</a></nav>
-<main>
-<header class="band sol"><div class="in cab"><h1>Três dias desligado. Nenhum dado perdido.</h1><p>O Aton é o servidor que coleta resultados públicos na web e alimenta a D.U.L.C.E. Em dezembro de 2026 ele apagou, e isso foi o melhor teste que já teve.</p></div></header>
-
-<section class="band noite" id="queda"><div class="in">
-  <div class="cab"><h2>Reveja a queda de dezembro</h2><div><p>Cada quadrado é um resultado que o Aton deveria ter gravado. Ligue o servidor e veja a recuperação.</p><button class="btn" id="religar">Religar o Aton</button></div></div>
-  <div class="dias" id="dias"></div>
-  <div class="placar grande"><p><b id="faltam">30</b>faltando</p><p><b id="voltaram">0</b>recuperados</p></div>
-  <ol id="log-queda" class="log" aria-label="Registro da recuperação"></ol>
-  <p class="nota">Quantidades reais do incidente. A recuperação aqui está acelerada.</p>
-</div></section>
-
-<section class="band azulao" id="coleta"><div class="in duo">
-  <div><h2>Derrube a internet. A base se recupera.</h2>
-    <p>Agora é com você. Corte a conexão, deixe algumas falhas aparecerem e religue: a auditoria encontra cada buraco e corrige.</p>
-    
-    <button class="btn escuro" id="derrubar" aria-pressed="false">Derrubar a internet</button>
-    <p class="nota">Simulação do funcionamento.</p></div>
-  <div class="maquina"><div class="placar"><p><b id="gravados">0</b>gravados</p><p><b id="lacunas">0</b>lacunas</p><p><b id="corrigidos">0</b>corrigidos</p></div><div id="quadro" aria-hidden="true"></div><ol id="log" aria-label="Registro do coletor"></ol></div>
-</div></section>
-
-<section class="band"><div class="in">
-  <div class="cab"><h2>Raspar a página é a parte fácil</h2><p>Difícil é confiar no dado seis meses depois. Por isso o Aton desconfia de tudo, até dele mesmo.</p></div>
-  <dl class="ficha">
-  <div><dt>Espera e insiste</dt><dd>O resultado atrasa com frequência. O coletor da Federal tenta quatro vezes, a cada 15 minutos, antes de avisar que desistiu.</dd></div>
-  <div><dt>Confere todo dia</dt><dd>Uma auditoria compara o que deveria existir com o que está gravado e busca só o que falta.</dd></div>
-  <div><dt>Acorda e se arruma</dt><dd>Ao ligar, uma rotina procura os buracos deixados pela parada antes de liberar os dados.</dd></div>
-  <div><dt>Vigia o calendário</dt><dd>Uma sentinela consulta o concurso mais recente a cada 10 minutos, porque as datas mudam.</dd></div>
-  <div><dt>Fala pouco</dt><dd>Falha avisa por e-mail na hora. O que deu certo vai num resumo no fim do dia.</dd></div>
-  <div><dt>Tem para onde voltar</dt><dd>Cópia diária em dois lugares. Em dezembro migrei a máquina física para o <a href="homelab.html">homelab</a> e conferi a contagem de mais de 47 mil registros.</dd></div></dl>
-</div></section>
-
-<section class="band tinta" id="ideia"><div class="in duo"><div><h2>A ideia em poucas linhas</h2><p>O segredo é perguntar ao banco o que falta, em vez de confiar que a coleta rodou. Rodar duas vezes não duplica nada.</p><p class="nota">Versão simplificada, para explicar a técnica.</p></div>
-<pre tabindex="0"><code>def fechar_lacunas(banco, fonte, dia):
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html" aria-current="page">Aton</a><a href="nvcups.html">nvCUPS</a><a href="homelab.html">Homelab</a><a href="laboratorio.html">Laboratório</a></nav>
+<main id="conteudo">
+<header class="band sol">
+  <div class="in cab">
+    <h1>Três dias desligado. Nenhum dado perdido.</h1>
+    <p>O Aton é o servidor que coleta resultados públicos na web e alimenta a D.U.L.C.E. Em dezembro de 2026 ele
+      apagou, e isso foi o melhor teste que já teve.</p>
+  </div>
+</header>
+<section class="band noite" id="queda">
+  <div class="in">
+    <div class="cab">
+      <h2>Reveja a queda de dezembro</h2>
+      <div>
+        <p>Cada quadrado é um resultado que o Aton deveria ter gravado. Ligue o servidor e veja a recuperação.</p>
+        <button class="btn" id="religar">Religar o Aton</button>
+      </div>
+    </div>
+    <div class="dias" id="dias"></div>
+    <div class="placar grande">
+      <p><b id="faltam">30</b>faltando</p>
+      <p><b id="voltaram">0</b>recuperados</p>
+    </div>
+    <ol id="log-queda" class="log" aria-label="Registro da recuperação"></ol>
+    <p class="nota">Quantidades reais do incidente. A recuperação aqui está acelerada.</p>
+  </div>
+</section>
+<section class="band azulao" id="coleta">
+  <div class="in duo">
+    <div>
+      <h2>Derrube a internet. A base se recupera.</h2>
+      <p>Agora é com você. Corte a conexão, deixe algumas falhas aparecerem e religue: a auditoria encontra cada
+        buraco e corrige.</p>
+      <button class="btn escuro" id="derrubar" aria-pressed="false">Derrubar a internet</button>
+      <p class="nota">Simulação do funcionamento.</p>
+    </div>
+    <div class="maquina">
+      <div class="placar">
+        <p><b id="gravados">0</b>gravados</p>
+        <p><b id="lacunas">0</b>lacunas</p>
+        <p><b id="corrigidos">0</b>corrigidos</p>
+      </div>
+      <div id="quadro" aria-hidden="true"></div>
+      <ol id="log" aria-label="Registro do coletor"></ol>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="in">
+    <div class="cab">
+      <h2>Raspar a página é a parte fácil</h2>
+      <p>Difícil é confiar no dado seis meses depois. Por isso o Aton desconfia de tudo, até dele mesmo.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>Espera e insiste</dt>
+        <dd>O resultado atrasa com frequência. O coletor da Federal tenta quatro vezes, a cada 15 minutos, antes de
+          avisar que desistiu.</dd>
+      </div>
+      <div>
+        <dt>Confere todo dia</dt>
+        <dd>Uma auditoria compara o que deveria existir com o que está gravado e busca só o que falta.</dd>
+      </div>
+      <div>
+        <dt>Acorda e se arruma</dt>
+        <dd>Ao ligar, uma rotina procura os buracos deixados pela parada antes de liberar os dados.</dd>
+      </div>
+      <div>
+        <dt>Vigia o calendário</dt>
+        <dd>Uma sentinela consulta o concurso mais recente a cada 10 minutos, porque as datas mudam.</dd>
+      </div>
+      <div>
+        <dt>Fala pouco</dt>
+        <dd>Falha avisa por e-mail na hora. O que deu certo vai num resumo no fim do dia.</dd>
+      </div>
+      <div>
+        <dt>Tem para onde voltar</dt>
+        <dd>Cópia diária em dois lugares. Em dezembro migrei a máquina física para o
+          <a href="homelab.html">homelab</a> e conferi a contagem de mais de 47 mil registros.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="band tinta" id="ideia">
+  <div class="in duo">
+    <div>
+      <h2>A ideia em poucas linhas</h2>
+      <p>O segredo é perguntar ao banco o que falta, em vez de confiar que a coleta rodou. Rodar duas vezes não
+        duplica nada.</p>
+      <p class="nota">Versão simplificada, para explicar a técnica.</p>
+    </div>
+    <pre tabindex="0"><code>def fechar_lacunas(banco, fonte, dia):
     """Busca só os resultados que deveriam existir e não existem."""
     esperados = calendario(dia)
     gravados = banco.resultados_do(dia)
@@ -62,11 +124,26 @@
         if resultado is None:
             avisar(f"{dia} {item}: ainda sem resultado")
             continue
-        banco.gravar_se_novo(resultado)</code></pre></div></section>
-
-<section class="band noite"><div class="in"><h2>O que esse susto me ensinou</h2><p class="licao">Máquina desligada não avisa que está desligada. O alerta precisa vir de quem ficou de pé.</p></div></section>
-<section class="band sol fim"><div class="in"><h2>Quer ver isso funcionando na sua equipe?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><p class="nota">Outros projetos</p><a class="btn escuro" href="dulce.html">D.U.L.C.E.</a><a class="btn escuro" href="nvcups.html">nvCUPS</a><a class="btn escuro" href="laboratorio.html">Laboratório</a></div></section>
+        banco.gravar_se_novo(resultado)</code></pre>
+  </div>
+</section>
+<section class="band noite">
+  <div class="in">
+    <h2>O que esse susto me ensinou</h2>
+    <p class="licao">Máquina desligada não avisa que está desligada. O alerta precisa vir de quem ficou de pé.</p>
+  </div>
+</section>
+<section class="band sol fim">
+  <div class="in">
+    <h2>Quer ver isso funcionando na sua equipe?</h2>
+    <p class="nome">Edson Henrique Ferreira da Silva</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button>
+    <p class="nota">Outros projetos</p>
+    <a class="btn escuro" href="dulce.html">D.U.L.C.E.</a><a class="btn escuro" href="nvcups.html">nvCUPS</a><a class="btn escuro" href="laboratorio.html">Laboratório</a>
+  </div>
+</section>
 </main>
-<script src="assets/aton.js?v=20261226r"></script>
+<script src="assets/aton.js?v=a95519be5e"></script>
 </body>
 </html>

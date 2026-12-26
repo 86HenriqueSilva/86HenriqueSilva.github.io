@@ -1,0 +1,119 @@
+<header class="band azulao">
+  <div class="in cab">
+    <h1>Quem imprimiu, onde, e quanto papel dava para poupar.</h1>
+    <p>Projeto interno que criei para a unidade hospitalar onde trabalho, com mais de 50 impressoras. O nvCUPS
+      conta, audita e ajuda a gastar menos. Mexa no painel abaixo.</p>
+  </div>
+</header>
+<section class="band painel" id="painel">
+  <div class="in">
+    <div class="topo">
+      <b>nvCUPS</b><span class="selo">Demonstração com dados fictícios</span>
+      <div class="grupo" id="periodo" role="group" aria-label="Período">
+        <button data-d="7">7 dias</button><button data-d="30" aria-pressed="true">30
+          dias</button><button data-d="90">90 dias</button>
+      </div>
+    </div>
+    <div class="kpis">
+      <p><b id="k-paginas"></b>páginas</p>
+      <p><b id="k-folhas"></b>folhas de papel</p>
+      <p><b id="k-resmas"></b>resmas</p>
+      <p class="bom"><b id="k-poupadas"></b>folhas poupadas</p>
+    </div>
+    <h2>Páginas por dia</h2>
+    <canvas id="g-dias" role="img" aria-label="Páginas impressas por dia"></canvas>
+    <div class="lado">
+      <div>
+        <h2>Impressoras</h2>
+        <p class="dica">Ligue o frente e verso de cada uma e veja o papel cair.</p>
+        <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+          <table class="tab">
+            <thead>
+              <tr><th>Setor</th><th>Andar</th><th>Páginas</th><th>Toner</th><th>Frente e verso</th></tr>
+            </thead>
+            <tbody id="t-imp"></tbody>
+          </table>
+        </div>
+        <button class="btn azul" id="todas">Ligar em todas</button>
+      </div>
+      <div>
+        <h2>Quando se imprime</h2>
+        <p class="dica">Quanto mais escuro, mais páginas. Serve para marcar manutenção fora do pico.</p>
+        <div id="calor" role="img" aria-label="Volume por hora e dia da semana, com picos às 9h e às 15h em dias úteis"></div>
+      </div>
+    </div>
+    <h2>Auditoria</h2>
+    <p class="dica">Toda folha sai com um código. Encontrou um papel esquecido? Procure o código e descubra de onde
+      saiu.</p>
+    <div class="find">
+      <input id="codigo" type="search" placeholder="Código, usuário ou setor" aria-label="Procurar impressão"><button class="btn azul" id="csv">Baixar
+        CSV</button>
+    </div>
+    <p id="achou" aria-live="polite"></p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table class="tab">
+        <thead>
+          <tr><th>Código</th><th>Quando</th><th>Usuário</th><th>Setor</th><th>Origem</th><th>Páginas</th></tr>
+        </thead>
+        <tbody id="t-reg"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="band noite" id="desastre">
+  <div class="in">
+    <div class="cab">
+      <h2>Desligue o servidor. O hospital continua imprimindo.</h2>
+      <div>
+        <p>Um servidor de impressão parado atrasa receita, exame e alta. Por isso existe uma réplica pronta para
+          assumir.</p>
+        <p>O plano de recuperação foi testado ao vivo: desliguei o principal, e uma réplica assumiu o endereço e a
+          impressão.</p>
+      </div>
+    </div>
+    <canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas>
+    <div class="barra">
+      <button class="btn" id="desligar">Desligar o principal</button>
+      <p id="aviso" aria-live="polite">Tudo normal.</p>
+      <p><b id="paginas">0</b> folhas impressas</p>
+    </div>
+    <p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente.</p>
+  </div>
+</section>
+<section class="band noite">
+  <div class="in">
+    <h2>O que existe por trás</h2>
+    <dl class="ficha">
+      <div>
+        <dt>Servidor</dt>
+        <dd>CUPS em Ubuntu Server, no lugar de um sistema antigo em CentOS. As impressoras seguem um padrão único de
+          configuração.</dd>
+      </div>
+      <div>
+        <dt>Painel</dt>
+        <dd>Python com FastAPI e PostgreSQL, em contêineres Docker, com um ambiente de teste e outro de
+          produção.</dd>
+      </div>
+      <div>
+        <dt>Conferência</dt>
+        <dd>O contador físico de cada impressora é lido pela rede e comparado com o que o servidor registrou. A
+          diferença mostra o que passou por fora.</dd>
+      </div>
+      <div>
+        <dt>Privacidade</dt>
+        <dd>Só a equipe autorizada entra, e os registros de impressão são apagados depois de 30 dias.</dd>
+      </div>
+      <div>
+        <dt>Desastre</dt>
+        <dd>Em ensaio ao vivo, restaurei uma réplica em cerca de 16 minutos, desliguei o principal e a impressão
+          continuou nela.</dd>
+      </div>
+      <div>
+        <dt>Próximo passo</dt>
+        <dd>Transformar os números em um plano de redução de papel, com metas e campanha de conscientização.</dd>
+      </div>
+    </dl>
+    <a class="btn" href="historia.html#hospital">Ver as rotinas automáticas</a>
+  </div>
+</section>
+{{convite}}

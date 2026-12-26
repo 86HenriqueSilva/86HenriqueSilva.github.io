@@ -1,0 +1,84 @@
+<header class="band azulao">
+  <div class="in cab">
+    <h1>Laboratório: três perguntas para os dados</h1>
+    <p>Um modelo de aprendizado de máquina, uma conta de negócio e um relatório automático. Todos com base pública
+      ou inventada.</p>
+  </div>
+</header>
+<section class="band" id="churn">
+  <div class="in">
+    <div class="cab">
+      <h2>Para quantos clientes você ligaria?</h2>
+      <div>
+        <p>Cada quadrado é um cliente da base de teste, do maior para o menor risco segundo meu modelo. Os vermelhos
+          cancelaram de verdade. Arraste e veja quantos você encontraria.</p>
+      </div>
+    </div>
+    <canvas id="clientes" role="img" aria-label="1.454 clientes ordenados por risco"></canvas>
+    <label for="quantos">Clientes contatados</label><input type="range" id="quantos" min="1" max="100" value="10">
+    <div class="conta">
+      <p class="frase">Ligando para <b id="contatos">145</b> clientes, você fala com
+        <b class="verm" id="achados">103</b> que iam cancelar. Taxa de acerto: <b id="taxa">71%</b>.</p>
+      <div class="barras">
+        <p>Com o modelo</p>
+        <i><s id="barraModelo"></s></i>
+        <p>Ligando ao acaso: <span id="acaso">37</span></p>
+        <i><s id="barraAcaso" class="cinza"></s></i>
+      </div>
+    </div>
+    <p class="nota">Projeto do programa Oracle Next Education com a Alura, sobre uma empresa fictícia. Random Forest
+      com SMOTE, em Python. <a href="https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-">Ver o modelo</a> ·
+      <a href="https://github.com/86HenriqueSilva/Challenge-Telecom-_X">Ver a análise</a></p>
+  </div>
+</section>
+<section class="band grafite" id="margem">
+  <div class="in">
+    <div class="cab">
+      <h2>Por que o lucro encolheu? Descubra mexendo.</h2>
+      <div>
+        <p>Quando a margem cai, cada área culpa uma coisa. Esta conta separa quanto cada causa pesou, sem sobrar nem
+          faltar.</p>
+        <p>Usei a técnica em um desafio recente de análise de dados, da base bruta ao painel. Como aquele material é
+          confidencial, aqui está uma padaria inventada.</p>
+      </div>
+    </div>
+    <div class="mesa">
+      <div class="ajustes">
+        <label for="c-mix">Clientes trocaram pão por bolo
+          <b id="v-mix"></b></label><input type="range" id="c-mix" min="0" max="30" value="15">
+          <label for="c-preco">Reajuste de preço
+          <b id="v-preco"></b></label><input type="range" id="c-preco" min="0" max="15" value="6">
+          <label for="c-desconto">Descontos dados
+          <b id="v-desconto"></b></label><input type="range" id="c-desconto" min="0" max="15" value="5">
+          <label for="c-custo">Alta da farinha
+          <b id="v-custo"></b></label><input type="range" id="c-custo" min="0" max="20" value="8">
+      </div>
+      <div>
+        <div id="ponte" aria-hidden="true"></div>
+        <p id="leitura" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band tinta" id="relatorio">
+  <div class="in">
+    <div class="cab">
+      <h2>O relatório que se arruma sozinho</h2>
+      <div>
+        <p>No estágio no Gruner, grupo de neurocirurgia, automatizei em dupla o tratamento do faturamento com Python
+          e Pandas. Nesta versão refeita, o paciente vira um código sem volta.</p>
+        <button class="btn azul" id="proteger">Rodar o script</button>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table>
+        <thead>
+          <tr><th>Paciente</th><th>Idade</th><th>Convênio</th><th>Item</th><th>Valor</th><th>Cobrança</th></tr>
+        </thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <p class="nota">Dados fictícios. Nenhuma pessoa ou convênio é real.</p>
+  </div>
+</section>
+{{convite}}

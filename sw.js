@@ -3,13 +3,54 @@
  * Estratégia "rede primeiro": com internet, vale sempre a versão mais nova.
  * Sem internet, entra a cópia guardada.
  */
-const CAIXA = 'henrique-v8';
-const ESSENCIAL = ['./', 'icone.svg',
-  ...['index', 'historia', 'caso-cancelamento', 'caso-impressao', 'caso-nvcups', 'caso-margem', 'dulce', 'aton', 'nvcups', 'homelab', 'laboratorio'].map(n => `${n}.html`),
-  ...['inicio', 'historia', 'cancelamento', 'impressao', 'caso-nvcups', 'margem', 'dulce', 'aton', 'nvcups', 'homelab', 'laboratorio'].map(n => `assets/${n}.js`),
-  ...['estilo', 'b', 'projetos'].map(n => `assets/${n}.css`), ...['anybody', 'schibsted', 'jetbrains'].map(n => `fontes/${n}.woff2`),
-  ...['certificados', 'curriculo', 'estudos', 'modelo', 'churn', 'nvcups'].map(n => `dados/${n}.json`),
-  ...['henrique', 'dulce-grande', 'hinfo-antes', 'hinfo-hoje', 'nvcups-visao', 'nvcups-impressoras', 'nvcups-auditoria', 'nvcups-relatorio'].map(n => `imagens/${n}.jpg`)];
+const CAIXA = 'henrique-a95519be5e';
+const ESSENCIAL = [
+  "./",
+  "icone.svg",
+  "index.html",
+  "caso-cancelamento.html",
+  "caso-impressao.html",
+  "caso-nvcups.html",
+  "caso-margem.html",
+  "historia.html",
+  "dulce.html",
+  "aton.html",
+  "nvcups.html",
+  "homelab.html",
+  "laboratorio.html",
+  "assets/aton.js",
+  "assets/caso-cancelamento.js",
+  "assets/caso-impressao.js",
+  "assets/caso-margem.js",
+  "assets/caso-nvcups.js",
+  "assets/dulce.js",
+  "assets/estilo.css",
+  "assets/estudos.css",
+  "assets/historia.js",
+  "assets/homelab.js",
+  "assets/index.js",
+  "assets/laboratorio.js",
+  "assets/nvcups.js",
+  "assets/projetos.css",
+  "fontes/anybody.woff2",
+  "fontes/jetbrains.woff2",
+  "fontes/schibsted.woff2",
+  "dados/certificados.json",
+  "dados/churn.json",
+  "dados/curriculo.json",
+  "dados/estudos.json",
+  "dados/modelo.json",
+  "dados/nvcups.json",
+  "imagens/dulce-grande.jpg",
+  "imagens/henrique.jpg",
+  "imagens/hinfo-antes.jpg",
+  "imagens/hinfo-hoje.jpg",
+  "imagens/nvcups-auditoria.jpg",
+  "imagens/nvcups-impressoras.jpg",
+  "imagens/nvcups-relatorio.jpg",
+  "imagens/nvcups-visao.jpg"
+];
+
 self.addEventListener('install', e => { e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ESSENCIAL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(n => Promise.all(n.filter(k => k !== CAIXA).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

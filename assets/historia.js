@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // src/base.ts
+  // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   function el(tag, texto, classe) {
     const e = document.createElement(tag);
@@ -18,8 +18,9 @@
     "Negócios e gestão": "#ffa3ee",
     "Energia solar": "#a4f277"
   };
+  var VERSAO = new URL(document.currentScript.src).search;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226r`);
+    const r = await fetch(`dados/${nome}.json${VERSAO}`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -49,8 +50,15 @@
     return [g, l, a];
   }
 
-  // src/avisos.ts
-  var AUDIOS = ["Crachá do acompanhante", "Gratuidade do SUS", "Proibido fumar", "Proibida a venda", "Cuidado com pertences", "Risco de queda"];
+  // src/componentes/avisos.ts
+  var AUDIOS = [
+    "Crachá do acompanhante",
+    "Gratuidade do SUS",
+    "Proibido fumar",
+    "Proibida a venda",
+    "Cuidado com pertences",
+    "Risco de queda"
+  ];
   var CORES = ["#0b4dff", "#e5361f", "#0b7a45", "#8a3ffc", "#b25e00", "#00798c"];
   var FIXOS = [9, 10, 11, 13, 14, 15, 16];
   var ABRE = 7.5;
@@ -155,7 +163,7 @@
     });
   }
 
-  // src/contato.ts
+  // src/nucleo/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
   var assunto = "o seu trabalho";
@@ -165,8 +173,10 @@
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-contato]");
       if (!b) return;
-      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
-      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "whatsapp")
+        window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email")
+        location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
       if (b.dataset.contato === "copiar") {
         const antes = b.textContent;
         try {
@@ -183,7 +193,7 @@
     });
   }
 
-  // src/energia.ts
+  // src/nucleo/energia.ts
   var AUTONOMIA = 24;
   var VELOCIDADE = 230;
   var OMEGA = 2.5;
@@ -243,8 +253,9 @@
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
-    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
-    });
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname))
+      navigator.serviceWorker.register("sw.js").catch(() => {
+      });
     const aviso = document.createElement("p");
     aviso.className = "sem-rede";
     aviso.setAttribute("role", "status");
@@ -259,8 +270,11 @@
     });
   }
 
-  // src/particulas.ts
-  var FUNDOS = [[11, 77, 255], [7, 48, 170]];
+  // src/componentes/particulas.ts
+  var FUNDOS = [
+    [11, 77, 255],
+    [7, 48, 170]
+  ];
   var LETRAS = {
     H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
     E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
@@ -328,10 +342,14 @@
       }
       const largo = this.l > 860, passo = Math.min(this.l * (largo ? 0.88 : 0.94) / (col - 1), this.h * 0.7 / 7);
       const x0 = (this.l - passo * (col - 2)) / 2, y0 = (this.h - passo * 6) / 2 - 10, n = this.pontos.length;
-      return { linhas: [], rotulos: [], destinos: this.pontos.map((_, i) => {
-        const c = celulas[i * 37 % n];
-        return c ? { x: x0 + c[0] * passo, y: y0 + c[1] * passo, r: passo * 0.41, a: 1 } : { x: i * 97.3 % this.l, y: i * 61.7 % this.h, r: 2 + i % 3, a: 0.35, giro: 26 };
-      }) };
+      return {
+        linhas: [],
+        rotulos: [],
+        destinos: this.pontos.map((_, i) => {
+          const c = celulas[i * 37 % n];
+          return c ? { x: x0 + c[0] * passo, y: y0 + c[1] * passo, r: passo * 0.41, a: 1 } : { x: i * 97.3 % this.l, y: i * 61.7 % this.h, r: 2 + i % 3, a: 0.35, giro: 26 };
+        })
+      };
     }
     /** Cena 2: um grupo por área. */
     areas() {
@@ -353,7 +371,10 @@
           destinos[i] = d;
         });
         const y = Math.max(...meus.map((m) => m.y + m.r)) + 24, curto = R.l < 640 ? nome.split(/,| de | e /)[0] : nome;
-        rotulos.push({ x: cx, y, texto: curto, tam: R.l < 500 ? 13 : 15, forte: true }, { x: cx, y: y + 20, texto: `${total} formações`, tam: 13 });
+        rotulos.push(
+          { x: cx, y, texto: curto, tam: R.l < 500 ? 13 : 15, forte: true },
+          { x: cx, y: y + 20, texto: `${total} formações`, tam: 13 }
+        );
       });
       return { destinos, rotulos, linhas: [], centro: [0, 0] };
     }
@@ -452,7 +473,7 @@
     }
   };
 
-  // src/marca.ts
+  // src/componentes/marca.ts
   function iniciarMarca() {
     const quadro = $("evolui"), tempo = $("tempo");
     let quadroId = 0, usado = false;
@@ -495,17 +516,20 @@
       parar();
       ir(100);
     };
-    const olho = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      olho.disconnect();
-      setTimeout(() => {
-        if (!usado) ir(100);
-      }, 1200);
-    }, { threshold: 0.5 });
+    const olho = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        olho.disconnect();
+        setTimeout(() => {
+          if (!usado) ir(100);
+        }, 1200);
+      },
+      { threshold: 0.5 }
+    );
     olho.observe(quadro);
   }
 
-  // src/retrato.ts
+  // src/componentes/retrato.ts
   function iniciarRetrato() {
     const c = $("retrato"), foto = new Image(), mouse = { x: -999, y: -999 };
     let g, l = 0, h = 0, luz = [], cols = 0, lins = 0, progresso = calmo ? 2 : 0;
@@ -520,7 +544,10 @@
       const mg = m.getContext("2d", { willReadFrequently: true });
       mg.drawImage(foto, 0, 0, cols, lins);
       const d = mg.getImageData(0, 0, cols, lins).data;
-      luz = Array.from({ length: cols * lins }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255);
+      luz = Array.from(
+        { length: cols * lins },
+        (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255
+      );
     };
     const mover = (e) => {
       const b = c.getBoundingClientRect();
@@ -562,7 +589,7 @@
     foto.src = "imagens/henrique.jpg";
   }
 
-  // src/rotinas.ts
+  // src/componentes/rotinas.ts
   var ROTINAS = [
     ["Executar tarefas pedidas no painel", 17280, "a cada 5 segundos"],
     ["Vigiar as filas de impressão", 1440, "a cada minuto"],
@@ -631,7 +658,7 @@
     });
   }
 
-  // src/trajetoria.ts
+  // src/componentes/trajetoria.ts
   var FORMAS = {
     circuito: (u) => [0, 0.8, 0.8, -0.5, -0.5, 0.5, 0.5, 0][Math.min(7, Math.floor(u * 8))],
     senoide: (u) => Math.sin(u * Math.PI * 6),
@@ -655,7 +682,8 @@
         const r = f.getBoundingClientRect(), y0 = r.top - topo, faixa = Math.min(r.height * 0.72, 330), forma = FORMAS[f.dataset.onda];
         d += `L${meio} ${y0.toFixed(1)}`;
         const n = 150;
-        for (let i = 0; i <= n; i++) d += `L${(meio + forma(i / n) * amp * Math.min(1, i / 6, (n - i) / 6)).toFixed(1)} ${(y0 + 14 + i / n * faixa).toFixed(1)}`;
+        for (let i = 0; i <= n; i++)
+          d += `L${(meio + forma(i / n) * amp * Math.min(1, i / 6, (n - i) / 6)).toFixed(1)} ${(y0 + 14 + i / n * faixa).toFixed(1)}`;
       });
       d += `L${meio} ${alto}`;
       caminho.setAttribute("d", d);
@@ -677,20 +705,24 @@
       fases.forEach((f) => f.classList.toggle("acesa", f.getBoundingClientRect().top < innerHeight * 0.62));
     };
     let marcado = false;
-    addEventListener("scroll", () => {
-      if (marcado) return;
-      marcado = true;
-      requestAnimationFrame(() => {
-        marcado = false;
-        const r = area.getBoundingClientRect();
-        if (r.bottom > -200 && r.top < innerHeight + 200) rolar();
-      });
-    }, { passive: true });
+    addEventListener(
+      "scroll",
+      () => {
+        if (marcado) return;
+        marcado = true;
+        requestAnimationFrame(() => {
+          marcado = false;
+          const r = area.getBoundingClientRect();
+          if (r.bottom > -200 && r.top < innerHeight + 200) rolar();
+        });
+      },
+      { passive: true }
+    );
     new ResizeObserver(montar).observe(area);
     montar();
   }
 
-  // src/visao.ts
+  // src/componentes/visao.ts
   var L = 192;
   var A = 240;
   var CEL = 6;
@@ -710,38 +742,64 @@
   };
   var ETAPAS = [
     { nome: "Imagem", texto: "O que a pessoa vê. Para a máquina, são só números de cor.", filtro: (_, s, c) => s.set(c) },
-    { nome: "Cinza", texto: "A cor sai de cena. Sobra um número por ponto, de 0 a 255.", filtro: (z, s) => {
-      for (let i = 0; i < z.length; i++) pintar(s, i, z[i], z[i], z[i]);
-    } },
-    { nome: "Bordas", texto: "O filtro de Sobel marca onde a luz muda de repente. É assim que surgem os contornos.", filtro: (z, s) => {
-      for (let i = 0; i < z.length; i++) {
-        if (!dentro(i)) {
-          pintar(s, i, 42, 43, 48);
-          continue;
+    {
+      nome: "Cinza",
+      texto: "A cor sai de cena. Sobra um número por ponto, de 0 a 255.",
+      filtro: (z, s) => {
+        for (let i = 0; i < z.length; i++) pintar(s, i, z[i], z[i], z[i]);
+      }
+    },
+    {
+      nome: "Bordas",
+      texto: "O filtro de Sobel marca onde a luz muda de repente. É assim que surgem os contornos.",
+      filtro: (z, s) => {
+        for (let i = 0; i < z.length; i++) {
+          if (!dentro(i)) {
+            pintar(s, i, 42, 43, 48);
+            continue;
+          }
+          const x = z[i - L + 1] + 2 * z[i + 1] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - 1] - z[i + L - 1], y = z[i + L - 1] + 2 * z[i + L] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - L] - z[i - L + 1], m = Math.min(1, Math.hypot(x, y) / 300);
+          pintar(s, i, 42 + 213 * m, 43 + 160 * m, 48 - 36 * m);
         }
-        const x = z[i - L + 1] + 2 * z[i + 1] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - 1] - z[i + L - 1], y = z[i + L - 1] + 2 * z[i + L] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - L] - z[i - L + 1], m = Math.min(1, Math.hypot(x, y) / 300);
-        pintar(s, i, 42 + 213 * m, 43 + 160 * m, 48 - 36 * m);
       }
-    } },
-    { nome: "Textura", texto: "Cada ponto é comparado com seus 8 vizinhos. O desenho resiste a mudanças de luz.", filtro: (z, s) => {
-      for (let i = 0; i < z.length; i++) {
-        const v = dentro(i) ? lbp(z, i) : 0;
-        pintar(s, i, v, v, v);
+    },
+    {
+      nome: "Textura",
+      texto: "Cada ponto é comparado com seus 8 vizinhos. O desenho resiste a mudanças de luz.",
+      filtro: (z, s) => {
+        for (let i = 0; i < z.length; i++) {
+          const v = dentro(i) ? lbp(z, i) : 0;
+          pintar(s, i, v, v, v);
+        }
       }
-    } },
-    { nome: "Assinatura", texto: "A imagem vira gráficos por região. É isso que o reconhecedor LBPH compara, e não a foto.", filtro: (z, s) => {
-      const lw = L / CEL, ah = A / CEL;
-      for (let i = 0; i < z.length; i++) pintar(s, i, 11, 77, 255);
-      for (let cy = 0; cy < CEL; cy++) for (let cx = 0; cx < CEL; cx++) {
-        const q = new Array(16).fill(0);
-        for (let y = cy * ah + 1; y < (cy + 1) * ah - 1; y++) for (let x = cx * lw + 1; x < (cx + 1) * lw - 1; x++) q[lbp(z, y * L + x) >> 4]++;
-        const topo = Math.max(...q);
-        q.forEach((v, k) => {
-          const alt = Math.round(v / topo * (ah - 7));
-          for (let y = 0; y < alt; y++) for (let x = 0; x < 1; x++) pintar(s, ((cy + 1) * ah - 3 - y) * L + cx * lw + 1 + Math.floor(k * (lw - 2) / 16) + x, 255, 203, 12);
-        });
+    },
+    {
+      nome: "Assinatura",
+      texto: "A imagem vira gráficos por região. É isso que o reconhecedor LBPH compara, e não a foto.",
+      filtro: (z, s) => {
+        const lw = L / CEL, ah = A / CEL;
+        for (let i = 0; i < z.length; i++) pintar(s, i, 11, 77, 255);
+        for (let cy = 0; cy < CEL; cy++)
+          for (let cx = 0; cx < CEL; cx++) {
+            const q = new Array(16).fill(0);
+            for (let y = cy * ah + 1; y < (cy + 1) * ah - 1; y++)
+              for (let x = cx * lw + 1; x < (cx + 1) * lw - 1; x++) q[lbp(z, y * L + x) >> 4]++;
+            const topo = Math.max(...q);
+            q.forEach((v, k) => {
+              const alt = Math.round(v / topo * (ah - 7));
+              for (let y = 0; y < alt; y++)
+                for (let x = 0; x < 1; x++)
+                  pintar(
+                    s,
+                    ((cy + 1) * ah - 3 - y) * L + cx * lw + 1 + Math.floor(k * (lw - 2) / 16) + x,
+                    255,
+                    203,
+                    12
+                  );
+            });
+          }
       }
-    } }
+    }
   ];
   function iniciarVisao() {
     const c = $("lente"), g = c.getContext("2d"), texto = $("visao-texto"), camera = $("camera"), video = document.createElement("video"), foto = new Image();
@@ -830,7 +888,7 @@
     });
   }
 
-  // src/historia.ts
+  // src/paginas/historia.ts
   function ligarAreas(palco) {
     const caixa = $("areas"), botoes = Object.entries(AREAS).map(([a, cor]) => {
       const b = el("button", null, "chip"), i = el("i");

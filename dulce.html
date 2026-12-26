@@ -2,84 +2,274 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>D.U.L.C.E.</title>
 <meta name="description" content="Plataforma própria de estatística e análise preditiva: coleta, confere, testa e explica os dados sem ninguém apertar um botão.">
 <link rel="canonical" href="https://86henriquesilva.github.io/dulce.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="D.U.L.C.E., projeto de Henrique Silva">
 <meta property="og:description" content="Plataforma própria de estatística e análise preditiva: coleta, confere, testa e explica os dados sem ninguém apertar um botão.">
 <meta property="og:url" content="https://86henriquesilva.github.io/dulce.html">
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2b30">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226r">
-<link rel="stylesheet" href="assets/projetos.css?v=20261226r">
+<link rel="stylesheet" href="assets/estilo.css?v=a95519be5e">
+<link rel="stylesheet" href="assets/projetos.css?v=a95519be5e">
+
 </head>
 <body class="proj">
-<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html" aria-current=page>D.U.L.C.E.</a><a href="aton.html">Aton</a><a href="nvcups.html">nvCUPS</a><a href="homelab.html">Homelab</a><a href="laboratorio.html">Laboratório</a></nav>
-<main>
-<header class="band neon abre-dulce"><div class="in duo"><div><h1>Dados que se coletam, se conferem e se explicam sozinhos.</h1><p>A D.U.L.C.E. é minha plataforma de estatística e análise preditiva. Ela trabalha com resultados de sorteios públicos, o teste mais duro que existe para um analista: ali, quase todo padrão é ilusão. É o projeto a que mais me dedico.</p></div><img src="imagens/dulce-grande.jpg" width="900" height="900" alt="Logo DULCE: um cérebro de circuitos em ciano e roxo com um olho no centro"></div></header>
-
-<section class="band neon2" id="ciclo"><div class="in">
-  <div class="cab"><h2>Um resultado saiu. Acompanhe.</h2><div><p>A cada 15 minutos o ciclo recomeça. Cada etapa só roda quando a anterior termina bem, então nenhuma análise usa dado pela metade.</p><button class="btn" id="rodarCiclo">Rodar um ciclo</button></div></div>
-  <ol class="etapas" id="etapas"></ol><p class="detalhe" id="detalhe" aria-live="polite"></p>
-  <p class="nota">Simulação acelerada da sequência real.</p>
-</div></section>
-
-<section class="band" id="perguntas"><div class="in">
-  <div class="cab"><h2>Ela não procura padrão. Ela desconfia dele.</h2><p>Treze módulos em Python recalculam o histórico inteiro a cada ciclo, em pouco mais de um minuto. Cada um responde a uma pergunta.</p></div>
-  <dl class="ficha">
-  <div><dt>Saiu mais do que deveria?</dt><dd>O teste qui-quadrado compara o que aconteceu com o que seria esperado. Diferença pequena é ruído, e o sistema diz isso.</dd></div>
-  <div><dt>Ou eu é que testei demais?</dt><dd>Quem faz muitos testes sempre acha alguma coisa. A correção de Bonferroni aperta a régua conforme o número de testes do ciclo.</dd></div>
-  <div><dt>O resultado de hoje influencia o próximo?</dt><dd>Um teste de independência compara cada resultado com o seguinte, em ordem cronológica.</dd></div>
-  <div><dt>Este intervalo é mesmo raro?</dt><dd>Em vez de um limite fixo para todos, cada valor é comparado com a própria história, em percentis.</dd></div>
-  <div><dt>Há dados suficientes para concluir?</dt><dd>Quando a amostra é pequena demais, o teste não roda. Resposta errada com cara de certeza é pior do que nenhuma.</dd></div>
-  <div><dt>O que vem junto tem relação?</dt><dd>Valores que aparecem no mesmo dia são cruzados para saber se andam juntos ou se foi só coincidência.</dd></div></dl>
-</div></section>
-
-<section class="band tinta" id="entrega"><div class="in"><div class="cab"><h2>Análise que ninguém lê não serve para nada</h2><p>Por isso o resultado vai até a pessoa. A D.U.L.C.E. escreve, monta e envia os próprios e-mails.</p></div>
-  <dl class="ficha"><div><dt>Feito para ser lido</dt><dd>E-mail em HTML com placar, destaques e explicação em linguagem simples. A versão completa vai em PDF, no anexo.</dd></div><div><dt>Sempre com a régua ao lado</dt><dd>Cada resultado aparece junto do que a sorte faria. O leitor sabe se aquilo é mérito ou coincidência.</dd></div><div><dt>Avisa quando importa</dt><dd>Falha de coleta ou de cópia chega na hora. O que deu certo vai em um resumo no fim do dia.</dd></div><div><dt>Virou entrega no hospital</dt><dd>O que aprendi aqui levei para o nvCUPS, que envia à gestão relatórios com anomalias e economia em reais. <a href="caso-nvcups.html#relatorio">Ver o relatório</a></dd></div></dl></div></section>
-
-<section class="band grafite" id="mentira"><div class="in duo-texto"><h2>O dia em que os dados mentiram</h2><div>
-  <p>Uma análise apontou um desvio forte na série da Loteria Federal. Parecia uma descoberta. Antes de comemorar, fui atrás da causa.</p>
-  <p>Eram <b>110 registros de 1993 e 1994</b> com o mesmo valor, repetido de um jeito estatisticamente impossível. A fonte tinha falhado naquele período. Isolei os registros, deixei anotado o motivo e refiz a conta: a descoberta sumiu.</p>
-  <p class="licao">Achado que não resiste à origem do dado não é achado.</p></div></div></section>
-
-<section class="band" id="modelos"><div class="in">
-  <div class="cab"><h2>Oito métodos contra o acaso. Nenhum venceu, e eu sei provar.</h2><p>Dei a cada um a mesma tarefa: prever os dois últimos dígitos de um resultado, entre 100 possíveis. Foram 2.560 perguntas em um período que ficou trancado até o fim.</p></div>
-  <dl class="corredores">
-  <div><dt>Mais atrasado</dt><dd><i style="--v:28"></i><b>28</b></dd></div><div><dt>Mais frequente, melhor janela</dt><dd><i style="--v:29"></i><b>29</b></dd></div><div><dt>Método próprio, melhor versão</dt><dd><i style="--v:36"></i><b>36</b></dd></div><div><dt>Árvores de decisão, LightGBM</dt><dd><i style="--v:19"></i><b>19</b></dd></div><div><dt>Rede neural, PyTorch</dt><dd><i style="--v:27"></i><b>27</b></dd></div>
-  <div class="sorte"><dt>O que a sorte faria</dt><dd><i style="--v:26"></i><b>26</b></dd></div><div class="minimo"><dt>Mínimo para valer</dt><dd><i style="--v:40"></i><b>40</b></dd></div></dl>
-  <p class="nota">Acertos por método. Quem decide de fato é a qualidade da probabilidade (log-loss): todos ficaram entre 4,6051 e 4,6055, e o acaso marca 4,6052.</p>
-  <div class="regras"><h3>As regras que fazem a medição valer</h3><ol class="reco"><li><b>Só o passado entra.</b> Para prever um resultado, o modelo enxerga apenas o que existia na véspera.</li><li><b>O teste final é aberto uma única vez,</b> com todos os ajustes já congelados.</li><li><b>O adversário é o acaso,</b> e a exigência sobe conforme o número de competidores.</li><li><b>A previsão é gravada antes</b> e conferida depois, inclusive quando erra.</li></ol></div>
-  <div class="regras"><h3>O erro que eu mesmo encontrei</h3><p>Meus primeiros modelos pareciam promissores. Ao auditá-los, vi que a resposta estava escondida nos dados de entrada, o chamado vazamento de dados. Conferidos contra o resultado real, acertaram 37 vezes, e a sorte faria 40. Aposentei todos e reescrevi o método.</p></div>
-</div></section>
-
-<section class="band nevoa" id="acaso"><div class="in">
-  <div class="cab"><h2>Não acredite em mim. Teste.</h2><div><p>Três métodos tentam adivinhar um algarismo de 0 a 9, gerado agora no seu navegador. Por acaso, qualquer um acerta 10% das vezes.</p></div></div>
-  <canvas id="corrida" role="img" aria-label="Taxa de acerto de três métodos ao longo das rodadas"></canvas>
-  <div class="legenda" id="legenda"></div>
-  <button class="btn azul" id="sortear">Rodar 20.000 vezes</button><p class="veredito" id="veredito" aria-live="polite">No começo alguém dispara na frente. Veja o que acontece depois.</p>
-  <p class="nota">O mesmo cuidado vale para vendas, estoque ou atendimento: separar o que é sinal do que é sorte antes de decidir.</p>
-</div></section>
-
-<section class="band tinta"><div class="in"><h2>Como é por dentro</h2><dl class="ficha">
-  <div><dt>Dados</dt><dd>PostgreSQL próprio, separado do banco de coleta. A série da Loteria Federal começa em 1962 e passa de 6 mil edições.</dd></div>
-  <div><dt>Serviços</dt><dd>Python em contêineres Docker, dentro de uma máquina virtual Ubuntu, acionados pelo systemd.</dd></div>
-  <div><dt>Modelos</dt><dd>LightGBM em operação. TensorFlow e PyTorch no laboratório, treinados no Google Colab.</dd></div>
-  <div><dt>Qualidade</dt><dd>276 testes automatizados, código versionado no GitHub e decisões documentadas.</dd></div>
-  <div><dt>Tudo ou nada</dt><dd>As 18 tabelas de resumo são gravadas em uma só transação. Se um módulo falha, nada é gravado pela metade.</dd></div>
-  <div><dt>Próximo passo</dt><dd>O site público, com as estatísticas explicadas para qualquer pessoa entender.</dd></div>
-</dl></div></section>
-
-<section class="band neon" id="equipe"><div class="in"><div class="cab"><h2>A D.U.L.C.E. não trabalha sozinha</h2><p>Análise boa precisa de dado confiável e de um lugar seguro para errar. Construí os dois.</p></div><div class="parceiros">
-  <a href="aton.html"><h3>Aton, quem busca</h3><p>Coleta os resultados, confere o que falta e corrige as próprias lacunas. Ficou três dias desligado e recuperou tudo.</p><u>Conhecer o Aton</u></a>
-  <a href="homelab.html"><h3>Homelab, onde tudo roda</h3><p>Um notebook com Proxmox que hospeda os dois e serve de campo de provas antes de qualquer mudança em produção.</p><u>Entrar no homelab</u></a></div></div></section>
-<section class="band sol fim"><div class="in"><h2>Quer ver isso funcionando na sua equipe?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><p class="nota">Outros projetos</p><a class="btn escuro" href="aton.html">Aton</a><a class="btn escuro" href="nvcups.html">nvCUPS</a><a class="btn escuro" href="homelab.html">Homelab</a></div></section>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html" aria-current="page">D.U.L.C.E.</a><a href="aton.html">Aton</a><a href="nvcups.html">nvCUPS</a><a href="homelab.html">Homelab</a><a href="laboratorio.html">Laboratório</a></nav>
+<main id="conteudo">
+<header class="band neon abre-dulce">
+  <div class="in duo">
+    <div>
+      <h1>Dados que se coletam, se conferem e se explicam sozinhos.</h1>
+      <p>A D.U.L.C.E. é minha plataforma de estatística e análise preditiva. Ela trabalha com resultados de sorteios
+        públicos, o teste mais duro que existe para um analista: ali, quase todo padrão é ilusão. É o projeto a que
+        mais me dedico.</p>
+    </div>
+    <img src="imagens/dulce-grande.jpg" width="900" height="900" alt="Logo DULCE: um cérebro de circuitos em ciano e roxo com um olho no centro">
+  </div>
+</header>
+<section class="band neon2" id="ciclo">
+  <div class="in">
+    <div class="cab">
+      <h2>Um resultado saiu. Acompanhe.</h2>
+      <div>
+        <p>A cada 15 minutos o ciclo recomeça. Cada etapa só roda quando a anterior termina bem, então nenhuma
+          análise usa dado pela metade.</p>
+        <button class="btn" id="rodarCiclo">Rodar um ciclo</button>
+      </div>
+    </div>
+    <ol class="etapas" id="etapas"></ol>
+    <p class="detalhe" id="detalhe" aria-live="polite"></p>
+    <p class="nota">Simulação acelerada da sequência real.</p>
+  </div>
+</section>
+<section class="band" id="perguntas">
+  <div class="in">
+    <div class="cab">
+      <h2>Ela não procura padrão. Ela desconfia dele.</h2>
+      <p>Treze módulos em Python recalculam o histórico inteiro a cada ciclo, em pouco mais de um minuto. Cada um
+        responde a uma pergunta.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>Saiu mais do que deveria?</dt>
+        <dd>O teste qui-quadrado compara o que aconteceu com o que seria esperado. Diferença pequena é ruído, e o
+          sistema diz isso.</dd>
+      </div>
+      <div>
+        <dt>Ou eu é que testei demais?</dt>
+        <dd>Quem faz muitos testes sempre acha alguma coisa. A correção de Bonferroni aperta a régua conforme o
+          número de testes do ciclo.</dd>
+      </div>
+      <div>
+        <dt>O resultado de hoje influencia o próximo?</dt>
+        <dd>Um teste de independência compara cada resultado com o seguinte, em ordem cronológica.</dd>
+      </div>
+      <div>
+        <dt>Este intervalo é mesmo raro?</dt>
+        <dd>Em vez de um limite fixo para todos, cada valor é comparado com a própria história, em percentis.</dd>
+      </div>
+      <div>
+        <dt>Há dados suficientes para concluir?</dt>
+        <dd>Quando a amostra é pequena demais, o teste não roda. Resposta errada com cara de certeza é pior do que
+          nenhuma.</dd>
+      </div>
+      <div>
+        <dt>O que vem junto tem relação?</dt>
+        <dd>Valores que aparecem no mesmo dia são cruzados para saber se andam juntos ou se foi só
+          coincidência.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="band tinta" id="entrega">
+  <div class="in">
+    <div class="cab">
+      <h2>Análise que ninguém lê não serve para nada</h2>
+      <p>Por isso o resultado vai até a pessoa. A D.U.L.C.E. escreve, monta e envia os próprios e-mails.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>Feito para ser lido</dt>
+        <dd>E-mail em HTML com placar, destaques e explicação em linguagem simples. A versão completa vai em PDF, no
+          anexo.</dd>
+      </div>
+      <div>
+        <dt>Sempre com a régua ao lado</dt>
+        <dd>Cada resultado aparece junto do que a sorte faria. O leitor sabe se aquilo é mérito ou
+          coincidência.</dd>
+      </div>
+      <div>
+        <dt>Avisa quando importa</dt>
+        <dd>Falha de coleta ou de cópia chega na hora. O que deu certo vai em um resumo no fim do dia.</dd>
+      </div>
+      <div>
+        <dt>Virou entrega no hospital</dt>
+        <dd>O que aprendi aqui levei para o nvCUPS, que envia à gestão relatórios com anomalias e economia em reais.
+          <a href="caso-nvcups.html#relatorio">Ver o relatório</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="band grafite" id="mentira">
+  <div class="in duo-texto">
+    <h2>O dia em que os dados mentiram</h2>
+    <div>
+      <p>Uma análise apontou um desvio forte na série da Loteria Federal. Parecia uma descoberta. Antes de
+        comemorar, fui atrás da causa.</p>
+      <p>Eram <b>110 registros de 1993 e 1994</b> com o mesmo valor, repetido de um jeito estatisticamente
+        impossível. A fonte tinha falhado naquele período. Isolei os registros, deixei anotado o motivo e refiz a
+        conta: a descoberta sumiu.</p>
+      <p class="licao">Achado que não resiste à origem do dado não é achado.</p>
+    </div>
+  </div>
+</section>
+<section class="band" id="modelos">
+  <div class="in">
+    <div class="cab">
+      <h2>Oito métodos contra o acaso. Nenhum venceu, e eu sei provar.</h2>
+      <p>Dei a cada um a mesma tarefa: prever os dois últimos dígitos de um resultado, entre 100 possíveis. Foram
+        2.560 perguntas em um período que ficou trancado até o fim.</p>
+    </div>
+    <dl class="corredores">
+      <div>
+        <dt>Mais atrasado</dt>
+        <dd><i style="--v:28"></i><b>28</b></dd>
+      </div>
+      <div>
+        <dt>Mais frequente, melhor janela</dt>
+        <dd><i style="--v:29"></i><b>29</b></dd>
+      </div>
+      <div>
+        <dt>Método próprio, melhor versão</dt>
+        <dd><i style="--v:36"></i><b>36</b></dd>
+      </div>
+      <div>
+        <dt>Árvores de decisão, LightGBM</dt>
+        <dd><i style="--v:19"></i><b>19</b></dd>
+      </div>
+      <div>
+        <dt>Rede neural, PyTorch</dt>
+        <dd><i style="--v:27"></i><b>27</b></dd>
+      </div>
+      <div class="sorte">
+        <dt>O que a sorte faria</dt>
+        <dd><i style="--v:26"></i><b>26</b></dd>
+      </div>
+      <div class="minimo">
+        <dt>Mínimo para valer</dt>
+        <dd><i style="--v:40"></i><b>40</b></dd>
+      </div>
+    </dl>
+    <p class="nota">Acertos por método. Quem decide de fato é a qualidade da probabilidade (log-loss): todos ficaram
+      entre 4,6051 e 4,6055, e o acaso marca 4,6052.</p>
+    <div class="regras">
+      <h3>As regras que fazem a medição valer</h3>
+      <ol class="regras-lista">
+        <li><b>Só o passado entra.</b> Para prever um resultado, o modelo enxerga apenas o que existia na
+          véspera.</li>
+        <li><b>O teste final é aberto uma única vez,</b> com todos os ajustes já congelados.</li>
+        <li><b>O adversário é o acaso,</b> e a exigência sobe conforme o número de competidores.</li>
+        <li><b>A previsão é gravada antes</b> e conferida depois, inclusive quando erra.</li>
+      </ol>
+    </div>
+    <div class="regras">
+      <h3>O erro que eu mesmo encontrei</h3>
+      <p>Meus primeiros modelos pareciam promissores. Ao auditá-los, vi que a resposta estava escondida nos dados de
+        entrada, o chamado vazamento de dados. Conferidos contra o resultado real, acertaram 37 vezes, e a sorte faria
+        40. Aposentei todos e reescrevi o método.</p>
+    </div>
+  </div>
+</section>
+<section class="band nevoa" id="acaso">
+  <div class="in">
+    <div class="cab">
+      <h2>Não acredite em mim. Teste.</h2>
+      <div>
+        <p>Três métodos tentam adivinhar um algarismo de 0 a 9, gerado agora no seu navegador. Por acaso, qualquer
+          um acerta 10% das vezes.</p>
+      </div>
+    </div>
+    <canvas id="corrida" role="img" aria-label="Taxa de acerto de três métodos ao longo das rodadas"></canvas>
+    <div class="legenda" id="legenda"></div>
+    <button class="btn azul" id="sortear">Rodar 20.000 vezes</button>
+    <p class="veredito" id="veredito" aria-live="polite">No começo alguém dispara na frente. Veja o que acontece
+      depois.</p>
+    <p class="nota">O mesmo cuidado vale para vendas, estoque ou atendimento: separar o que é sinal do que é sorte
+      antes de decidir.</p>
+  </div>
+</section>
+<section class="band tinta">
+  <div class="in">
+    <h2>Como é por dentro</h2>
+    <dl class="ficha">
+      <div>
+        <dt>Dados</dt>
+        <dd>PostgreSQL próprio, separado do banco de coleta. A série da Loteria Federal começa em 1962 e passa de 6
+          mil edições.</dd>
+      </div>
+      <div>
+        <dt>Serviços</dt>
+        <dd>Python em contêineres Docker, dentro de uma máquina virtual Ubuntu, acionados pelo systemd.</dd>
+      </div>
+      <div>
+        <dt>Modelos</dt>
+        <dd>LightGBM em operação. TensorFlow e PyTorch no laboratório, treinados no Google Colab.</dd>
+      </div>
+      <div>
+        <dt>Qualidade</dt>
+        <dd>276 testes automatizados, código versionado no GitHub e decisões documentadas.</dd>
+      </div>
+      <div>
+        <dt>Tudo ou nada</dt>
+        <dd>As 18 tabelas de resumo são gravadas em uma só transação. Se um módulo falha, nada é gravado pela
+          metade.</dd>
+      </div>
+      <div>
+        <dt>Próximo passo</dt>
+        <dd>O site público, com as estatísticas explicadas para qualquer pessoa entender.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="band neon" id="equipe">
+  <div class="in">
+    <div class="cab">
+      <h2>A D.U.L.C.E. não trabalha sozinha</h2>
+      <p>Análise boa precisa de dado confiável e de um lugar seguro para errar. Construí os dois.</p>
+    </div>
+    <div class="parceiros">
+      <a href="aton.html">
+      <h3>Aton, quem busca</h3>
+      <p>Coleta os resultados, confere o que falta e corrige as próprias lacunas. Ficou três dias desligado e
+        recuperou tudo.</p>
+      <u>Conhecer o Aton</u></a> <a href="homelab.html">
+      <h3>Homelab, onde tudo roda</h3>
+      <p>Um notebook com Proxmox que hospeda os dois e serve de campo de provas antes de qualquer mudança em
+        produção.</p>
+      <u>Entrar no homelab</u></a>
+    </div>
+  </div>
+</section>
+<section class="band sol fim">
+  <div class="in">
+    <h2>Quer ver isso funcionando na sua equipe?</h2>
+    <p class="nome">Edson Henrique Ferreira da Silva</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button>
+    <p class="nota">Outros projetos</p>
+    <a class="btn escuro" href="aton.html">Aton</a><a class="btn escuro" href="nvcups.html">nvCUPS</a><a class="btn escuro" href="homelab.html">Homelab</a>
+  </div>
+</section>
 </main>
-<script src="assets/dulce.js?v=20261226r"></script>
+<script src="assets/dulce.js?v=a95519be5e"></script>
 </body>
 </html>

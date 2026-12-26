@@ -1,0 +1,73 @@
+<header class="capa grafite">
+  <div class="in">
+    <p class="tipo">Estudo de caso com dados simulados</p>
+    <h1>Onde um hospital pode poupar papel sem atrapalhar ninguém?</h1>
+    <p class="lead">A direção pediu para reduzir impressão. A primeira ideia é cobrar quem imprime mais. Vamos ver
+      se faz sentido.</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>Não faz. Os setores que mais imprimem já usam frente e verso. Dois setores médios guardam 70% da economia que
+      falta.</p>
+  </div>
+</div>
+<article class="texto">
+  <p class="aviso-sim">Todos os números desta página são inventados. O hospital, os setores e os volumes foram
+    gerados por um script, para mostrar o método sem expor dados do meu trabalho.</p>
+  <h2>Os dados</h2>
+  <p>São 90 dias de impressão em 12 impressoras, uma por setor. Cada linha traz o dia, o setor, o andar, o número de
+    páginas e se a impressora está em frente e verso. O script usa semente fixa, então qualquer pessoa chega à mesma
+    base.</p>
+  <h2>A preparação</h2>
+  <p>O cuidado aqui é a unidade. Impressora conta <strong>páginas</strong>, e a compra é feita em
+    <strong>folhas</strong>. Em frente e verso, 10 páginas gastam 5 folhas. Quem compara as duas coisas sem converter
+    conclui errado.</p>
+  <h2>Quem imprime mais?</h2>
+  <p>Farmácia, Faturamento, Recepção e Laboratório somam mais da metade das páginas. Mas repare nas barras claras:
+    eles já economizam. Cobrar esses setores não pouparia nada.</p>
+  <div id="g-setores"></div>
+  <div id="s-setores"></div>
+  <h2>Monte o seu plano</h2>
+  <p>Quatro setores ainda imprimem só na frente. Escolha em quais ligar o frente e verso e veja quanto cada decisão
+    rende em 90 dias.</p>
+  <div class="painel-ex">
+    <div class="escolhas" id="escolhas" role="group" aria-label="Setores"></div>
+    <dl class="medidas">
+      <div>
+        <dt>Folhas no período</dt>
+        <dd id="p-folhas"></dd>
+      </div>
+      <div>
+        <dt>Folhas poupadas</dt>
+        <dd id="p-ganho"></dd>
+      </div>
+      <div>
+        <dt>Da economia possível</dt>
+        <dd id="p-parte"></dd>
+      </div>
+    </dl>
+    <div id="g-plano"></div>
+    <p id="p-leitura" class="leitura" aria-live="polite"></p>
+  </div>
+  <div id="s-prioridade"></div>
+  <h2>Quando fazer a mudança?</h2>
+  <p>No fim de semana o volume cai para menos da metade. É a janela para trocar a configuração e testar sem fila na
+    porta.</p>
+  <div id="g-semana"></div>
+  <div id="s-semana"></div>
+  <h2>O que eu recomendo</h2>
+  <ol class="reco">
+    <li><b>Começar pela Enfermaria B e pelo Centro cirúrgico.</b> Duas mudanças, 70% do resultado.</li>
+    <li><b>Ouvir a equipe antes.</b> Algum formulário pode exigir folha só na frente. Esse vira exceção
+      registrada.</li>
+    <li><b>Mudar em um sábado</b> e acompanhar a semana seguinte.</li>
+    <li><b>Comparar com o contador físico da impressora,</b> para ter certeza de que a queda é real.</li>
+  </ol>
+  <h2>O que este estudo não mostra</h2>
+  <p>Ele trata de folhas, e não de reais. Para falar em dinheiro, faltam o preço da resma e o custo do toner. Também
+    não diz se o documento precisava ser impresso, que costuma ser a pergunta seguinte.</p>
+  <p class="codigo"><a href="nvcups.html">Mexer no painel de demonstração</a> <a href="caso-nvcups.html">Ver o
+    sistema por trás</a></p>
+</article>
+{{contato}}

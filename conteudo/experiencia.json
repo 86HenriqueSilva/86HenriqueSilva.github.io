@@ -1,0 +1,38 @@
+[
+  {
+    "periodo": "2024 até hoje",
+    "cargo": "Técnico de informática",
+    "local": "Hospital Nossa Senhora das Graças (Hospital Alfa), FGH",
+    "resumo": "Criei o nvCUPS, automatizei os avisos sonoros e contribuí para a acreditação ONA Nível 1. Atendo o MV SOUL em 1º e 2º níveis."
+  },
+  {
+    "periodo": "2023",
+    "cargo": "Estágio em sistemas",
+    "local": "Gruner",
+    "resumo": "Automatizei em dupla o relatório de faturamento, com Python e Pandas."
+  },
+  {
+    "periodo": "2017 a 2023",
+    "cargo": "Consultor por conta própria",
+    "local": "H.info",
+    "resumo": "Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte."
+  },
+  {
+    "periodo": "2013 a 2016",
+    "cargo": "Analista de TI",
+    "local": "Ponto Forte Construções, filial Recife",
+    "resumo": "Implantei o firewall pfSense e cuidei de servidores e ERP."
+  },
+  {
+    "periodo": "2010 a 2013",
+    "cargo": "Analista de sistemas",
+    "local": "Instituto de Olhos do Recife",
+    "resumo": "Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde."
+  },
+  {
+    "periodo": "2008 a 2010",
+    "cargo": "Técnico de bancada",
+    "local": "Tamar Informática",
+    "resumo": "Comecei pelo conserto de nobreaks."
+  }
+]

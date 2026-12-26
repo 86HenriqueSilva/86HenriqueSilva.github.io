@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>nvCUPS, estudo de caso | Henrique Silva</title>
 <meta name="description" content="Como criei um servidor de impressão auditado, com réplica ensaiada e rotinas automáticas, para uma unidade hospitalar.">
 <link rel="canonical" href="https://86henriquesilva.github.io/caso-nvcups.html">
@@ -13,46 +14,174 @@
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2b30">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226r">
-<link rel="stylesheet" href="assets/b.css?v=20261226r">
+<link rel="stylesheet" href="assets/estilo.css?v=a95519be5e">
+<link rel="stylesheet" href="assets/estudos.css?v=a95519be5e">
+
 </head>
 <body class="b">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html" aria-current=page>nvCUPS</a><a href="caso-margem.html">Lucro</a></nav>
+<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html" aria-current="page">nvCUPS</a><a href="caso-margem.html">Lucro</a></nav>
 <main id="conteudo">
-<header class="capa azulao"><div class="in"><p class="tipo">Estudo de caso de engenharia, em produção</p><h1>Como trocar um servidor que não pode parar?</h1><p class="lead">O nvCUPS é um projeto interno que criei para a unidade hospitalar onde trabalho. Ele imprime, registra e cuida de si mesmo em mais de 50 impressoras.</p></div></header>
-<div class="resumo sol"><div class="in"><p>Com a impressão separada da auditoria, uma réplica ensaiada e rotinas que avisam antes do usuário ligar.</p></div></div>
+<header class="capa azulao">
+  <div class="in">
+    <p class="tipo">Estudo de caso de engenharia, em produção</p>
+    <h1>Como trocar um servidor que não pode parar?</h1>
+    <p class="lead">O nvCUPS é um projeto interno que criei para a unidade hospitalar onde trabalho. Ele imprime,
+      registra e cuida de si mesmo em mais de 50 impressoras.</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>Com a impressão separada da auditoria, uma réplica ensaiada e rotinas que avisam antes do usuário ligar.</p>
+  </div>
+</div>
 <article class="texto">
-<h2>O ponto de partida</h2><p>O serviço anterior rodava em um sistema já sem suporte. Imprimia, mas ajudava pouco a responder perguntas simples: quem está gastando papel, qual impressora falha mais, de onde saiu esta folha esquecida.</p>
-<h2>O objetivo</h2><p>Trocar tudo sem interromper o hospital, e fazer cada impressão virar informação útil para a gestão, respeitando a privacidade.</p>
-<h2>A decisão mais importante</h2><p>A impressão e a auditoria seguem caminhos separados. Se o banco de dados cair, a folha sai do mesmo jeito e o registro entra depois.</p>
-<div class="arq" role="img" aria-label="Caminho da impressão: estações, CUPS e impressoras. Caminho da auditoria, que não bloqueia: registro, PostgreSQL e painel"><p>Imprimir, sem esperar</p><div class="rota"><b>Estações</b><b>CUPS</b><b>Impressoras</b></div><p>Registrar, em paralelo</p><div class="rota dois"><b>Registro</b><b>PostgreSQL</b><b>Painel</b></div></div>
-<h2>O caminho do dado</h2><p>Cada folha impressa percorre quatro etapas até virar informação. Conferi esta descrição no código em produção.</p>
-<ol class="fluxo"><li><b>Coletar</b><p>Um programa em Python, ligado ao CUPS, anota quem imprimiu, onde, quando e se foi frente e verso. O pedido segue para a impressora sem esperar.</p><small>Ubuntu Server, CUPS, Python</small></li><li><b>Tratar</b><p>Outro serviço lê cada anotação, conta as páginas do documento e converte páginas em folhas. Se o mesmo pedido chegar duas vezes, ele atualiza em vez de duplicar.</p><small>Python em contêiner Docker</small></li><li><b>Guardar</b><p>O registro vai para o banco. Produção e teste têm bancos separados, e o detalhe é apagado depois de 30 dias.</p><small>PostgreSQL</small></li><li><b>Apresentar</b><p>O painel mostra o dia, o mês e cada impressora. Relatórios semanais e mensais saem por e-mail, em PDF.</p><small>FastAPI, contas de rede da equipe</small></li></ol>
-<p>Em paralelo, o sistema lê o contador físico de cada impressora pela rede, de hora em hora. É a segunda opinião que mostra se algo passou por fora.</p>
-<h2 id="telas">O painel por dentro</h2><p>Estas são telas do programa real, com pessoas, setores e números inventados. Rodei uma cópia fora do hospital só para fotografar. Toque para ampliar.</p><figure class="tela"><a href="imagens/nvcups-visao.jpg"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" loading="lazy" alt="Visão geral do painel: impressões, páginas, folhas, resmas, linha do tempo e análise automática do período"></a><figcaption><b>Visão geral.</b> O mês em números, comparado ao anterior, com uma leitura automática em frases.</figcaption></figure><figure class="tela"><a href="imagens/nvcups-impressoras.jpg"><img src="imagens/nvcups-impressoras.jpg" width="1760" height="1100" loading="lazy" alt="Tela de impressoras: doze equipamentos fictícios com volume, atividade e uso do carimbo"></a><figcaption><b>Impressoras.</b> Quem está ativa, quem está sobrecarregada e onde o carimbo está ligado.</figcaption></figure><figure class="tela"><a href="imagens/nvcups-auditoria.jpg"><img src="imagens/nvcups-auditoria.jpg" width="1760" height="1100" loading="lazy" alt="Tela de auditoria: lista de impressões fictícias com hora, pessoa, impressora, documento e código"></a><figcaption><b>Auditoria.</b> Quem, o quê, quando e onde. O código é o mesmo carimbado na folha.</figcaption></figure>
-<h2 id="relatorio">O relatório que chega sozinho</h2><p>Aprendi a entregar análise por e-mail na <a href="dulce.html">D.U.L.C.E.</a>, meu projeto pessoal. No nvCUPS, a mesma ideia virou entrega de trabalho: toda segunda-feira e todo dia 1º, a gestão recebe um resumo pronto, com PDF e planilhas em anexo.</p>
-<figure class="tela carta"><a href="imagens/nvcups-relatorio.jpg"><img src="imagens/nvcups-relatorio.jpg" width="1020" height="1625" loading="lazy" alt="E-mail de relatório com páginas, folhas, custo em reais, economia com frente e verso, consumo por impressora e uma anomalia de acesso"></a><figcaption>E-mail gerado pelo programa real, com pessoas, números e preço da resma inventados.</figcaption></figure>
-<h3>Do papel ao dinheiro</h3><p>Folha poupada não convence ninguém em uma reunião. Reais convencem. O relatório divide as folhas poupadas por 500, multiplica pelo preço da resma e projeta o mês e o ano. No exemplo acima, 4.480 folhas viram R$ 224 em uma semana.</p>
-<h3>Anomalias, com cuidado</h3><p>O sistema aponta o que foge do normal: o mesmo login em dois computadores no mesmo minuto, uma conta de quem já saiu ainda imprimindo, uma impressora parada. Cada caso é um indício para alguém verificar, e não uma acusação.</p>
-<h3>Alertas na hora</h3><p>Se a cópia de segurança falha, um e-mail sai logo depois e outro avisa quando tudo volta ao normal. Ninguém precisa lembrar de olhar.</p>
-<h2>Automação e monitoramento</h2><p>São 20 rotinas próprias, da checagem das filas a cada minuto ao relatório mensal. Pela agenda, passam de 23 mil execuções por dia. Uma delas restaura uma cópia de segurança toda semana, porque cópia nunca testada é só esperança.</p><p><a href="historia.html#hospital">Ver o relógio das rotinas</a></p>
-<h2>O dia de desligar o principal</h2><p>Primeiro ensaiei no <a href="homelab.html">meu laboratório em casa</a>: um script reconstruiu o serviço do zero em menos de um minuto, com os dados íntegros. Depois, no hospital, restaurei uma réplica em cerca de 16 minutos, desliguei o servidor principal e ela assumiu a impressão. Experimente:</p>
-<div class="simula"><canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas><div class="barra"><button class="btn" id="desligar">Desligar o principal</button><p id="aviso" aria-live="polite">Tudo normal.</p><p><b id="paginas">0</b> folhas impressas</p></div></div><p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente.</p>
-<h2>Os indicadores</h2><p>Todos existem no sistema em produção. Os números reais são internos, então o painel público usa dados simulados.</p>
-<div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><thead><tr><th>Indicador</th><th>Decisão que ele apoia</th><th>Na demonstração</th></tr></thead><tbody><tr><th>Volume de impressão</th><td>Perceber mudança de rotina</td><td>Sim, simulado</td></tr><tr><th>Folhas e resmas</th><td>Planejar a compra de papel</td><td>Sim, simulado</td></tr><tr><th>Impressão por setor</th><td>Saber com quem conversar primeiro</td><td>Sim, simulado</td></tr><tr><th>Uso de cada impressora</th><td>Remanejar equipamento parado ou sobrecarregado</td><td>Sim, simulado</td></tr><tr><th>Frente e verso</th><td>Medir o papel poupado</td><td>Sim, simulado</td></tr><tr><th>Contador físico contra registro</th><td>Descobrir impressão que não passou pelo servidor</td><td>Não, só no sistema real</td></tr></tbody></table></div>
-<h2>Os resultados até aqui</h2><ol class="reco"><li><b>Troca feita,</b> com o serviço antigo desligado.</li><li><b>Recuperação ensaiada ao vivo</b> e documentada.</li><li><b>Toda folha tem um código,</b> que permite achar a origem de um papel esquecido.</li><li><b>Registros apagados em 30 dias,</b> para guardar só o necessário.</li></ol>
-<h2>O que ainda não posso afirmar</h2><p>Não divulgo percentual de economia de papel. A medição pelo novo sistema começou em dezembro de 2026, e o sistema antigo contava de outro jeito. Comparar os dois daria um número bonito e errado.</p>
-<h2>Os próximos passos</h2><p>Fechar um trimestre medido com a mesma régua, definir metas por setor e levar o plano de redução de papel à gestão. Depois, um projeto ESG: mostrar a mesma economia também em impacto ambiental, com a fonte de cada conta.</p>
-<p class="codigo"><a href="nvcups.html">Mexer no painel de demonstração</a> <a href="caso-impressao.html">Ver o estudo de papel</a></p>
+  <h2>O ponto de partida</h2>
+  <p>O serviço anterior rodava em um sistema já sem suporte. Imprimia, mas ajudava pouco a responder perguntas
+    simples: quem está gastando papel, qual impressora falha mais, de onde saiu esta folha esquecida.</p>
+  <h2>O objetivo</h2>
+  <p>Trocar tudo sem interromper o hospital, e fazer cada impressão virar informação útil para a gestão, respeitando
+    a privacidade.</p>
+  <h2>A decisão mais importante</h2>
+  <p>A impressão e a auditoria seguem caminhos separados. Se o banco de dados cair, a folha sai do mesmo jeito e o
+    registro entra depois.</p>
+  <div class="arq" role="img" aria-label="Caminho da impressão: estações, CUPS e impressoras. Caminho da auditoria, que não bloqueia: registro, PostgreSQL e painel">
+    <p>Imprimir, sem esperar</p>
+    <div class="rota">
+      <b>Estações</b><b>CUPS</b><b>Impressoras</b>
+    </div>
+    <p>Registrar, em paralelo</p>
+    <div class="rota dois">
+      <b>Registro</b><b>PostgreSQL</b><b>Painel</b>
+    </div>
+  </div>
+  <h2>O caminho do dado</h2>
+  <p>Cada folha impressa percorre quatro etapas até virar informação. Conferi esta descrição no código em
+    produção.</p>
+  <ol class="fluxo">
+    <li><b>Coletar</b>
+    <p>Um programa em Python, ligado ao CUPS, anota quem imprimiu, onde, quando e se foi frente e verso. O pedido
+      segue para a impressora sem esperar.</p>
+    <small>Ubuntu Server, CUPS, Python</small></li>
+    <li><b>Tratar</b>
+    <p>Outro serviço lê cada anotação, conta as páginas do documento e converte páginas em folhas. Se o mesmo pedido
+      chegar duas vezes, ele atualiza em vez de duplicar.</p>
+    <small>Python em contêiner Docker</small></li>
+    <li><b>Guardar</b>
+    <p>O registro vai para o banco. Produção e teste têm bancos separados, e o detalhe é apagado depois de 30
+      dias.</p>
+    <small>PostgreSQL</small></li>
+    <li><b>Apresentar</b>
+    <p>O painel mostra o dia, o mês e cada impressora. Relatórios semanais e mensais saem por e-mail, em PDF.</p>
+    <small>FastAPI, contas de rede da equipe</small></li>
+  </ol>
+  <p>Em paralelo, o sistema lê o contador físico de cada impressora pela rede, de hora em hora. É a segunda opinião
+    que mostra se algo passou por fora.</p>
+  <h2 id="telas">O painel por dentro</h2>
+  <p>Estas são telas do programa real, com pessoas, setores e números inventados. Rodei uma cópia fora do hospital
+    só para fotografar. Toque para ampliar.</p>
+  <figure class="tela">
+    <a href="imagens/nvcups-visao.jpg"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" loading="lazy" alt="Visão geral do painel: impressões, páginas, folhas, resmas, linha do tempo e análise automática do período"></a>
+    <figcaption><b>Visão geral.</b> O mês em números, comparado ao anterior, com uma leitura automática em
+      frases.</figcaption>
+  </figure>
+  <figure class="tela">
+    <a href="imagens/nvcups-impressoras.jpg"><img src="imagens/nvcups-impressoras.jpg" width="1760" height="1100" loading="lazy" alt="Tela de impressoras: doze equipamentos fictícios com volume, atividade e uso do carimbo"></a>
+    <figcaption><b>Impressoras.</b> Quem está ativa, quem está sobrecarregada e onde o carimbo está
+      ligado.</figcaption>
+  </figure>
+  <figure class="tela">
+    <a href="imagens/nvcups-auditoria.jpg"><img src="imagens/nvcups-auditoria.jpg" width="1760" height="1100" loading="lazy" alt="Tela de auditoria: lista de impressões fictícias com hora, pessoa, impressora, documento e código"></a>
+    <figcaption><b>Auditoria.</b> Quem, o quê, quando e onde. O código é o mesmo carimbado na folha.</figcaption>
+  </figure>
+  <h2 id="relatorio">O relatório que chega sozinho</h2>
+  <p>Aprendi a entregar análise por e-mail na <a href="dulce.html">D.U.L.C.E.</a>, meu projeto pessoal. No nvCUPS, a
+    mesma ideia virou entrega de trabalho: toda segunda-feira e todo dia 1º, a gestão recebe um resumo pronto, com PDF
+    e planilhas em anexo.</p>
+  <figure class="tela carta">
+    <a href="imagens/nvcups-relatorio.jpg"><img src="imagens/nvcups-relatorio.jpg" width="1020" height="1625" loading="lazy" alt="E-mail de relatório com páginas, folhas, custo em reais, economia com frente e verso, consumo por impressora e uma anomalia de acesso"></a>
+    <figcaption>E-mail gerado pelo programa real, com pessoas, números e preço da resma inventados.</figcaption>
+  </figure>
+  <h3>Do papel ao dinheiro</h3>
+  <p>Folha poupada não convence ninguém em uma reunião. Reais convencem. O relatório divide as folhas poupadas por
+    500, multiplica pelo preço da resma e projeta o mês e o ano. No exemplo acima, 4.480 folhas viram R$ 224 em uma
+    semana.</p>
+  <h3>Anomalias, com cuidado</h3>
+  <p>O sistema aponta o que foge do normal: o mesmo login em dois computadores no mesmo minuto, uma conta de quem já
+    saiu ainda imprimindo, uma impressora parada. Cada caso é um indício para alguém verificar, e não uma
+    acusação.</p>
+  <h3>Alertas na hora</h3>
+  <p>Se a cópia de segurança falha, um e-mail sai logo depois e outro avisa quando tudo volta ao normal. Ninguém
+    precisa lembrar de olhar.</p>
+  <h2>Automação e monitoramento</h2>
+  <p>São 20 rotinas próprias, da checagem das filas a cada minuto ao relatório mensal. Pela agenda, passam de 23 mil
+    execuções por dia. Uma delas restaura uma cópia de segurança toda semana, porque cópia nunca testada é só
+    esperança.</p>
+  <p><a href="historia.html#hospital">Ver o relógio das rotinas</a></p>
+  <h2>O dia de desligar o principal</h2>
+  <p>Primeiro ensaiei no <a href="homelab.html">meu laboratório em casa</a>: um script reconstruiu o serviço do zero
+    em menos de um minuto, com os dados íntegros. Depois, no hospital, restaurei uma réplica em cerca de 16 minutos,
+    desliguei o servidor principal e ela assumiu a impressão. Experimente:</p>
+  <div class="simula">
+    <canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas>
+    <div class="barra">
+      <button class="btn" id="desligar">Desligar o principal</button>
+      <p id="aviso" aria-live="polite">Tudo normal.</p>
+      <p><b id="paginas">0</b> folhas impressas</p>
+    </div>
+  </div>
+  <p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente.</p>
+  <h2>Os indicadores</h2>
+  <p>Todos existem no sistema em produção. Os números reais são internos, então o painel público usa dados
+    simulados.</p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+    <table class="tab">
+      <thead>
+        <tr><th>Indicador</th><th>Decisão que ele apoia</th><th>Na demonstração</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Volume de impressão</th><td>Perceber mudança de rotina</td><td>Sim, simulado</td></tr>
+        <tr><th>Folhas e resmas</th><td>Planejar a compra de papel</td><td>Sim, simulado</td></tr>
+        <tr><th>Impressão por setor</th><td>Saber com quem conversar primeiro</td><td>Sim, simulado</td></tr>
+        <tr><th>Uso de cada impressora</th><td>Remanejar equipamento parado ou sobrecarregado</td><td>Sim,
+          simulado</td></tr>
+        <tr><th>Frente e verso</th><td>Medir o papel poupado</td><td>Sim, simulado</td></tr>
+        <tr><th>Contador físico contra registro</th><td>Descobrir impressão que não passou pelo
+          servidor</td><td>Não, só no sistema real</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Os resultados até aqui</h2>
+  <ol class="reco">
+    <li><b>Troca feita,</b> com o serviço antigo desligado.</li>
+    <li><b>Recuperação ensaiada ao vivo</b> e documentada.</li>
+    <li><b>Toda folha tem um código,</b> que permite achar a origem de um papel esquecido.</li>
+    <li><b>Registros apagados em 30 dias,</b> para guardar só o necessário.</li>
+  </ol>
+  <h2>O que ainda não posso afirmar</h2>
+  <p>Não divulgo percentual de economia de papel. A medição pelo novo sistema começou em dezembro de 2026, e o
+    sistema antigo contava de outro jeito. Comparar os dois daria um número bonito e errado.</p>
+  <h2>Os próximos passos</h2>
+  <p>Fechar um trimestre medido com a mesma régua, definir metas por setor e levar o plano de redução de papel à
+    gestão. Depois, um projeto ESG: mostrar a mesma economia também em impacto ambiental, com a fonte de cada
+    conta.</p>
+  <p class="codigo"><a href="nvcups.html">Mexer no painel de demonstração</a> <a href="caso-impressao.html">Ver o
+    estudo de papel</a></p>
 </article>
-<section class="band sol fim" id="contato"><div class="in"><h2>Tem um número que ninguém explica?</h2><p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
-  <button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a></div></section>
+<section class="band sol fim" id="contato">
+  <div class="in">
+    <h2>Tem um número que ninguém explica?</h2>
+    <p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar
+      e-mail</button><button class="btn escuro" data-contato="copiar">Copiar
+      e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  </div>
+</section>
 </main>
-<script src="assets/caso-nvcups.js?v=20261226r"></script>
+<script src="assets/caso-nvcups.js?v=a95519be5e"></script>
 </body>
 </html>
