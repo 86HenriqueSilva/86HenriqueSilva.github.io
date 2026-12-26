@@ -135,6 +135,8 @@
 
   // src/energia.ts
   function iniciarNobreak() {
+    const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
     if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
     });
     const aviso = document.createElement("p");

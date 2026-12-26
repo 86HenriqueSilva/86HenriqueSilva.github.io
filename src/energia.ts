@@ -32,6 +32,9 @@ export function iniciarEnergia() {
 
 /** Guarda o site no aparelho e avisa quando a internet do visitante cair de verdade. */
 export function iniciarNobreak() {
+  // Link direto para uma seção: reposiciona quando as fontes terminam de carregar e mudam a altura do texto.
+  const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
   if ('serviceWorker' in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { /* sem cópia local, o site segue normal */ });
   const aviso = document.createElement('p'); aviso.className = 'sem-rede'; aviso.setAttribute('role', 'status'); document.body.append(aviso);
   addEventListener('offline', () => { aviso.textContent = 'Sua internet caiu. O site continua funcionando.'; aviso.classList.add('ver'); });

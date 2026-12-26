@@ -12,7 +12,7 @@
   var semAcento = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226l`);
+    const r = await fetch(`dados/${nome}.json?v=20261226m`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -204,6 +204,8 @@
 
   // src/energia.ts
   function iniciarNobreak() {
+    const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (secao) document.fonts.ready.then(() => secao.scrollIntoView());
     if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
     });
     const aviso = document.createElement("p");

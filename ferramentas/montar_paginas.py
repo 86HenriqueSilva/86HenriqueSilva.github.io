@@ -6,7 +6,7 @@ Uso, na raiz do projeto: python3 ferramentas/montar_paginas.py
 from pathlib import Path
 import json
 
-SITE, V = "https://86henriquesilva.github.io", "20261226l"
+SITE, V = "https://86henriquesilva.github.io", "20261226m"
 TODAS = ["historia.html", "dulce.html", "aton.html", "nvcups.html", "laboratorio.html"]  # páginas mantidas à mão
 PAGINAS = [("index.html", "Início"), ("caso-cancelamento.html", "Clientes"), ("caso-impressao.html", "Hospital"), ("caso-nvcups.html", "nvCUPS"), ("caso-margem.html", "Lucro")]
 
