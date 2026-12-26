@@ -1,21 +1,27 @@
 # Site de carreira de Henrique Silva
 
-Portfólio interativo: 190 formações viram pontos animados, e o visitante pode derrubar servidores simulados, testar um modelo de churn e montar o currículo para cada vaga.
-
 **Acesse:** https://86henriquesilva.github.io
 
-## Tecnologias
+Comecei consertando nobreak, e o site conta essa história: o visitante corta a energia da página e ela continua. Depois monta meu currículo para a vaga que quiser, acompanha a trajetória, vê as rotinas automáticas de um hospital e testa visão computacional no próprio navegador.
 
-- **TypeScript** nas animações e simulações, com Canvas 2D e sem framework
-- **Node** para verificar os tipos e montar o site (esbuild)
-- **Python** para treinar o modelo de churn e gerar os dados do simulador
-- **CSS** com tema claro e escuro, e **JSON** como formato dos dados
+## O que tem por dentro
+
+- **TypeScript** sem framework, com Canvas 2D, SVG, Web Audio e câmera
+- **Service worker**: depois da primeira visita, o site abre sem internet
+- **CSS** com fontes variáveis locais, tema claro e escuro e transição entre páginas
+- **Node** para verificar os tipos e montar (esbuild)
+- **Python** para treinar o modelo de cancelamento e gerar os dados de demonstração
 
 ## Estrutura
 
 | Arquivo | Função |
 | --- | --- |
-| `src/particulas.ts` | Palco de pontos. Cada cena é uma estratégia que define o destino de cada ponto |
+| `src/energia.ts` | Abertura com a rede elétrica e a bateria, e cópia local do site |
+| `src/trajetoria.ts` | Linha contínua que muda de forma em cada fase da carreira |
+| `src/rotinas.ts` | Relógio das rotinas automáticas do nvCUPS |
+| `src/avisos.ts` | Simulação do dia de avisos sonoros do hospital |
+| `src/visao.ts` | Sobel, LBP e histogramas, sem biblioteca |
+| `src/particulas.ts` | Formações em pontos. Cada cena define o destino de cada ponto |
 | `src/coleta.ts` | Simulação da coleta e da auditoria do D.U.L.C.E. |
 | `src/impressao.ts` | Simulação da recuperação de desastre do nvCUPS |
 | `src/retrato.ts` | Retrato que se forma em pontos |
@@ -46,6 +52,9 @@ Quem pede menos movimento no sistema vê o site sem animações, com o mesmo con
 |---|---|
 | `dulce.html` | Sequência de processos do D.U.L.C.E. e teste de métodos contra o acaso |
 | `aton.html` | Recuperação do servidor de coleta depois de três dias desligado |
+| `laboratorio.html` | Modelo de cancelamento, ponte de margem e relatório anonimizado |
 | `nvcups.html` | Painel de demonstração do servidor de impressão, com dados fictícios |
 
 Os dados do painel são gerados por `python3 ferramentas/gerar_painel_nvcups.py`.
+
+Fontes: Anybody, Schibsted Grotesk e JetBrains Mono, sob a SIL Open Font License (`fontes/LICENCAS.txt`).

@@ -12,7 +12,7 @@
   var semAcento = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   var AREAS = {
-    "Dados e IA": "#ffcc29",
+    "Dados e IA": "#ffcb0c",
     "Desenvolvimento de software": "#ffffff",
     "Cloud e DevOps": "#ff7b63",
     "Linux, redes e infraestrutura": "#6fe3ff",
@@ -20,7 +20,7 @@
     "Energia solar": "#a4f277"
   };
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226d`);
+    const r = await fetch(`dados/${nome}.json?v=20261226g`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -50,134 +50,108 @@
     return [g, l, a];
   }
 
-  // src/churn.ts
-  function iniciarChurn(b) {
-    const c = $("clientes"), controle = $("quantos"), real = [...b.ordem].map(Number);
-    const acumulado = real.reduce((s, v) => (s.push(s[s.length - 1] + v), s), [0]);
-    let [g, l, h] = ajustar(c), mostrado = 0;
+  // src/avisos.ts
+  var AUDIOS = ["Crachá do acompanhante", "Gratuidade do SUS", "Proibido fumar", "Proibida a venda", "Cuidado com pertences", "Risco de queda"];
+  var CORES = ["#0b4dff", "#e5361f", "#0b7a45", "#8a3ffc", "#b25e00", "#00798c"];
+  var FIXOS = [9, 10, 11, 13, 14, 15, 16];
+  var ABRE = 7.5;
+  var FECHA = 22;
+  var POR_DIA = 20;
+  var TETO = Math.ceil(POR_DIA / AUDIOS.length);
+  function montarDia() {
+    const vezes = AUDIOS.map(() => 0), passo = (FECHA - ABRE) / POR_DIA, dia = FIXOS.map((hora) => ({ hora, audio: -1 }));
+    for (let i = 0; i < POR_DIA; i++) {
+      const min = Math.min(...vezes), livres = AUDIOS.map((_, a) => a).filter((a) => vezes[a] < TETO && vezes[a] <= min + 1), audio = livres[Math.floor(Math.random() * livres.length)];
+      vezes[audio]++;
+      dia.push({ hora: ABRE + passo * (i + 0.2 + Math.random() * 0.5), audio });
+    }
+    return dia.sort((a, b) => a.hora - b.hora);
+  }
+  function iniciarAvisos() {
+    const c = $("dia"), rodar = $("rodar-dia"), som = $("som"), falando = $("falando");
+    let [g, l, h] = ajustar(c), dia = montarDia(), hora = calmo ? FECHA : ABRE, andando = false, audio = null, proximo = 0;
     new ResizeObserver(() => {
       [g, l, h] = ajustar(c);
-      sujo = true;
     }).observe(c);
-    let sujo = true;
-    const grade = () => {
-      const lado = Math.floor(Math.sqrt(l * h / b.clientes));
-      let p = lado;
-      while (Math.ceil(b.clientes / Math.floor(l / p)) * p > h) p -= 0.25;
-      return { p, cols: Math.floor(l / p) };
-    };
-    const texto = () => {
-      const n = Math.round(b.clientes * +controle.value / 100), achou = acumulado[n], sorte = Math.round(n * b.cancelaram / b.clientes);
-      $("contatos").textContent = numero(n);
-      $("achados").textContent = numero(achou);
-      $("acaso").textContent = numero(sorte);
-      $("taxa").textContent = numero(achou / n * 100) + "%";
-      $("barraModelo").style.width = achou / b.cancelaram * 100 + "%";
-      $("barraAcaso").style.width = sorte / b.cancelaram * 100 + "%";
-      controle.setAttribute("aria-valuetext", `${controle.value}% dos clientes`);
-    };
-    controle.oninput = texto;
-    texto();
-    const arrastar = (e) => {
-      if (e.type === "pointermove" && !e.buttons) return;
-      const r = c.getBoundingClientRect(), { p, cols } = grade(), i = Math.floor((e.clientY - r.top) / p) * cols + (e.clientX - r.left) / p;
-      controle.value = String(Math.max(1, Math.min(100, Math.round(i / b.clientes * 100))));
-      texto();
-    };
-    c.addEventListener("pointerdown", arrastar);
-    c.addEventListener("pointermove", arrastar);
-    animar(c, (dt) => {
-      const alvo = b.clientes * +controle.value / 100;
-      if (Math.abs(alvo - mostrado) < 0.5 && !sujo) return;
-      sujo = false;
-      mostrado = calmo ? alvo : mostrado + (alvo - mostrado) * Math.min(1, dt * 7);
-      const { p, cols } = grade();
-      g.clearRect(0, 0, l, h);
-      const e = getComputedStyle(c), neutro = e.color, claro = e.borderTopColor;
-      for (let i = 0; i < b.clientes; i++) {
-        const dentro = i < mostrado, borda = dentro && mostrado - i < cols && Math.abs(alvo - mostrado) > 2;
-        g.globalAlpha = dentro ? 1 : real[i] ? 0.4 : 0.5;
-        g.fillStyle = real[i] ? "#f0442e" : dentro ? claro : neutro;
-        const s = p * (borda ? 0.95 : dentro ? 0.8 : 0.5), x = (i % cols + 0.5) * p, y = (Math.floor(i / cols) + 0.5) * p;
-        g.fillRect(x - s / 2, y - s / 2, s, s);
-      }
-      g.globalAlpha = 1;
+    const placar = AUDIOS.map((n, i) => {
+      const li = el("li"), p = el("i"), b = el("b", "0");
+      p.style.background = CORES[i];
+      li.append(p, el("span", n), b);
+      $("placar-audio").append(li);
+      return b;
     });
-  }
-
-  // src/coleta.ts
-  var TOTAL = 96;
-  function iniciarColeta() {
-    const quadro = $("quadro"), log = $("log"), botao = $("derrubar");
-    const casas = Array(TOTAL).fill("vazia"), nos = Array.from({ length: TOTAL }, () => quadro.appendChild(el("i")));
-    let i = 0, relogio = 0, fora = false, auditando = -1, corrigidas = 0;
-    const marcar = (n, c) => {
-      casas[n] = c;
-      nos[n].className = c;
+    const sino = (n) => {
+      if (!audio) return;
+      const t = audio.currentTime;
+      [0, 0.22].forEach((d, k) => {
+        const o = audio.createOscillator(), v = audio.createGain();
+        o.frequency.value = [523, 659][k] * (n < 0 ? 1 : 1 + n * 0.06);
+        v.gain.setValueAtTime(0, t + d);
+        v.gain.linearRampToValueAtTime(0.12, t + d + 0.02);
+        v.gain.exponentialRampToValueAtTime(1e-4, t + d + 0.7);
+        o.connect(v).connect(audio.destination);
+        o.start(t + d);
+        o.stop(t + d + 0.75);
+      });
     };
-    const escrever = (texto, classe = "") => {
-      log.append(el("li", texto, classe));
-      while (log.children.length > 6) log.firstChild.remove();
+    const relogio = (v) => `${String(Math.floor(v)).padStart(2, "0")}:${String(Math.floor(v % 1 * 60)).padStart(2, "0")}`;
+    const contar = () => placar.forEach((b, i) => {
+      b.textContent = String(dia.filter((a) => a.audio === i && a.hora <= hora).length);
+    });
+    rodar.onclick = () => {
+      dia = montarDia();
+      hora = ABRE;
+      proximo = 0;
+      andando = true;
+      rodar.disabled = true;
+      if (calmo) hora = FECHA;
     };
-    const contar = () => {
-      const gravadas = casas.filter((c) => c === "ok" || c === "corrigida").length;
-      $("gravados").textContent = String(gravadas);
-      $("lacunas").textContent = String(casas.filter((c) => c === "falha").length);
-      $("corrigidos").textContent = String(corrigidas);
+    som.onclick = () => {
+      if (audio) {
+        void audio.close();
+        audio = null;
+      } else {
+        audio = new AudioContext();
+        sino(-1);
+      }
+      som.setAttribute("aria-pressed", String(!!audio));
+      som.textContent = audio ? "Desligar o som" : "Ligar o som";
     };
-    const alternar = () => {
-      fora = !fora;
-      botao.textContent = fora ? "Religar a internet" : "Derrubar a internet";
-      botao.setAttribute("aria-pressed", String(fora));
-      escrever(fora ? "rede fora do ar" : "rede de volta", fora ? "mau" : "bom");
-    };
-    botao.onclick = alternar;
-    for (; i < 40; i++) marcar(i, "ok");
-    escrever("coletor iniciado", "bom");
-    contar();
-    const passo = () => {
-      if (auditando >= 0) {
-        nos[auditando].classList.remove("lendo");
-        let feitos = 0;
-        while (feitos < 4 && ++auditando < i) {
-          feitos++;
-          if (casas[auditando] === "falha" && !fora) {
-            marcar(auditando, "corrigida");
-            corrigidas++;
-            escrever(`auditoria: lacuna ${auditando + 1} corrigida`, "bom");
-            break;
-          }
+    animar(c, (dt) => {
+      if (andando) {
+        hora = Math.min(FECHA, hora + dt * 0.95);
+        while (proximo < dia.length && dia[proximo].hora <= hora) {
+          const a = dia[proximo++];
+          sino(a.audio);
+          falando.textContent = `${relogio(a.hora)} ${a.audio < 0 ? "Ouvidoria" : AUDIOS[a.audio]}`;
         }
-        if (auditando >= i) {
-          auditando = -1;
-          escrever("auditoria concluída");
-        } else nos[auditando].classList.add("lendo");
-        return contar();
-      }
-      if (i >= TOTAL) {
-        if (casas.includes("falha") && !fora) {
-          auditando = 0;
-          return;
+        if (hora >= FECHA) {
+          andando = false;
+          rodar.disabled = false;
+          rodar.textContent = "Rodar outro dia";
+          falando.textContent = "Fim do dia. Cada áudio tocou 3 ou 4 vezes, e tudo ficou registrado.";
         }
-        i = 0;
-        corrigidas = 0;
-        casas.forEach((_, n) => marcar(n, "vazia"));
-        escrever("novo ciclo");
+        contar();
       }
-      marcar(i, fora ? "falha" : "ok");
-      escrever(fora ? `sorteio ${i + 1}: sem resposta` : `sorteio ${i + 1}: gravado`, fora ? "mau" : "");
-      i++;
-      if (!fora && casas.includes("falha") && casas.slice(Math.max(0, i - 4), i).every((c) => c === "ok")) {
-        auditando = 0;
-        escrever("auditoria iniciada");
-      }
-      contar();
-    };
-    animar(quadro, (dt) => {
-      relogio += dt;
-      if (relogio > (auditando >= 0 ? 0.09 : 0.42)) {
-        relogio = 0;
-        passo();
+      const x = (v) => 12 + (v - ABRE) / (FECHA - ABRE) * (l - 24), base = h - 34, tinta = getComputedStyle(c).color;
+      g.clearRect(0, 0, l, h);
+      g.fillStyle = tinta;
+      g.fillRect(12, base, l - 24, 2);
+      g.font = "14px Schibsted,Arial";
+      g.textAlign = "center";
+      (l < 500 ? [8, 12, 16, 20] : [8, 10, 12, 14, 16, 18, 20, 22]).forEach((v) => {
+        if (v < FECHA) g.fillText(`${v}h`, x(v), h - 10);
+      });
+      dia.forEach((a) => {
+        const tocou = a.hora <= hora, idade = hora - a.hora, w = Math.max(5, l / 130), alt = (a.audio < 0 ? 0.8 : 0.28 + a.audio * 0.09) * base, pulo = andando && idade >= 0 && idade < 0.5 ? 1 + 0.25 * Math.sin(idade / 0.5 * Math.PI) : 1;
+        g.globalAlpha = tocou ? 1 : 0.16;
+        g.fillStyle = a.audio < 0 ? tinta : CORES[a.audio];
+        g.fillRect(x(a.hora) - w / 2, base - alt * pulo, w, alt * pulo);
+      });
+      g.globalAlpha = 1;
+      if (andando) {
+        g.fillStyle = "#e5361f";
+        g.fillRect(x(hora) - 1.5, 0, 3, base + 8);
       }
     });
   }
@@ -267,20 +241,20 @@
     return s;
   }
   function crescimento(anos) {
-    const de = 2007, ate = 2026, L = 320, A = 200, x = (a) => 8 + (a - de) / (ate - de) * (L - 16), acum = Array.from({ length: ate - de + 1 }, (_, i) => anos.filter((a) => a <= de + i).length), teto = Math.max(1, acum[acum.length - 1]), y = (v) => A - 28 - v / teto * (A - 62);
-    const s = svg("svg", { viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": `De ${acum[0]} formações em ${de} a ${teto} em ${ate}` }), pts = acum.map((v, i) => `${x(de + i)},${y(v)}`).join(" ");
-    s.append(svg("polygon", { points: `${x(de)},${A - 28} ${pts} ${x(ate)},${A - 28}`, class: "area" }), svg("polyline", { points: pts, class: "linha", pathLength: 1 }), svg("circle", { cx: x(ate), cy: y(teto), r: 6, class: "ponta" }), svg("text", { x: x(ate) - 2, y: y(teto) - 13, class: "fim" }, String(teto)), svg("text", { x: 8, y: A - 8 }, String(de)), svg("text", { x: L - 8, y: A - 8, class: "fim" }, String(ate)));
+    const de = 2007, ate = 2026, L2 = 320, A2 = 200, x = (a) => 8 + (a - de) / (ate - de) * (L2 - 16), acum = Array.from({ length: ate - de + 1 }, (_, i) => anos.filter((a) => a <= de + i).length), teto = Math.max(1, acum[acum.length - 1]), y = (v) => A2 - 28 - v / teto * (A2 - 62);
+    const s = svg("svg", { viewBox: `0 0 ${L2} ${A2}`, role: "img", "aria-label": `De ${acum[0]} formações em ${de} a ${teto} em ${ate}` }), pts = acum.map((v, i) => `${x(de + i)},${y(v)}`).join(" ");
+    s.append(svg("polygon", { points: `${x(de)},${A2 - 28} ${pts} ${x(ate)},${A2 - 28}`, class: "area" }), svg("polyline", { points: pts, class: "linha", pathLength: 1 }), svg("circle", { cx: x(ate), cy: y(teto), r: 6, class: "ponta" }), svg("text", { x: x(ate) - 2, y: y(teto) - 13, class: "fim" }, String(teto)), svg("text", { x: 8, y: A2 - 8 }, String(de)), svg("text", { x: L2 - 8, y: A2 - 8, class: "fim" }, String(ate)));
     return s;
   }
   function linhaDoTempo(c, v) {
-    const L = 320, de = 2010, ate = 2027, x = (a) => (a - de) / (ate - de) * L, s = svg("svg", { viewBox: `0 0 ${L} 200`, role: "img", "aria-label": "Linha do tempo das experiências" });
+    const L2 = 320, de = 2008, ate = 2027, x = (a) => (a - de) / (ate - de) * L2, s = svg("svg", { viewBox: `0 0 ${L2} 230`, role: "img", "aria-label": "Linha do tempo das experiências" });
     [...c.experiencias].reverse().forEach((e, i) => {
-      const y = 6 + i * 33, w = Math.max(9, x(e.fim) - x(e.inicio)), forte = e.itens.some(([, m]) => m.includes(v.focos[0])), letras = e.curto.length * 8 + 12, dentro = w > letras, direita = !dentro && x(e.inicio) < letras;
+      const y = 6 + i * 33, w = Math.max(9, x(e.fim) - x(e.inicio)), forte = e.itens.some(([, m]) => m.includes(v.focos[0])), letras = e.curto.length * 8 + 12, dentro2 = w > letras, direita = !dentro2 && x(e.inicio) < letras;
       const r = svg("rect", { x: x(e.inicio), y, width: w, height: 24, class: forte ? "forte" : "fraco" });
       r.style.setProperty("--i", String(i));
-      s.append(r, svg("text", { x: dentro ? x(e.inicio) + 7 : direita ? x(e.fim) + 6 : x(e.inicio) - 6, y: y + 17, class: dentro ? "dentro" + (forte ? " claro" : "") : direita ? "dentro" : "fim" }, e.curto));
+      s.append(r, svg("text", { x: dentro2 ? x(e.inicio) + 7 : direita ? x(e.fim) + 6 : x(e.inicio) - 6, y: y + 17, class: dentro2 ? "dentro" + (forte ? " claro" : "") : direita ? "dentro" : "fim" }, e.curto));
     });
-    s.append(svg("text", { x: 0, y: 194 }, "2010"), svg("text", { x: L, y: 194, class: "fim" }, "hoje"));
+    s.append(svg("text", { x: 0, y: 224 }, "2008"), svg("text", { x: L2, y: 224, class: "fim" }, "hoje"));
     return s;
   }
   async function iniciarCurriculo(dados) {
@@ -367,117 +341,82 @@
     io.observe($("mesa-curriculo"));
   }
 
-  // src/impressao.ts
-  function iniciarImpressao() {
-    const c = $("rede"), botao = $("desligar"), aviso = $("aviso");
-    let [g, l, h] = ajustar(c), estado = "normal", espera = 0, proxima = 0, fila = 0, impressas = 0, folhas = [];
+  // src/energia.ts
+  var AUTONOMIA = 24;
+  var VELOCIDADE = 230;
+  var OMEGA = 2.5;
+  function iniciarEnergia() {
+    const c = $("onda"), palco = $("abertura"), chave = $("chave"), estado = $("estado-energia"), carga = $("carga"), texto = $("carga-texto");
+    let [g, l, h] = ajustar(c);
     new ResizeObserver(() => {
       [g, l, h] = ajustar(c);
     }).observe(c);
-    const mudar = (e, texto) => {
-      estado = e;
-      aviso.textContent = texto;
-      botao.disabled = e === "parado";
-      botao.textContent = e === "replica" ? "Religar o principal" : "Desligar o principal";
+    const trocas = [{ t: -99, f: "rede" }];
+    let agora = 0, nivel = 1, mx = -999;
+    const fonte = () => trocas[trocas.length - 1].f;
+    const trocar = (f) => {
+      trocas.push({ t: agora, f });
+      if (trocas.length > 12) trocas.shift();
+      const caiu = f === "bateria";
+      palco.classList.toggle("na-bateria", caiu);
+      chave.setAttribute("aria-checked", String(!caiu));
+      $("chave-nome").textContent = caiu ? "Religar a energia" : "Cortar a energia";
+      estado.textContent = caiu ? "A energia caiu. O site continua, agora na bateria." : "Energia normal. Experimente cortar.";
     };
-    botao.onclick = () => {
-      if (estado === "normal") {
-        mudar("parado", "Principal fora do ar. As folhas esperam na fila.");
-        espera = 2.6;
-        folhas = folhas.filter((f) => {
-          if (f.t < 0.62) {
-            fila++;
-            return false;
-          }
-          return true;
-        });
-      } else mudar("normal", "Principal de volta. Tudo normal.");
+    chave.onclick = () => trocar(fonte() === "rede" ? "bateria" : "rede");
+    palco.addEventListener("pointermove", (e) => {
+      mx = e.clientX;
+    });
+    palco.addEventListener("pointerleave", () => {
+      mx = -999;
+    });
+    const sinal = (t) => {
+      let i = trocas.length - 1;
+      while (i && trocas[i].t > t) i--;
+      const { t: desde, f } = trocas[i], s = Math.sin(t * OMEGA);
+      if (t - desde < 0.16 && i) return s * 0.12 * Math.sin(t * 90);
+      return f === "rede" ? s : Math.abs(s) < 0.4 ? 0 : Math.sign(s) * 0.8;
     };
-    const caixa = (x, y, w, a, cor) => {
-      g.fillStyle = cor;
-      g.beginPath();
-      g.roundRect(x, y, w, a, 6);
-      g.fill();
-    };
-    const servidor = (x, y, nome, ligado, ativo, t) => {
-      const w = Math.min(150, l * 0.27), a = 78;
-      caixa(x - w / 2, y - a / 2 + 6, w, a, "rgba(0,0,0,.3)");
-      caixa(x - w / 2, y - a / 2, w, a, ligado ? "#24439b" : "#26304f");
-      for (let k = 0; k < 2; k++) {
-        caixa(x - w / 2 + 8, y - a / 2 + 9 + k * 20, w - 16, 14, "#0a1740");
-        for (let j = 0; j < 3; j++) {
-          g.fillStyle = !ligado ? "#4a5474" : ativo && Math.sin(t * 9 + j * 2 + k * 3) > 0 ? "#a4f277" : "#3f7f5a";
-          g.beginPath();
-          g.arc(x - w / 2 + 18 + j * 11, y - a / 2 + 16 + k * 20, 3, 0, 7);
-          g.fill();
-        }
-      }
-      g.fillStyle = ligado ? "#fff" : "#a3acc9";
-      g.font = "700 14px Archivo,Arial";
-      g.textAlign = "center";
-      g.fillText(nome, x, y + a / 2 - 11);
-    };
-    animar(c, (dt, t) => {
-      const x0 = l * 0.1, xs = l * 0.48, x1 = l * 0.87, meio = h / 2, ys = [h * 0.25, h * 0.75];
-      if (estado === "parado" && (espera -= dt) <= 0) mudar("replica", "A réplica assumiu o endereço. A fila voltou a andar.");
-      if ((proxima -= dt) <= 0) {
-        proxima = fila && estado !== "parado" ? 0.16 : 0.55;
-        if (estado === "parado") fila++;
-        else {
-          if (fila) fila--;
-          folhas.push({ t: 0, via: estado === "replica" ? 1 : 0, y: Math.random() * 10 - 5 });
-        }
-      }
+    animar(c, (dt) => {
+      if (!calmo) agora += dt;
+      else agora = Math.max(agora, 40);
+      nivel = Math.max(0, Math.min(1, nivel + (fonte() === "bateria" ? -dt / AUTONOMIA : dt / 5)));
+      carga.style.setProperty("--n", nivel * 100 + "%");
+      texto.textContent = `Bateria em ${Math.round(nivel * 100)}%`;
+      if (!nivel && fonte() === "bateria") trocar("rede");
+      const grosso = Math.max(7, Math.min(15, l / 95)), amp = h / 2 - grosso;
       g.clearRect(0, 0, l, h);
-      [0, 1].forEach((v) => {
-        const ativo = v === 0 && estado === "normal" || v === 1 && estado === "replica";
-        g.strokeStyle = ativo ? "#ffcc29" : "#33467f";
-        g.lineWidth = ativo ? 3 : 2;
-        g.setLineDash(ativo ? [] : [5, 7]);
-        g.beginPath();
-        g.moveTo(x0, meio);
-        g.bezierCurveTo(l * 0.26, meio, l * 0.26, ys[v], xs, ys[v]);
-        g.bezierCurveTo(l * 0.7, ys[v], l * 0.7, meio, x1, meio);
-        g.stroke();
-      });
-      g.setLineDash([]);
-      folhas = folhas.filter((f) => {
-        f.t += dt * 0.55;
-        if (f.t >= 1) {
-          impressas++;
-          return false;
-        }
-        const ida = f.t < 0.5, u = ida ? f.t * 2 : f.t * 2 - 1, s = u * u * (3 - 2 * u), x = ida ? x0 + (xs - x0) * u : xs + (x1 - xs) * u, y = ida ? meio + (ys[f.via] - meio) * s : ys[f.via] + (meio - ys[f.via]) * s;
-        g.fillStyle = "#fff";
-        g.fillRect(x - 8, y - 11 + f.y * 0.4, 16, 21);
-        g.fillStyle = "#8ea2dc";
-        for (let k = 0; k < 3; k++) g.fillRect(x - 5, y - 6 + k * 5 + f.y * 0.4, 10, 2);
-        return true;
-      });
-      servidor(xs, ys[0], "Principal", estado === "normal", estado === "normal", t);
-      servidor(xs, ys[1], "Réplica", true, estado === "replica", t);
-      for (let k = 0; k < Math.min(fila, 9); k++) {
-        g.fillStyle = k % 2 ? "#dfe6ff" : "#fff";
-        g.fillRect(x0 - 10 + k, meio - 14 - k * 5, 20, 24);
-      }
-      g.fillStyle = "#ffcc29";
+      g.strokeStyle = getComputedStyle(c).color;
+      g.lineWidth = grosso;
+      g.lineJoin = "round";
       g.beginPath();
-      g.arc(x0, meio, 9, 0, 7);
-      g.fill();
-      caixa(x1 - 30, meio - 18, 60, 38, "#dfe6ff");
-      caixa(x1 - 20, meio - 34, 40, 18, "#fff");
-      caixa(x1 - 22, meio + 8, 44, 6, "#24439b");
-      g.fillStyle = "#fff";
-      g.font = "400 14px Archivo,Arial";
-      g.textAlign = "center";
-      g.fillText(fila ? `Fila: ${fila}` : "Setores", x0, meio + 32);
-      g.fillText("Impressora", x1, meio + 42);
-      $("paginas").textContent = String(impressas);
+      for (let x = -20; x <= l + 20; x += 2) {
+        const perto = Math.exp(-(((x - mx) / 130) ** 2)), y = h / 2 - sinal(agora - (l - x) / VELOCIDADE) * amp * (0.72 + 0.28 * perto);
+        x < -18 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.stroke();
+    });
+    if (calmo) agora = 40;
+  }
+  function iniciarNobreak() {
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
+    });
+    const aviso = document.createElement("p");
+    aviso.className = "sem-rede";
+    aviso.setAttribute("role", "status");
+    document.body.append(aviso);
+    addEventListener("offline", () => {
+      aviso.textContent = "Sua internet caiu. O site continua funcionando.";
+      aviso.classList.add("ver");
+    });
+    addEventListener("online", () => {
+      aviso.textContent = "Sua internet voltou.";
+      setTimeout(() => aviso.classList.remove("ver"), 2500);
     });
   }
 
   // src/particulas.ts
-  var FUNDOS = [[9, 74, 214], [6, 38, 128], [8, 52, 160], [9, 74, 214], [6, 38, 128], [8, 52, 160]];
+  var FUNDOS = [[11, 77, 255], [7, 48, 170]];
   var LETRAS = {
     H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
     E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
@@ -486,10 +425,6 @@
     I: ["111", "010", "010", "010", "010", "010", "111"],
     Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
     U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"]
-  };
-  var tempo = (d) => {
-    const [a, m, dia] = d.split("-").map(Number);
-    return a + (m - 1) / 12 + dia / 372;
   };
   var Palco = class {
     constructor(canvas, dados) {
@@ -534,11 +469,10 @@
     }
     medir() {
       [this.g, this.l, this.h] = ajustar(this.canvas);
-      this.cenas = [this.nome(), this.linha(2010), this.linha(2022), this.linha(2024), this.areas(), this.diplomas()];
+      this.cenas = [this.nome(), this.areas()];
     }
-    /** Área livre para os pontos: à direita no computador, no alto no celular. */
     regiao() {
-      return this.l > 860 ? { x: this.l * 0.43, y: 90, l: this.l * 0.54, h: this.h - 170 } : { x: 14, y: 70, l: this.l - 28, h: this.h * 0.46 };
+      return { x: this.l * 0.03, y: 20, l: this.l * 0.94, h: this.h - 60 };
     }
     /** Cena 1: o nome escrito com as próprias formações. Os pontos que sobram ficam soltos. */
     nome() {
@@ -548,32 +482,16 @@
         LETRAS[c].forEach((lin, y) => [...lin].forEach((v, x) => v === "1" && celulas.push([col + x, y])));
         col += LETRAS[c][0].length + 1;
       }
-      const largo = this.l > 860, passo = Math.min(this.l * (largo ? 0.88 : 0.94) / (col - 1), this.h * (largo ? 0.42 : 0.3) / 7);
-      const x0 = (this.l - passo * (col - 2)) / 2, y0 = largo ? this.h * 0.15 : this.h * 0.16, n = this.pontos.length;
+      const largo = this.l > 860, passo = Math.min(this.l * (largo ? 0.88 : 0.94) / (col - 1), this.h * 0.7 / 7);
+      const x0 = (this.l - passo * (col - 2)) / 2, y0 = (this.h - passo * 6) / 2 - 10, n = this.pontos.length;
       return { linhas: [], rotulos: [], destinos: this.pontos.map((_, i) => {
         const c = celulas[i * 37 % n];
         return c ? { x: x0 + c[0] * passo, y: y0 + c[1] * passo, r: passo * 0.41, a: 1 } : { x: i * 97.3 % this.l, y: i * 61.7 % this.h, r: 2 + i % 3, a: 0.35, giro: 26 };
       }) };
     }
-    /** Cenas 2 a 4: linha do tempo, acesa até o ano pedido. */
-    linha(ate) {
-      const R = this.regiao(), base = R.y + R.h, corte = R.l * 0.3, k = Math.min(1.15, R.l / 620);
-      const x = (t) => R.x + (t < 2022 ? (t - 2006.8) / 15.2 * corte : corte + (t - 2022) / 5 * (R.l - corte)), feitos = [];
-      for (const p of this.pontos) {
-        const r = Math.max(k * 4, Math.sqrt(p.f.horas ?? 1) * k), cx = Math.min(R.x + R.l - r, Math.max(R.x + r, x(tempo(p.f.data))));
-        let y = 0;
-        for (let i = 0; i < 500; i++) {
-          y = R.y + R.h / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 2.5;
-          if (feitos.every((q) => (q.x - cx) ** 2 + (q.y - y) ** 2 > (q.r + r + 1.5) ** 2)) break;
-        }
-        feitos.push({ x: cx, y, r, a: p.f.ano < ate ? 1 : 0.1 });
-      }
-      const anos = R.l < 500 ? [2007, 2022, 2024, 2026] : [2007, 2015, 2022, 2023, 2024, 2025, 2026];
-      return { destinos: feitos, linhas: anos.map(x), rotulos: anos.map((a) => ({ x: x(a) + 5, y: base + 22, texto: String(a), tam: 14 })) };
-    }
-    /** Cena 5: um grupo por área. */
+    /** Cena 2: um grupo por área. */
     areas() {
-      const R = this.regiao(), nomes = Object.keys(AREAS), cols = R.l < 500 ? 3 : 3, k = Math.min(0.95, R.l / 760), destinos = new Array(this.pontos.length), rotulos = [];
+      const R = this.regiao(), nomes = Object.keys(AREAS), cols = R.l < 500 ? 3 : 3, k = Math.min(1.15, R.l / 900, R.h / 520), destinos = new Array(this.pontos.length), rotulos = [];
       nomes.forEach((nome, j) => {
         const cx = R.x + R.l * (j % cols + 0.5) / cols, cy = R.y + R.h * (Math.floor(j / cols) * 0.5 + 0.22), meus = [];
         let total = 0;
@@ -594,22 +512,6 @@
         rotulos.push({ x: cx, y, texto: curto, tam: R.l < 500 ? 13 : 15, forte: true }, { x: cx, y: y + 20, texto: `${total} formações`, tam: 13 });
       });
       return { destinos, rotulos, linhas: [], centro: [0, 0] };
-    }
-    /** Cena 6: quatro diplomas no centro e o resto em órbita. */
-    diplomas() {
-      const R = this.regiao(), cx = R.x + R.l / 2, cy = R.y + R.h / 2, m = Math.min(R.l, R.h), rot = [];
-      let d = 0, o = 0;
-      const curto = (t) => t.includes("Marketing") ? "Marketing" : t.includes("Inform") ? "Informática" : t.includes("Análise") ? "Tecnólogo" : "Dev. Sistemas";
-      const destinos = this.pontos.map((p) => {
-        if (p.f.tipo === "Diploma") {
-          const a2 = d++ * Math.PI / 2 - 0.8, r = Math.sqrt(p.f.horas) * m / 330, x = cx + Math.cos(a2) * m * 0.19, y = cy + Math.sin(a2) * m * 0.19;
-          rot.push({ x, y: y - 2, texto: curto(p.f.titulo), tam: m < 420 ? 11 : 14, cor: "#071233", forte: true }, { x, y: y + 15, texto: numero(p.f.horas) + " h", tam: m < 420 ? 11 : 14, cor: "#071233" });
-          return { x, y, r, a: 1 };
-        }
-        const i = o++, anel = i % 3, a = i * 2.39996;
-        return { x: a, y: m * (0.4 + anel * 0.05), r: Math.max(2.4, Math.min(m * 0.018, Math.sqrt(p.f.horas ?? 1) * 0.5)), a: 0.9, giro: -(0.05 + anel * 0.025) };
-      });
-      return { destinos, rotulos: rot, linhas: [], centro: [cx, cy] };
     }
     apontar() {
       let melhor = null, dist = 26;
@@ -699,67 +601,19 @@
       for (const r of cena.rotulos) {
         g.globalAlpha = Math.max(0, this.mistura * 2 - 1);
         g.fillStyle = r.cor ?? "#fff";
-        g.font = `${r.forte ? 700 : 400} ${r.tam}px Archivo,Arial,sans-serif`;
+        g.font = `${r.forte ? 700 : 400} ${r.tam}px Schibsted,Arial,sans-serif`;
         g.fillText(r.texto, r.x, r.y);
       }
       g.globalAlpha = 1;
     }
   };
 
-  // src/margem.ts
-  var PAES = { parte: 0.5, custo: 0.45 };
-  var BOLOS = { custo: 0.75 };
-  function margem(c) {
-    const parte = PAES.parte - c.mix / 100, custo = (parte * PAES.custo + (1 - parte) * BOLOS.custo) * (1 + c.custo / 100);
-    return 1 - custo / ((1 + c.preco / 100) * (1 - c.desconto / 100));
-  }
-  var NOMES = [["mix", "Venda mudou"], ["preco", "Preço"], ["desconto", "Descontos"], ["custo", "Farinha"]];
-  var pct = (v, sinal = false) => (sinal && v > 0 ? "+" : "") + (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  function iniciarMargem() {
-    const ponte = $("ponte"), colunas = ["Antes", ...NOMES.map((n) => n[1]), "Agora"].map((n) => {
-      const d = el("div"), b = el("i"), v = el("b");
-      d.append(v, b, el("span", n));
-      ponte.append(d);
-      return { b, v };
-    });
-    const ler = () => Object.fromEntries(NOMES.map(([k]) => [k, +$("c-" + k).value]));
-    const barra = (i, de, ate, texto, classe) => {
-      const { b, v } = colunas[i], escala = 170, base = Math.max(0, Math.min(de, ate)), topo = Math.max(0, de, ate);
-      b.style.bottom = `${base * escala + 9}%`;
-      b.style.height = `${Math.max(0.6, (topo - base) * escala)}%`;
-      b.className = classe;
-      v.textContent = texto;
-      v.style.bottom = `${topo * escala + 11}%`;
-    };
-    const desenhar = () => {
-      const alvo = ler(), feito = { mix: 0, preco: 0, desconto: 0, custo: 0 };
-      let m = margem(feito);
-      const inicio = m, efeitos = [];
-      barra(0, 0, m, pct(m) + "%", "total");
-      NOMES.forEach(([k, nome], i) => {
-        feito[k] = alvo[k];
-        const n = margem(feito);
-        barra(i + 1, m, n, pct(n - m, true), n >= m ? "sobe" : "desce");
-        efeitos.push([nome, n - m]);
-        m = n;
-        $("v-" + k).textContent = k === "mix" ? alvo[k] + " pontos" : alvo[k] + "%";
-      });
-      barra(5, 0, m, pct(m) + "%", "total");
-      const pior = efeitos.sort((a, b) => a[1] - b[1])[0];
-      $("leitura").textContent = pior[1] < -5e-4 ? `De cada R$ 100 vendidos, sobravam R$ ${pct(inicio)} e agora sobram R$ ${pct(m)}. O que mais pesou: ${pior[0].toLowerCase()}.` : `Nada puxou a margem para baixo. Sobram R$ ${pct(m)} de cada R$ 100.`;
-    };
-    NOMES.forEach(([k]) => {
-      $("c-" + k).oninput = desenhar;
-    });
-    desenhar();
-  }
-
   // src/marca.ts
   function iniciarMarca() {
-    const quadro = $("evolui"), tempo2 = $("tempo");
+    const quadro = $("evolui"), tempo = $("tempo");
     let quadroId = 0, usado = false;
     const mostrar = (v) => {
-      tempo2.value = String(v);
+      tempo.value = String(v);
       quadro.style.setProperty("--t", v + "%");
       $("ver-antes").setAttribute("aria-pressed", String(v < 50));
       $("ver-hoje").setAttribute("aria-pressed", String(v >= 50));
@@ -770,7 +624,7 @@
     };
     const ir = (destino) => {
       cancelAnimationFrame(quadroId);
-      const de = +tempo2.value;
+      const de = +tempo.value;
       if (calmo) {
         mostrar(destino);
         return;
@@ -784,11 +638,11 @@
       };
       quadroId = requestAnimationFrame(passo);
     };
-    tempo2.oninput = () => {
+    tempo.oninput = () => {
       parar();
-      mostrar(+tempo2.value);
+      mostrar(+tempo.value);
     };
-    tempo2.onpointerdown = parar;
+    tempo.onpointerdown = parar;
     $("ver-antes").onclick = () => {
       parar();
       ir(0);
@@ -805,42 +659,6 @@
       }, 1200);
     }, { threshold: 0.5 });
     olho.observe(quadro);
-  }
-
-  // src/relatorio.ts
-  var ANTES = [["Ana Exemplo", "27", "Particular", "consulta 01", "300", ""], ["Bruno Modelo", "53", "Azul - Parceira", "CONSULTA A1", "115", ""], ["Carla Amostra", "71", "Convênio Sol", "consulta 03", "100", ""], ["Ana Exemplo", "27", "Particular", "Exame", "180", ""], ["Davi Teste", "41", "Convênio Lua", "Consulta 02", "115", ""]];
-  var DEPOIS = [["P-df0616dd", "18 a 39", "Particular", "Consulta", "300", "Clínica"], ["P-4141ff5e", "40 a 59", "Azul - Parceira", "Consulta", "115", "Parceira"], ["P-83e58b5d", "60 ou mais", "Convênio Sol", "Consulta", "100", "Cooperativa"], ["P-df0616dd", "18 a 39", "Particular", "Exame", "180", "Clínica"], ["P-0af88012", "40 a 59", "Convênio Lua", "Consulta", "115", "Cooperativa"]];
-  var SINAIS = "abcdef0123456789#%&*";
-  function decifrar(td, final, atraso) {
-    if (calmo || td.textContent === final) {
-      td.textContent = final;
-      return;
-    }
-    let q = -atraso;
-    const id = setInterval(() => {
-      q++;
-      if (q < 0) return;
-      td.textContent = [...final].map((c, i) => i < q / 2 ? c : SINAIS[Math.floor(Math.random() * SINAIS.length)]).join("");
-      if (q / 2 >= final.length) {
-        clearInterval(id);
-        td.textContent = final;
-      }
-    }, 28);
-  }
-  function iniciarRelatorio() {
-    const corpo = $("linhas"), botao = $("proteger");
-    let depois = false;
-    const celulas = ANTES.map((l) => {
-      const tr = corpo.appendChild(el("tr"));
-      return l.map((v) => tr.appendChild(el("td", v)));
-    });
-    const trocar = () => {
-      depois = !depois;
-      botao.textContent = depois ? "Ver como era antes" : "Rodar o script";
-      $("relatorio").classList.toggle("pronto", depois);
-      celulas.forEach((l, i) => l.forEach((td, j) => decifrar(td, (depois ? DEPOIS : ANTES)[i][j], i * 3 + j * 2)));
-    };
-    botao.onclick = trocar;
   }
 
   // src/retrato.ts
@@ -875,7 +693,7 @@
       new ResizeObserver(medir).observe(c);
       animar(c, (dt) => {
         progresso = Math.min(2, progresso + dt * 0.55);
-        g.fillStyle = "#094ad6";
+        g.fillStyle = "#0b4dff";
         g.fillRect(0, 0, l, h);
         const ex = foto.width / l, ey = foto.height / h;
         for (let i = 0; i < luz.length; i++) {
@@ -885,7 +703,7 @@
           const v = estado[i];
           if (v < 0.98) {
             const r = P * 0.62 * Math.sqrt(luz[i]) * Math.min(1, progresso * 2.4);
-            g.fillStyle = luz[i] > 0.5 ? "#ffcc29" : "#fff";
+            g.fillStyle = luz[i] > 0.5 ? "#ffcb0c" : "#fff";
             g.beginPath();
             g.arc(x + P / 2, y + P / 2, r, 0, 7);
             g.fill();
@@ -900,46 +718,307 @@
     foto.src = "imagens/henrique.jpg";
   }
 
+  // src/rotinas.ts
+  var ROTINAS = [
+    ["Executar tarefas pedidas no painel", 17280, "a cada 5 segundos"],
+    ["Vigiar as filas de impressão", 1440, "a cada minuto"],
+    ["Medir a saúde do servidor", 1440, "a cada minuto"],
+    ["Aplicar frente e verso", 1440, "a cada minuto"],
+    ["Exportar códigos de auditoria", 720, "a cada 2 minutos"],
+    ["Atualizar nomes de usuários", 288, "a cada 5 minutos"],
+    ["Reconhecer impressoras novas", 288, "a cada 5 minutos"],
+    ["Conferir o código na folha", 144, "a cada 10 minutos"],
+    ["Fazer diagnóstico completo", 96, "a cada 15 minutos"],
+    ["Ler o contador das impressoras", 24, "a cada hora"],
+    ["Conferir as cópias de segurança", 4, "4 vezes por dia"],
+    ["Copiar os dados", 5, "5 vezes por dia"],
+    ["Limpar filas e apagar registros antigos", 2, "toda madrugada"],
+    ["Revisar cadastros de usuários", 1, "uma vez por dia"],
+    ["Testar a restauração", 1 / 7, "uma vez por semana"],
+    ["Enviar relatórios", 1 / 7 + 1 / 30, "semanal e mensal"]
+  ];
+  function iniciarRotinas() {
+    const c = $("relogio"), porDia = ROTINAS.reduce((s, r) => s + r[1], 0), inicio = performance.now();
+    let [g, l, h] = ajustar(c), foco = -1;
+    new ResizeObserver(() => {
+      [g, l, h] = ajustar(c);
+    }).observe(c);
+    $("por-dia").textContent = numero(Math.floor(porDia / 1e3) * 1e3);
+    const itens = ROTINAS.map(([n, , f], i) => {
+      const li = el("li"), b = el("button");
+      b.append(el("b", n), el("span", f));
+      b.onpointerenter = b.onfocus = () => {
+        foco = i;
+      };
+      b.onpointerleave = b.onblur = () => {
+        foco = -1;
+      };
+      li.append(b);
+      $("rotinas").append(li);
+      return li;
+    });
+    animar(c, (_, t) => {
+      const cx = l / 2, cy = h / 2, R = Math.min(l, h) / 2 - 8, r0 = R * 0.4, passo = (R - r0) / ROTINAS.length, giro = calmo ? 0 : t * 0.05, vivo = performance.now() / 1e3;
+      g.clearRect(0, 0, l, h);
+      ROTINAS.forEach(([, vezes], i) => {
+        const r = R - i * passo - passo / 2, marcas = Math.max(1, Math.min(180, Math.round(vezes))), anda = vivo * vezes / 86400 % 1, bate = vezes > 700 && anda < 0.25, claro = foco < 0 || foco === i;
+        g.lineWidth = passo * (foco === i ? 0.95 : 0.6);
+        g.globalAlpha = claro ? 1 : 0.22;
+        g.strokeStyle = bate && !calmo ? "#fff" : i < 4 ? "#ffcb0c" : i < 9 ? "#ffe27a" : "#8fb0ff";
+        const abre = Math.PI * 2 / marcas;
+        g.beginPath();
+        for (let k = 0; k < marcas; k++) {
+          const a = giro * (i % 2 ? -1 : 1) + k * abre - Math.PI / 2, w = Math.max(0.012, Math.min(abre * 0.5, 0.16));
+          g.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+          g.arc(cx, cy, r, a, a + w);
+        }
+        g.stroke();
+      });
+      g.globalAlpha = 1;
+      g.fillStyle = "#fff";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = `800 ${R * 0.2}px Anybody,Arial`;
+      g.fillText(numero(Math.floor((performance.now() - inicio) / 1e3 * porDia / 86400)), cx, cy - R * 0.05);
+      g.font = `${Math.max(12, R * 0.06)}px Schibsted,Arial`;
+      g.fillText("tarefas desde que", cx, cy + R * 0.1);
+      g.fillText("você abriu a página", cx, cy + R * 0.18);
+      itens.forEach((li, i) => li.classList.toggle("on", i === foco));
+    });
+  }
+
+  // src/trajetoria.ts
+  var FORMAS = {
+    circuito: (u) => [0, 0.8, 0.8, -0.5, -0.5, 0.5, 0.5, 0][Math.min(7, Math.floor(u * 8))],
+    senoide: (u) => Math.sin(u * Math.PI * 6),
+    pulso: (u) => {
+      const v = u * 3 % 1;
+      return v > 0.42 && v < 0.48 ? -0.45 : v >= 0.48 && v < 0.54 ? 1 : v >= 0.54 && v < 0.6 ? -0.7 : 0;
+    },
+    quadrada: (u) => (Math.floor(u * 6) % 2 ? 0.75 : -0.75) * (u > 0.02 && u < 0.98 ? 1 : 0),
+    soma: (u) => Math.sin(u * Math.PI * 4) * 0.55 + Math.sin(u * Math.PI * 14) * 0.35,
+    dente: (u) => u * 4 % 1 * 1.5 - 0.75,
+    dados: (u) => [0, 0.2, 0.1, 0.45, 0.3, 0.6, 0.5, 0.95][Math.min(7, Math.floor(u * 8))]
+  };
+  function iniciarTrajetoria() {
+    const area = $("fases"), caminho = $("fio"), sombra = $("fio-fundo"), svg2 = caminho.ownerSVGElement, fases = [...area.querySelectorAll(".fase")];
+    let total = 0;
+    const montar = () => {
+      const topo = area.getBoundingClientRect().top, alto = area.offsetHeight, larg = svg2.clientWidth, meio = larg / 2, amp = larg * 0.36;
+      svg2.setAttribute("viewBox", `0 0 ${larg} ${alto}`);
+      let d = `M${meio} 0`;
+      fases.forEach((f) => {
+        const r = f.getBoundingClientRect(), y0 = r.top - topo, faixa = Math.min(r.height * 0.72, 330), forma = FORMAS[f.dataset.onda];
+        d += `L${meio} ${y0.toFixed(1)}`;
+        const n = 150;
+        for (let i = 0; i <= n; i++) d += `L${(meio + forma(i / n) * amp * Math.min(1, i / 6, (n - i) / 6)).toFixed(1)} ${(y0 + 14 + i / n * faixa).toFixed(1)}`;
+      });
+      d += `L${meio} ${alto}`;
+      caminho.setAttribute("d", d);
+      sombra.setAttribute("d", d);
+      total = caminho.getTotalLength();
+      caminho.style.strokeDasharray = `${total}`;
+      rolar();
+    };
+    const rolar = () => {
+      const r = area.getBoundingClientRect(), p = calmo ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.62 - r.top) / r.height));
+      let a = 0, b = total;
+      const alvo = p * r.height;
+      for (let i = 0; i < 16; i++) {
+        const m = (a + b) / 2;
+        if (caminho.getPointAtLength(m).y < alvo) a = m;
+        else b = m;
+      }
+      caminho.style.strokeDashoffset = String(total - (p >= 1 ? total : a));
+      fases.forEach((f) => f.classList.toggle("acesa", f.getBoundingClientRect().top < innerHeight * 0.62));
+    };
+    let marcado = false;
+    addEventListener("scroll", () => {
+      if (marcado) return;
+      marcado = true;
+      requestAnimationFrame(() => {
+        marcado = false;
+        const r = area.getBoundingClientRect();
+        if (r.bottom > -200 && r.top < innerHeight + 200) rolar();
+      });
+    }, { passive: true });
+    new ResizeObserver(montar).observe(area);
+    montar();
+  }
+
+  // src/visao.ts
+  var L = 192;
+  var A = 240;
+  var CEL = 6;
+  var pintar = (s, i, r, g, b) => {
+    s[i * 4] = r;
+    s[i * 4 + 1] = g;
+    s[i * 4 + 2] = b;
+    s[i * 4 + 3] = 255;
+  };
+  function lbp(z, i) {
+    const c = z[i];
+    return +(z[i - L - 1] >= c) << 7 | +(z[i - L] >= c) << 6 | +(z[i - L + 1] >= c) << 5 | +(z[i + 1] >= c) << 4 | +(z[i + L + 1] >= c) << 3 | +(z[i + L] >= c) << 2 | +(z[i + L - 1] >= c) << 1 | +(z[i - 1] >= c);
+  }
+  var dentro = (i) => {
+    const x = i % L, y = i / L | 0;
+    return x > 0 && y > 0 && x < L - 1 && y < A - 1;
+  };
+  var ETAPAS = [
+    { nome: "Imagem", texto: "O que a pessoa vê. Para a máquina, são só números de cor.", filtro: (_, s, c) => s.set(c) },
+    { nome: "Cinza", texto: "A cor sai de cena. Sobra um número por ponto, de 0 a 255.", filtro: (z, s) => {
+      for (let i = 0; i < z.length; i++) pintar(s, i, z[i], z[i], z[i]);
+    } },
+    { nome: "Bordas", texto: "O filtro de Sobel marca onde a luz muda de repente. É assim que surgem os contornos.", filtro: (z, s) => {
+      for (let i = 0; i < z.length; i++) {
+        if (!dentro(i)) {
+          pintar(s, i, 42, 43, 48);
+          continue;
+        }
+        const x = z[i - L + 1] + 2 * z[i + 1] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - 1] - z[i + L - 1], y = z[i + L - 1] + 2 * z[i + L] + z[i + L + 1] - z[i - L - 1] - 2 * z[i - L] - z[i - L + 1], m = Math.min(1, Math.hypot(x, y) / 300);
+        pintar(s, i, 42 + 213 * m, 43 + 160 * m, 48 - 36 * m);
+      }
+    } },
+    { nome: "Textura", texto: "Cada ponto é comparado com seus 8 vizinhos. O desenho resiste a mudanças de luz.", filtro: (z, s) => {
+      for (let i = 0; i < z.length; i++) {
+        const v = dentro(i) ? lbp(z, i) : 0;
+        pintar(s, i, v, v, v);
+      }
+    } },
+    { nome: "Assinatura", texto: "A imagem vira gráficos por região. É isso que o reconhecedor LBPH compara, e não a foto.", filtro: (z, s) => {
+      const lw = L / CEL, ah = A / CEL;
+      for (let i = 0; i < z.length; i++) pintar(s, i, 11, 77, 255);
+      for (let cy = 0; cy < CEL; cy++) for (let cx = 0; cx < CEL; cx++) {
+        const q = new Array(16).fill(0);
+        for (let y = cy * ah + 1; y < (cy + 1) * ah - 1; y++) for (let x = cx * lw + 1; x < (cx + 1) * lw - 1; x++) q[lbp(z, y * L + x) >> 4]++;
+        const topo = Math.max(...q);
+        q.forEach((v, k) => {
+          const alt = Math.round(v / topo * (ah - 7));
+          for (let y = 0; y < alt; y++) for (let x = 0; x < 1; x++) pintar(s, ((cy + 1) * ah - 3 - y) * L + cx * lw + 1 + Math.floor(k * (lw - 2) / 16) + x, 255, 203, 12);
+        });
+      }
+    } }
+  ];
+  function iniciarVisao() {
+    const c = $("lente"), g = c.getContext("2d"), texto = $("visao-texto"), camera = $("camera"), video = document.createElement("video"), foto = new Image();
+    c.width = L;
+    c.height = A;
+    video.playsInline = true;
+    video.muted = true;
+    const apoio = document.createElement("canvas");
+    apoio.width = L;
+    apoio.height = A;
+    const ag = apoio.getContext("2d", { willReadFrequently: true }), antes = g.createImageData(L, A), depois = g.createImageData(L, A), cinza = new Uint8ClampedArray(L * A);
+    let etapa = 0, anterior = 0, varre = 1, fluxo = null, pronta = false, auto = 0, tocou = false;
+    const botoes = ETAPAS.map((e, i) => {
+      const b = document.createElement("button");
+      b.textContent = e.nome;
+      b.onclick = () => {
+        tocou = true;
+        ir(i);
+      };
+      $("etapas-visao").append(b);
+      return b;
+    });
+    const ir = (i) => {
+      if (i !== etapa) {
+        anterior = etapa;
+        etapa = i;
+        varre = calmo ? 1 : 0;
+      }
+      texto.textContent = ETAPAS[i].texto;
+      botoes.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    };
+    const parar = () => {
+      fluxo?.getTracks().forEach((t) => t.stop());
+      fluxo = null;
+      camera.textContent = "Usar minha câmera";
+    };
+    camera.onclick = async () => {
+      if (fluxo) {
+        parar();
+        return;
+      }
+      try {
+        fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640 }, audio: false });
+        video.srcObject = fluxo;
+        await video.play();
+        camera.textContent = "Desligar a câmera";
+        if (!etapa) ir(2);
+      } catch {
+        texto.textContent = "A câmera não foi liberada. Você pode seguir com a foto.";
+      }
+    };
+    addEventListener("pagehide", parar);
+    const ler = () => {
+      const f = fluxo && video.videoWidth ? video : foto, w = f === video ? video.videoWidth : foto.width, h = f === video ? video.videoHeight : foto.height, k = Math.min(w / L, h / A), sw = L * k, sh = A * k;
+      ag.setTransform(f === video ? -1 : 1, 0, 0, 1, f === video ? L : 0, 0);
+      ag.drawImage(f, (w - sw) / 2, f === video ? (h - sh) / 2 : 0, sw, sh, 0, 0, L, A);
+      const d = ag.getImageData(0, 0, L, A).data;
+      for (let i = 0; i < cinza.length; i++) cinza[i] = d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
+      return d;
+    };
+    foto.onload = () => {
+      pronta = true;
+    };
+    foto.src = "imagens/henrique.jpg";
+    ir(0);
+    let sujo = true;
+    animar(c, (dt) => {
+      if (!pronta) return;
+      if (!tocou && !calmo && (auto += dt) > 2.6) {
+        auto = 0;
+        ir((etapa + 1) % ETAPAS.length);
+      }
+      if (varre >= 1 && !fluxo && !sujo) return;
+      sujo = varre < 1;
+      varre = Math.min(1, varre + dt * 1.1);
+      const cor = ler();
+      ETAPAS[etapa].filtro(cinza, depois.data, cor);
+      const corte = Math.round(varre * A);
+      g.putImageData(depois, 0, 0);
+      if (varre < 1) {
+        ETAPAS[anterior].filtro(cinza, antes.data, cor);
+        g.putImageData(antes, 0, 0, 0, corte, L, A - corte);
+        g.fillStyle = "#ffcb0c";
+        g.fillRect(0, corte - 1, L, 2);
+      }
+    });
+  }
+
   // src/main.ts
   var STACK = [
-    ["Python", "Previsão de churn, D.U.L.C.E., painel do nvCUPS e automação de chamados", /python/],
+    ["PowerShell", "Avisos sonoros do hospital e rotinas do Windows", null],
+    ["Python", "Previsão de cancelamento, D.U.L.C.E., painel do nvCUPS e automação de chamados", /python/],
     ["Java e Kotlin", "Formação de 440 h e bootcamp de back-end com Spring", /java|kotlin|spring|junit/],
     ["Cloud", "Certificação Oracle Cloud e formação em AWS", /aws|cloud|nuvem|amazon/],
     ["Linux", "Servidores Ubuntu em casa e no trabalho", /linux/],
-    ["Aprendizado de máquina", "Churn com Scikit-learn e estudos com Keras", /machine learning|deep|neurais|inteligencia artificial|svm|geneticos|\bia\b|\bai\b/],
+    ["Aprendizado de máquina", "Previsão de cancelamento, FinSight AI e D.U.L.C.E.", /machine learning|deep|neurais|inteligencia artificial|svm|geneticos|\bia\b|\bai\b/],
     ["Redes e segurança", "Firewall pfSense, VPN e backup cifrado", /rede|pfsense|protocolos|seguranca/],
     ["Containers", "nvCUPS, com produção e testes separados", /docker|container/],
     ["SQL", "PostgreSQL no D.U.L.C.E. e no nvCUPS, SQLite no Aton", /sql/],
+    ["Visão computacional", "Reconhecimento facial e OCR com OpenCV, TensorFlow e Keras", /visao computacional/],
+    ["Eletrônica", "Bancada, conserto de nobreaks e curso na Leiaut", /eletronica|eletrica|hardware/],
     ["Power BI", "Limpeza, modelagem e dashboards em curso", /power bi|kpis/],
     ["Git e GitHub", "Versão e deploy dos servidores", /\bgit/],
     ["TypeScript, HTML e CSS", "Este site e 276 h de front-end", /front-end|aplicacao web/],
     ["Virtualização", "Proxmox no laboratório próprio", null]
   ];
-  function ligarRoteiro(palco) {
-    const passos = [...document.querySelectorAll(".passo")], botoes = $("areas");
-    const io = new IntersectionObserver((v) => v.forEach((e) => {
-      if (e.isIntersecting) {
-        const i = passos.indexOf(e.target);
-        palco.irPara(i);
-        if (i !== 4) {
-          palco.filtrar(null);
-          botoes.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
-        }
-      }
-    }), { rootMargin: "-50% 0px -49% 0px" });
-    passos.forEach((p) => io.observe(p));
-    Object.entries(AREAS).forEach(([a, cor]) => {
+  function ligarAreas(palco) {
+    const caixa = $("areas"), botoes = Object.entries(AREAS).map(([a, cor]) => {
       const b = el("button", null, "chip"), i = el("i");
       i.style.background = cor;
       b.append(i, a);
       b.setAttribute("aria-pressed", "false");
       b.onclick = () => {
         const liga = b.getAttribute("aria-pressed") !== "true";
-        botoes.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        botoes.forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", String(liga));
         palco.filtrar(liga ? a : null);
+        palco.irPara(liga ? 1 : 0);
       };
-      botoes.append(b);
+      caixa.append(b);
+      return b;
     });
   }
   function montarStack(dados) {
@@ -947,7 +1026,7 @@
     linhas.forEach(({ t, u, n }) => {
       const li = el("li"), b = el("i");
       b.style.setProperty("--v", n / maior * 100 + "%");
-      li.append(el("b", t), el("em", n ? `${n} formações` : "Na prática"), b, el("span", u));
+      li.append(el("b", t), el("em", n ? `${n} ${n > 1 ? "formações" : "formação"}` : "Na prática"), b, el("span", u));
       $("stack").append(li);
     });
   }
@@ -979,17 +1058,16 @@
     listar();
   }
   iniciarContato();
+  iniciarNobreak();
+  iniciarEnergia();
   iniciarRetrato();
-  iniciarColeta();
-  iniciarImpressao();
-  iniciarMargem();
   iniciarMarca();
-  iniciarRelatorio();
-  carregar("churn").then(iniciarChurn).catch((e) => {
-    $("contatos").textContent = e.message;
-  });
+  iniciarRotinas();
+  iniciarAvisos();
+  iniciarVisao();
+  void document.fonts.ready.then(iniciarTrajetoria);
   Promise.all([carregar("certificados"), document.fonts?.ready]).then(([dados]) => {
-    ligarRoteiro(new Palco($("palco"), dados));
+    ligarAreas(new Palco($("palco"), dados));
     montarStack(dados);
     montarLista(dados);
     return iniciarCurriculo(dados);

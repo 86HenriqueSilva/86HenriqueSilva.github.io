@@ -20,7 +20,7 @@ export function iniciarChurn(b: BaseChurn) {
     const alvo = b.clientes * +controle.value / 100; if (Math.abs(alvo - mostrado) < .5 && !sujo) return; sujo = false;
     mostrado = calmo ? alvo : mostrado + (alvo - mostrado) * Math.min(1, dt * 7); const { p, cols } = grade(); g.clearRect(0, 0, l, h);
     const e = getComputedStyle(c), neutro = e.color, claro = e.borderTopColor;
-    for (let i = 0; i < b.clientes; i++) { const dentro = i < mostrado, borda = dentro && mostrado - i < cols && Math.abs(alvo - mostrado) > 2; g.globalAlpha = dentro ? 1 : real[i] ? .4 : .5; g.fillStyle = real[i] ? '#f0442e' : dentro ? claro : neutro; const s = p * (borda ? .95 : dentro ? .8 : .5), x = (i % cols + .5) * p, y = (Math.floor(i / cols) + .5) * p; g.fillRect(x - s / 2, y - s / 2, s, s); }
+    for (let i = 0; i < b.clientes; i++) { const dentro = i < mostrado, borda = dentro && mostrado - i < cols && Math.abs(alvo - mostrado) > 2; g.globalAlpha = dentro ? 1 : real[i] ? .4 : .5; g.fillStyle = real[i] ? '#e5361f' : dentro ? claro : neutro; const s = p * (borda ? .95 : dentro ? .8 : .5), x = (i % cols + .5) * p, y = (Math.floor(i / cols) + .5) * p; g.fillRect(x - s / 2, y - s / 2, s, s); }
     g.globalAlpha = 1;
   });
 }

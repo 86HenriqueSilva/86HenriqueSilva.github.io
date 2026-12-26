@@ -5,6 +5,8 @@
  */
 import { $, ajustar, carregar, el, semAcento } from '../base';
 import { iniciarContato } from '../contato';
+import { iniciarNobreak } from '../energia';
+import { iniciarImpressao } from '../impressao';
 
 interface Impressora { id: string; setor: string; andar: number; duplex: boolean; toner: number }
 interface Registro { codigo: string; quando: string; usuario: string; impressora: string; origem: string; paginas: number }
@@ -21,10 +23,10 @@ async function iniciar() {
   const c = $<HTMLCanvasElement>('g-dias'); let [g, l, h] = ajustar(c);
 
   const grafico = () => { const v = d.dias.slice(-periodo).map((_, i) => soma(d.impressoras.map(p => recorte(p.id)[i]))), teto = Math.max(...v), e = 48, w = (l - e) / v.length, tinta = getComputedStyle(document.body).color, y = (n: number) => h - 26 - n / teto * (h - 60);
-    g.clearRect(0, 0, l, h); g.font = '14px Archivo,Arial'; g.fillStyle = tinta; g.textAlign = 'right'; [0, 1000, 2000].forEach(n => { if (n > teto) return; g.globalAlpha = .85; g.fillText(inteiro(n), e - 8, y(n) + 5); g.globalAlpha = .18; g.fillRect(e, y(n), l - e, 1); }); g.globalAlpha = 1;
-    v.forEach((n, i) => { g.fillStyle = i === foco ? '#ffcc29' : '#2f6bff'; g.fillRect(e + i * w, y(n), Math.max(1, w - Math.min(3, w * .25)), h - 26 - y(n)); });
+    g.clearRect(0, 0, l, h); g.font = '14px Schibsted,Arial'; g.fillStyle = tinta; g.textAlign = 'right'; [0, 1000, 2000].forEach(n => { if (n > teto) return; g.globalAlpha = .85; g.fillText(inteiro(n), e - 8, y(n) + 5); g.globalAlpha = .18; g.fillRect(e, y(n), l - e, 1); }); g.globalAlpha = 1;
+    v.forEach((n, i) => { g.fillStyle = i === foco ? '#ffcb0c' : '#2f6bff'; g.fillRect(e + i * w, y(n), Math.max(1, w - Math.min(3, w * .25)), h - 26 - y(n)); });
     const data = (i: number) => d.dias.slice(-periodo)[i].split('-').reverse().slice(0, 2).join('/'); g.fillStyle = tinta; g.textAlign = 'left'; g.fillText(data(0), e, h - 6); g.textAlign = 'right'; g.fillText(data(v.length - 1), l, h - 6);
-    if (foco >= 0) { g.textAlign = 'left'; g.font = '700 16px Archivo,Arial'; g.fillText(`${data(foco)}: ${inteiro(v[foco])} páginas`, e, 16); } };
+    if (foco >= 0) { g.textAlign = 'left'; g.font = '700 16px Schibsted,Arial'; g.fillText(`${data(foco)}: ${inteiro(v[foco])} páginas`, e, 16); } };
   const linhas = d.impressoras.map(p => { const tr = el('tr'), n = el('td', '', 'n'), b = el('button', null, 'chave'); b.setAttribute('role', 'switch'); b.setAttribute('aria-label', `Frente e verso em ${p.setor}`); b.onclick = () => { p.duplex = !p.duplex; atualizar(); };
     tr.append(el('td', p.setor), el('td', `${p.andar}º`), n, el('td', `${p.toner}%`, p.toner < 20 ? 'baixo' : ''), el('td')); tr.lastElementChild!.append(b); $('t-imp').append(tr); return { p, n, b }; });
 
@@ -48,4 +50,4 @@ async function iniciar() {
   new ResizeObserver(() => { [g, l, h] = ajustar(c); grafico(); }).observe(c); matchMedia('(prefers-color-scheme:dark)').onchange = grafico; atualizar(); listar();
 }
 iniciar().catch(() => { $('achou').textContent = 'Não foi possível carregar os dados do painel. Recarregue a página.'; });
-iniciarContato();
+iniciarContato(); iniciarNobreak(); iniciarImpressao();

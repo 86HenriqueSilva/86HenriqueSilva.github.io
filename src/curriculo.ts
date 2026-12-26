@@ -34,9 +34,9 @@ function crescimento(anos: number[]) { const de = 2007, ate = 2026, L = 320, A =
   const s = svg('svg', { viewBox: `0 0 ${L} ${A}`, role: 'img', 'aria-label': `De ${acum[0]} formações em ${de} a ${teto} em ${ate}` }), pts = acum.map((v, i) => `${x(de + i)},${y(v)}`).join(' ');
   s.append(svg('polygon', { points: `${x(de)},${A - 28} ${pts} ${x(ate)},${A - 28}`, class: 'area' }), svg('polyline', { points: pts, class: 'linha', pathLength: 1 }), svg('circle', { cx: x(ate), cy: y(teto), r: 6, class: 'ponta' }), svg('text', { x: x(ate) - 2, y: y(teto) - 13, class: 'fim' }, String(teto)), svg('text', { x: 8, y: A - 8 }, String(de)), svg('text', { x: L - 8, y: A - 8, class: 'fim' }, String(ate))); return s; }
 
-function linhaDoTempo(c: Curriculo, v: Vaga) { const L = 320, de = 2010, ate = 2027, x = (a: number) => (a - de) / (ate - de) * L, s = svg('svg', { viewBox: `0 0 ${L} 200`, role: 'img', 'aria-label': 'Linha do tempo das experiências' });
+function linhaDoTempo(c: Curriculo, v: Vaga) { const L = 320, de = 2008, ate = 2027, x = (a: number) => (a - de) / (ate - de) * L, s = svg('svg', { viewBox: `0 0 ${L} 230`, role: 'img', 'aria-label': 'Linha do tempo das experiências' });
   [...c.experiencias].reverse().forEach((e, i) => { const y = 6 + i * 33, w = Math.max(9, x(e.fim) - x(e.inicio)), forte = e.itens.some(([, m]) => m.includes(v.focos[0])), letras = e.curto.length * 8 + 12, dentro = w > letras, direita = !dentro && x(e.inicio) < letras; const r = svg('rect', { x: x(e.inicio), y, width: w, height: 24, class: forte ? 'forte' : 'fraco' }); (r as SVGElement).style.setProperty('--i', String(i)); s.append(r, svg('text', { x: dentro ? x(e.inicio) + 7 : direita ? x(e.fim) + 6 : x(e.inicio) - 6, y: y + 17, class: dentro ? 'dentro' + (forte ? ' claro' : '') : direita ? 'dentro' : 'fim' }, e.curto)); });
-  s.append(svg('text', { x: 0, y: 194 }, '2010'), svg('text', { x: L, y: 194, class: 'fim' }, 'hoje')); return s; }
+  s.append(svg('text', { x: 0, y: 224 }, '2008'), svg('text', { x: L, y: 224, class: 'fim' }, 'hoje')); return s; }
 
 export async function iniciarCurriculo(dados: Formacao[]) {
   const c = await carregar<Curriculo>('curriculo'), folha = $('folha'), graficos = $('graficos'); let atual = c.vagas[c.vagas.length - 1], rodada = 0;

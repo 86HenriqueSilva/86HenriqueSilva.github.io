@@ -14,12 +14,12 @@ export const semAcento = (s: unknown) => String(s).normalize('NFD').replace(/[\u
 export const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 export const AREAS: Record<string, string> = {
-  'Dados e IA': '#ffcc29', 'Desenvolvimento de software': '#ffffff', 'Cloud e DevOps': '#ff7b63',
+  'Dados e IA': '#ffcb0c', 'Desenvolvimento de software': '#ffffff', 'Cloud e DevOps': '#ff7b63',
   'Linux, redes e infraestrutura': '#6fe3ff', 'Negócios e gestão': '#ffa3ee', 'Energia solar': '#a4f277' };
 
 /** Repositório: único ponto que sabe de onde vêm os dados. */
 export async function carregar<T>(nome: string): Promise<T> {
-  const r = await fetch(`dados/${nome}.json?v=20261226d`);
+  const r = await fetch(`dados/${nome}.json?v=20261226g`);
   if (!r.ok) throw new Error('Não foi possível carregar os dados');
   return r.json() as Promise<T>;
 }

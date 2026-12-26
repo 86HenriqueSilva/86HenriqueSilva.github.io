@@ -1,6 +1,7 @@
 /** Página do D.U.L.C.E.: a sequência de processos e o teste de métodos contra o acaso. */
 import { $, ajustar, calmo, el } from '../base';
 import { iniciarContato } from '../contato';
+import { iniciarNobreak } from '../energia';
 
 const ETAPAS: [string, string, string][] = [
   ['Aton', 'coleta', 'O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura.'],
@@ -33,7 +34,7 @@ function iniciarCorrida() {
   const placares = metodos.map(m => { const s = el('span'), i = el('i'), b = el('b', '0,0%'); i.style.background = m.cor; s.append(i, `${m.nome}, ${m.faz}`, b); $('legenda').append(s); return b; });
   let [g, l, h] = ajustar(c);
   const desenhar = () => { const topo = .1, e = 46, y = (v: number) => h - 30 - Math.min(v, topo) / topo * (h - 48), x = (k: number) => e + k / TOTAL * (l - e - 8), tinta = getComputedStyle(document.body).color;
-    g.clearRect(0, 0, l, h); g.font = '14px Archivo,Arial'; g.fillStyle = tinta; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.clearRect(0, 0, l, h); g.font = '14px Schibsted,Arial'; g.fillStyle = tinta; g.textAlign = 'right'; g.textBaseline = 'middle';
     [0, .04, .08].forEach(v => { g.globalAlpha = .8; g.fillText(`${v * 100}%`, e - 8, y(v)); g.globalAlpha = v === .04 ? .9 : .2; g.strokeStyle = tinta; g.lineWidth = v === .04 ? 2 : 1; g.setLineDash(v === .04 ? [7, 6] : []); g.beginPath(); g.moveTo(e, y(v)); g.lineTo(l - 8, y(v)); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1;
     g.fillText('4% é o acaso', l - 10, y(.04) + 18); g.textBaseline = 'alphabetic'; g.fillText('20.000 sorteios', l - 8, h - 6); g.textAlign = 'left'; g.fillText('0', e, h - 6);
     linhas.forEach((p, m) => { if (!p.length) return; g.strokeStyle = metodos[m].cor; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); p.forEach((v, k) => { const px = x((k + 1) * 50), py = y(v); k ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke(); }); };
@@ -45,4 +46,4 @@ function iniciarCorrida() {
   new ResizeObserver(() => { [g, l, h] = ajustar(c); desenhar(); }).observe(c); matchMedia('(prefers-color-scheme:dark)').onchange = desenhar;
 }
 iniciarCiclo(); iniciarCorrida();
-iniciarContato();
+iniciarContato(); iniciarNobreak();

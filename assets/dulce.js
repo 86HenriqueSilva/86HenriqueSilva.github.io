@@ -45,6 +45,24 @@
     });
   }
 
+  // src/energia.ts
+  function iniciarNobreak() {
+    if ("serviceWorker" in navigator && /(github\.io|localhost)$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {
+    });
+    const aviso = document.createElement("p");
+    aviso.className = "sem-rede";
+    aviso.setAttribute("role", "status");
+    document.body.append(aviso);
+    addEventListener("offline", () => {
+      aviso.textContent = "Sua internet caiu. O site continua funcionando.";
+      aviso.classList.add("ver");
+    });
+    addEventListener("online", () => {
+      aviso.textContent = "Sua internet voltou.";
+      setTimeout(() => aviso.classList.remove("ver"), 2500);
+    });
+  }
+
   // src/projetos/dulce.ts
   var ETAPAS = [
     ["Aton", "coleta", "O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura."],
@@ -112,7 +130,7 @@
     const desenhar = () => {
       const topo = 0.1, e = 46, y = (v) => h - 30 - Math.min(v, topo) / topo * (h - 48), x = (k) => e + k / TOTAL * (l - e - 8), tinta = getComputedStyle(document.body).color;
       g.clearRect(0, 0, l, h);
-      g.font = "14px Archivo,Arial";
+      g.font = "14px Schibsted,Arial";
       g.fillStyle = tinta;
       g.textAlign = "right";
       g.textBaseline = "middle";
@@ -196,4 +214,5 @@
   iniciarCiclo();
   iniciarCorrida();
   iniciarContato();
+  iniciarNobreak();
 })();
