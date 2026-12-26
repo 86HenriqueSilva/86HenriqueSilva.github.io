@@ -311,7 +311,7 @@
    "forcas": [
     [
      "Cuido da base",
-     "Minha coleta de loterias tem auditoria diária e corrige as próprias lacunas."
+     "Minha coleta de dados públicos tem auditoria diária e corrige as próprias lacunas."
     ],
     [
      "Relatório automático",
@@ -522,11 +522,11 @@
   ],
   "dulce": [
    "D.U.L.C.E.",
-   "Plataforma de estatística de loterias com PostgreSQL, Docker, testes automatizados e palpites auditados."
+   "Plataforma de estatística e análise preditiva com PostgreSQL, Docker, testes de significância e previsões conferidas contra o acaso."
   ],
   "aton": [
    "Aton",
-   "Coletor em Ubuntu Server e SQLite. Ficou três dias desligado e recuperou sozinho os 30 sorteios que faltavam."
+   "Coletor em Ubuntu Server e SQLite. Ficou três dias desligado e recuperou sozinho os 30 registros que faltavam."
   ],
   "nvcups": [
    "nvCUPS",

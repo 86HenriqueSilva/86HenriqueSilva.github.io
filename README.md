@@ -14,7 +14,7 @@ Estudos de caso em dados, automação em ambiente hospitalar e um currículo que
 | `caso-margem.html` | Por que o lucro caiu? Dados simulados, com valor de Shapley |
 | `caso-nvcups.html` | Estudo de engenharia do nvCUPS |
 | `historia.html` | Minha trajetória, em uma página interativa |
-| `dulce.html`, `aton.html`, `nvcups.html`, `laboratorio.html` | Projetos e demonstrações |
+| `dulce.html`, `aton.html`, `nvcups.html`, `homelab.html`, `laboratorio.html` | Projetos e demonstrações |
 
 ## Organização
 

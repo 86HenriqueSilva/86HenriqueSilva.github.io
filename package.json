@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "verificar": "tsc --noEmit",
-    "montar": "npm run verificar && esbuild inicio=src/inicio.ts cancelamento=src/caso-cancelamento.ts impressao=src/caso-impressao.ts caso-nvcups=src/caso-nvcups.ts margem=src/caso-margem.ts historia=src/historia.ts dulce=src/projetos/dulce.ts aton=src/projetos/aton.ts nvcups=src/projetos/nvcups.ts laboratorio=src/projetos/laboratorio.ts --bundle --format=iife --target=es2021 --charset=utf8 --outdir=assets"
+    "montar": "npm run verificar && esbuild inicio=src/inicio.ts cancelamento=src/caso-cancelamento.ts impressao=src/caso-impressao.ts caso-nvcups=src/caso-nvcups.ts margem=src/caso-margem.ts historia=src/historia.ts dulce=src/projetos/dulce.ts aton=src/projetos/aton.ts nvcups=src/projetos/nvcups.ts homelab=src/projetos/homelab.ts laboratorio=src/projetos/laboratorio.ts --bundle --format=iife --target=es2021 --charset=utf8 --outdir=assets"
   },
   "devDependencies": { "esbuild": "0.24.0", "typescript": "5.6.3" }
 }

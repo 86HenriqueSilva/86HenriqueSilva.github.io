@@ -26,7 +26,7 @@ export function iniciarColeta() {
       return contar();
     }
     if (i >= TOTAL) { if (casas.includes('falha') && !fora) { auditando = 0; return; } i = 0; corrigidas = 0; casas.forEach((_, n) => marcar(n, 'vazia')); escrever('novo ciclo'); }
-    marcar(i, fora ? 'falha' : 'ok'); escrever(fora ? `sorteio ${i + 1}: sem resposta` : `sorteio ${i + 1}: gravado`, fora ? 'mau' : ''); i++;
+    marcar(i, fora ? 'falha' : 'ok'); escrever(fora ? `resultado ${i + 1}: sem resposta` : `resultado ${i + 1}: gravado`, fora ? 'mau' : ''); i++;
     if (!fora && casas.includes('falha') && casas.slice(Math.max(0, i - 4), i).every(c => c === 'ok')) { auditando = 0; escrever('auditoria iniciada'); }
     contar();
   };

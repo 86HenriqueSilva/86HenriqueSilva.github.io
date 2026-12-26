@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Aton</title>
-<meta name="description" content="O coletor de loterias que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
+<meta name="description" content="O coletor de dados que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
 <link rel="canonical" href="https://86henriquesilva.github.io/aton.html">
 <meta property="og:title" content="Aton, projeto de Henrique Silva">
-<meta property="og:description" content="O coletor de loterias que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
+<meta property="og:description" content="O coletor de dados que ficou três dias desligado e recuperou sozinho tudo o que perdeu.">
 <meta property="og:url" content="https://86henriquesilva.github.io/aton.html">
 <meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,16 +15,16 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226m">
-<link rel="stylesheet" href="assets/projetos.css?v=20261226m">
+<link rel="stylesheet" href="assets/estilo.css?v=20261226q">
+<link rel="stylesheet" href="assets/projetos.css?v=20261226q">
 </head>
 <body class="proj">
-<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html" aria-current=page>Aton</a><a href="nvcups.html">nvCUPS</a><a href="laboratorio.html">Laboratório</a></nav>
+<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html" aria-current=page>Aton</a><a href="nvcups.html">nvCUPS</a><a href="homelab.html">Homelab</a><a href="laboratorio.html">Laboratório</a></nav>
 <main>
-<header class="band sol"><div class="in cab"><h1>Três dias desligado. Nenhum sorteio perdido.</h1><p>O Aton é o servidor que busca resultados de loteria na web e alimenta o D.U.L.C.E. Em dezembro de 2026 ele apagou, e isso foi o melhor teste que já teve.</p></div></header>
+<header class="band sol"><div class="in cab"><h1>Três dias desligado. Nenhum dado perdido.</h1><p>O Aton é o servidor que coleta resultados públicos na web e alimenta a D.U.L.C.E. Em dezembro de 2026 ele apagou, e isso foi o melhor teste que já teve.</p></div></header>
 
 <section class="band noite" id="queda"><div class="in">
-  <div class="cab"><h2>Reveja a queda de dezembro</h2><div><p>Cada quadrado é um sorteio que o Aton deveria ter gravado. Ligue o servidor e veja a recuperação.</p><button class="btn" id="religar">Religar o Aton</button></div></div>
+  <div class="cab"><h2>Reveja a queda de dezembro</h2><div><p>Cada quadrado é um resultado que o Aton deveria ter gravado. Ligue o servidor e veja a recuperação.</p><button class="btn" id="religar">Religar o Aton</button></div></div>
   <div class="dias" id="dias"></div>
   <div class="placar grande"><p><b id="faltam">30</b>faltando</p><p><b id="voltaram">0</b>recuperados</p></div>
   <ol id="log-queda" class="log" aria-label="Registro da recuperação"></ol>
@@ -46,27 +46,27 @@
   <div><dt>Espera e insiste</dt><dd>O resultado atrasa com frequência. O coletor da Federal tenta quatro vezes, a cada 15 minutos, antes de avisar que desistiu.</dd></div>
   <div><dt>Confere todo dia</dt><dd>Uma auditoria compara o que deveria existir com o que está gravado e busca só o que falta.</dd></div>
   <div><dt>Acorda e se arruma</dt><dd>Ao ligar, uma rotina procura os buracos deixados pela parada antes de liberar os dados.</dd></div>
-  <div><dt>Vigia o calendário</dt><dd>Uma sentinela consulta o concurso mais recente a cada 10 minutos, porque as datas de sorteio mudam.</dd></div>
+  <div><dt>Vigia o calendário</dt><dd>Uma sentinela consulta o concurso mais recente a cada 10 minutos, porque as datas mudam.</dd></div>
   <div><dt>Fala pouco</dt><dd>Falha avisa por e-mail na hora. O que deu certo vai num resumo no fim do dia.</dd></div>
-  <div><dt>Tem para onde voltar</dt><dd>Cópia diária em dois lugares. Em dezembro migrei a máquina física para uma virtual e conferi a contagem de mais de 47 mil registros.</dd></div></dl>
+  <div><dt>Tem para onde voltar</dt><dd>Cópia diária em dois lugares. Em dezembro migrei a máquina física para o <a href="homelab.html">homelab</a> e conferi a contagem de mais de 47 mil registros.</dd></div></dl>
 </div></section>
 
 <section class="band tinta" id="ideia"><div class="in duo"><div><h2>A ideia em poucas linhas</h2><p>O segredo é perguntar ao banco o que falta, em vez de confiar que a coleta rodou. Rodar duas vezes não duplica nada.</p><p class="nota">Versão simplificada, para explicar a técnica.</p></div>
 <pre tabindex="0"><code>def fechar_lacunas(banco, fonte, dia):
-    """Busca só os sorteios que deveriam existir e não existem."""
+    """Busca só os resultados que deveriam existir e não existem."""
     esperados = calendario(dia)
-    gravados = banco.sorteios_do(dia)
+    gravados = banco.resultados_do(dia)
 
-    for sorteio in esperados - gravados:
-        resultado = fonte.buscar(dia, sorteio)
+    for item in esperados - gravados:
+        resultado = fonte.buscar(dia, item)
         if resultado is None:
-            avisar(f"{dia} {sorteio}: ainda sem resultado")
+            avisar(f"{dia} {item}: ainda sem resultado")
             continue
         banco.gravar_se_novo(resultado)</code></pre></div></section>
 
 <section class="band noite"><div class="in"><h2>O que esse susto me ensinou</h2><p class="licao">Máquina desligada não avisa que está desligada. O alerta precisa vir de quem ficou de pé.</p></div></section>
 <section class="band sol fim"><div class="in"><h2>Quer ver isso funcionando na sua equipe?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><p class="nota">Outros projetos</p><a class="btn escuro" href="dulce.html">D.U.L.C.E.</a><a class="btn escuro" href="nvcups.html">nvCUPS</a><a class="btn escuro" href="laboratorio.html">Laboratório</a></div></section>
 </main>
-<script src="assets/aton.js?v=20261226m"></script>
+<script src="assets/aton.js?v=20261226q"></script>
 </body>
 </html>

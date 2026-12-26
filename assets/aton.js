@@ -88,7 +88,7 @@
         escrever("novo ciclo");
       }
       marcar(i, fora ? "falha" : "ok");
-      escrever(fora ? `sorteio ${i + 1}: sem resposta` : `sorteio ${i + 1}: gravado`, fora ? "mau" : "");
+      escrever(fora ? `resultado ${i + 1}: sem resposta` : `resultado ${i + 1}: gravado`, fora ? "mau" : "");
       i++;
       if (!fora && casas.includes("falha") && casas.slice(Math.max(0, i - 4), i).every((c) => c === "ok")) {
         auditando = 0;

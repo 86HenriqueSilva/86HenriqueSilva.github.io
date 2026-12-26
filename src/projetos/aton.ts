@@ -4,7 +4,7 @@ import { iniciarColeta } from '../coleta';
 import { iniciarContato } from '../contato';
 import { iniciarNobreak } from '../energia';
 
-/** Dia, sorteios esperados do Caminho da Sorte e quantos faltaram. */
+/** Dia, resultados esperados e quantos faltaram. */
 const DIAS: [string, number, number][] = [['Dom, 6', 4, 1], ['Seg, 7', 9, 9], ['Ter, 8', 9, 9], ['Qua, 9', 9, 9]];
 const OUTRAS = ['Federal', 'Mega-Sena'];
 

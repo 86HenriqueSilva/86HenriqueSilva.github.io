@@ -68,11 +68,11 @@
   // src/projetos/dulce.ts
   var ETAPAS = [
     ["Aton", "coleta", "O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura."],
-    ["Ingestor", "traz os dados", "A cada 15 minutos ele pergunta se há concurso novo, traz só a diferença e grava no PostgreSQL."],
-    ["Resumos", "calcula", "Recalcula frequência, atraso, pares e ímpares e grupos, já prontos para consulta."],
-    ["Auditor", "confere", "Compara os palpites gravados antes do sorteio com o resultado e dá nota a cada método."],
-    ["IA", "aprende", "Lê o histórico atualizado e registra o palpite do próximo concurso, com o nome do método."],
-    ["Relatório", "explica", "Envia por e-mail o que saiu, o que era raro e quem acertou, em linguagem simples."]
+    ["Ingestor", "traz os dados", "A cada 15 minutos ele pergunta se há resultado novo, traz só a diferença e grava no PostgreSQL."],
+    ["Resumos", "calcula", "Recalcula frequências, intervalos e testes estatísticos sobre o histórico inteiro, já prontos para consulta."],
+    ["Auditor", "confere", "Compara as previsões gravadas antes com o que aconteceu e mostra, ao lado, o que o acaso teria feito."],
+    ["IA", "aprende", "Lê o histórico atualizado e registra a próxima previsão, com o nome do método e até onde ele tinha treinado."],
+    ["Relatório", "explica", "Envia por e-mail o que saiu, o que era raro e como cada método se saiu, em linguagem simples."]
   ];
   function iniciarCiclo() {
     const lista = $("etapas"), detalhe = $("detalhe"), rodar = $("rodarCiclo");
@@ -107,19 +107,19 @@
     };
     ver(0);
   }
-  var GRUPOS = 25;
+  var VALORES = 10;
   var TOTAL = 2e4;
   function iniciarCorrida() {
-    const c = $("corrida"), botao = $("sortear"), veredito = $("veredito"), sorte = () => Math.floor(Math.random() * GRUPOS);
-    let ultima = new Array(GRUPOS).fill(-1), recentes = [], n = 0, acertos = [0, 0, 0], linhas = [[], [], []], rodando = false;
+    const c = $("corrida"), botao = $("sortear"), veredito = $("veredito"), sorte = () => Math.floor(Math.random() * VALORES);
+    let ultima = new Array(VALORES).fill(-1), recentes = [], n = 0, acertos = [0, 0, 0], linhas = [[], [], []], rodando = false;
     const metodos = [
-      { nome: "Nêmesis", faz: "aposta no mais atrasado", cor: "#e0361f", palpite: () => ultima.indexOf(Math.min(...ultima)) },
-      { nome: "Kairós", faz: "aposta no mais frequente dos últimos 10", cor: "#0a56e8", palpite: () => {
-        const q = new Array(GRUPOS).fill(0);
+      { nome: "Nêmesis", faz: "escolhe o mais atrasado", cor: "#e0361f", previsao: () => ultima.indexOf(Math.min(...ultima)) },
+      { nome: "Kairós", faz: "escolhe o mais frequente dos últimos 10", cor: "#0a56e8", previsao: () => {
+        const q = new Array(VALORES).fill(0);
         recentes.forEach((r) => q[r]++);
         return q.indexOf(Math.max(...q));
       } },
-      { nome: "Fortuna", faz: "aposta na sorte", cor: "#b27a00", palpite: sorte }
+      { nome: "Fortuna", faz: "escolhe ao acaso", cor: "#b27a00", previsao: sorte }
     ];
     const placares = metodos.map((m) => {
       const s = el("span"), i = el("i"), b = el("b", "0,0%");
@@ -130,19 +130,19 @@
     });
     let [g, l, h] = ajustar(c);
     const desenhar = () => {
-      const topo = 0.1, e = 46, y = (v) => h - 30 - Math.min(v, topo) / topo * (h - 48), x = (k) => e + k / TOTAL * (l - e - 8), tinta = getComputedStyle(document.body).color;
+      const topo = 0.2, e = 46, y = (v) => h - 30 - Math.min(v, topo) / topo * (h - 48), x = (k) => e + k / TOTAL * (l - e - 8), tinta = getComputedStyle(document.body).color;
       g.clearRect(0, 0, l, h);
       g.font = "14px Schibsted,Arial";
       g.fillStyle = tinta;
       g.textAlign = "right";
       g.textBaseline = "middle";
-      [0, 0.04, 0.08].forEach((v) => {
+      [0, 0.1, 0.2].forEach((v) => {
         g.globalAlpha = 0.8;
-        g.fillText(`${v * 100}%`, e - 8, y(v));
-        g.globalAlpha = v === 0.04 ? 0.9 : 0.2;
+        g.fillText(`${Math.round(v * 100)}%`, e - 8, y(v));
+        g.globalAlpha = v === 0.1 ? 0.9 : 0.2;
         g.strokeStyle = tinta;
-        g.lineWidth = v === 0.04 ? 2 : 1;
-        g.setLineDash(v === 0.04 ? [7, 6] : []);
+        g.lineWidth = v === 0.1 ? 2 : 1;
+        g.setLineDash(v === 0.1 ? [7, 6] : []);
         g.beginPath();
         g.moveTo(e, y(v));
         g.lineTo(l - 8, y(v));
@@ -150,9 +150,9 @@
       });
       g.setLineDash([]);
       g.globalAlpha = 1;
-      g.fillText("4% é o acaso", l - 10, y(0.04) + 18);
+      g.fillText("10% é o acaso", l - 10, y(0.1) + 18);
       g.textBaseline = "alphabetic";
-      g.fillText("20.000 sorteios", l - 8, h - 6);
+      g.fillText("20.000 rodadas", l - 8, h - 6);
       g.textAlign = "left";
       g.fillText("0", e, h - 6);
       linhas.forEach((p, m) => {
@@ -169,7 +169,7 @@
       });
     };
     const sortearUm = () => {
-      const p = metodos.map((m) => m.palpite()), r = sorte();
+      const p = metodos.map((m) => m.previsao()), r = sorte();
       p.forEach((v, m) => {
         if (v === r) acertos[m]++;
       });
@@ -187,20 +187,20 @@
       });
       desenhar();
       if (n < TOTAL) {
-        veredito.textContent = `${n.toLocaleString("pt-BR")} sorteios. A distância entre eles vai diminuindo.`;
+        veredito.textContent = `${n.toLocaleString("pt-BR")} rodadas. A distância entre eles vai diminuindo.`;
         requestAnimationFrame(quadro);
       } else {
         rodando = false;
         botao.disabled = false;
-        botao.textContent = "Sortear de novo";
-        veredito.textContent = "Os três terminam perto dos 4%. A pequena diferença que sobra é sorte: rode de novo e ela muda de dono.";
+        botao.textContent = "Rodar de novo";
+        veredito.textContent = "Os três terminam perto dos 10%. A pequena diferença que sobra é sorte: rode de novo e ela muda de dono.";
       }
     };
     botao.onclick = () => {
       if (rodando) return;
       rodando = true;
       botao.disabled = true;
-      ultima = new Array(GRUPOS).fill(-1);
+      ultima = new Array(VALORES).fill(-1);
       recentes = [];
       n = 0;
       acertos = [0, 0, 0];

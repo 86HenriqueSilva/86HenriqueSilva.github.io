@@ -6,7 +6,7 @@ Uso, na raiz do projeto: python3 ferramentas/montar_paginas.py
 from pathlib import Path
 import json
 
-SITE, V = "https://86henriquesilva.github.io", "20261226m"
+SITE, V = "https://86henriquesilva.github.io", "20261226q"
 TODAS = ["historia.html", "dulce.html", "aton.html", "nvcups.html", "laboratorio.html"]  # páginas mantidas à mão
 PAGINAS = [("index.html", "Início"), ("caso-cancelamento.html", "Clientes"), ("caso-impressao.html", "Hospital"), ("caso-nvcups.html", "nvCUPS"), ("caso-margem.html", "Lucro")]
 
@@ -72,9 +72,15 @@ exp = "".join(f'<li><b>{p}</b><div><h3>{c}</h3><p class="onde">{o}</p><p>{t}</p>
 inicio = f'''<header class="heroi"><div class="in">
   <div class="fala"><h1>Descubro por que o número mudou. E construo o que resolve.</h1>
     <p class="lead"><strong>Análise de dados, Python e automação.</strong> Sou Edson Henrique Ferreira da Silva e trago mais de 15 anos de tecnologia, com servidores Linux e vivência em hospitais.</p>
-    <a class="btn escuro" href="#estudos">Ver os estudos</a><a class="btn contorno" href="#curriculo">Currículo por vaga</a></div>
+    <a class="btn escuro" href="#estudos">Ver os estudos</a><a class="btn contorno" href="#curriculo">Currículo por vaga</a>
+    <p class="lema-topo"><a href="#sobre">Em busca de conhecimento e crescimento, de forma constante.</a></p></div>
   <figure class="achado"><figcaption>De cada dois clientes novos, um vai embora. Depois de quatro anos, sai menos de um em cada dez.</figcaption><svg id="curva" role="img" aria-label="Taxa de cancelamento por tempo de casa: 51% até 6 meses, 34,7% de 7 a 12, 28,1% de 13 a 24, 19,7% de 25 a 48 e 9,2% depois disso"></svg><p>Taxa de cancelamento por meses de casa. <a href="caso-cancelamento.html">Ver como cheguei aqui</a></p></figure>
 </div></header>
+
+<section class="band vitrine-nv" id="nvcups"><div class="in"><div class="cab"><h2>Este sistema eu criei, e um hospital usa todo dia</h2><div><p>O nvCUPS cuida de mais de 50 impressoras: mostra quem imprimiu, qual fila travou e quanto o papel poupado vale em reais. O relatório chega à gestão por e-mail.</p></div></div>
+  <a class="janela" href="caso-nvcups.html#telas"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" alt="Painel do nvCUPS com impressões, páginas, folhas, linha do tempo e análise automática do mês"></a>
+  <p class="nota">Tela do programa real, com dados inventados.</p>
+  <a class="btn" href="caso-nvcups.html#telas">Ver todas as telas</a><a class="btn vazado" href="caso-nvcups.html#relatorio">Ver o relatório</a><a class="btn vazado" href="nvcups.html">Mexer na demonstração</a></div></section>
 
 <section class="band" id="estudos"><div class="in"><h2>Quatro perguntas, do problema à recomendação</h2>
   <ol class="casos">
@@ -83,6 +89,9 @@ inicio = f'''<header class="heroi"><div class="in">
     <li><a href="caso-nvcups.html"><h3>Como trocar um servidor que não pode parar?</h3><p class="resposta">Com réplica ensaiada: cerca de 16 minutos para voltar, e a impressão continuou.</p><p>Linux, Python, PostgreSQL e Docker, em produção em uma unidade hospitalar.</p><u>Ler o estudo</u></a></li>
     <li><a href="caso-margem.html"><h3>As vendas subiram. Por que o lucro caiu?</h3><p class="resposta">Quatro causas mudaram juntas. Dá para medir o peso de cada uma, sem sobra.</p><p>Decomposição de margem e comparação de cenários. Dados simulados.</p><u>Ler o estudo</u></a></li>
   </ol></div></section>
+
+<section class="band dulce" id="dulce"><div class="in"><div class="duo"><div><h2>Oito métodos contra o acaso. Nenhum venceu, e eu sei provar.</h2><p>A D.U.L.C.E. é minha plataforma de estatística e análise preditiva. Ela coleta, testa e explica os dados sozinha, a cada 15 minutos.</p><p>Ela me ensinou o mais difícil em dados: não me enganar. Previsão gravada antes, teste final aberto uma única vez e o acaso como adversário.</p><a class="btn" href="dulce.html">Conhecer a D.U.L.C.E.</a></div><img src="imagens/dulce-grande.jpg" width="900" height="900" loading="lazy" alt="Logo DULCE: um cérebro de circuitos em ciano e roxo com um olho no centro"></div>
+  <div class="parceiros"><a href="aton.html"><h3>Aton, quem busca</h3><p>Coleta os dados, encontra as lacunas e corrige sozinho. Ficou três dias desligado e não perdeu nenhum.</p><u>Conhecer o Aton</u></a><a href="homelab.html"><h3>Homelab, onde eu ensaio</h3><p>Meu Proxmox em casa hospeda os dois. Foi ali que ensaiei reconstruir o nvCUPS do zero antes de fazer isso no hospital.</p><u>Entrar no homelab</u></a></div></div></section>
 
 {curriculo}
 
@@ -102,8 +111,9 @@ inicio = f'''<header class="heroi"><div class="in">
   <li><h3>Consultas deste site</h3><p>O SQL e os scripts que geraram os números dos estudos.</p><p class="elos"><a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/main/analises">Código</a></p></li>
   <li><h3>Avisos sonoros do hospital</h3><p>Horários fixos, sorteio equilibrado e registro, em PowerShell.</p><p class="elos"><a href="historia.html#avisos">Demonstração</a> <a href="https://github.com/86HenriqueSilva/execucao_de_audio_powershell">Código</a></p></li>
   <li><h3>Visão computacional</h3><p>Cadernos do curso, com redes neurais, OCR e reconhecimento facial.</p><p class="elos"><a href="historia.html#visao">Demonstração</a> <a href="https://github.com/86HenriqueSilva/Facti_Visao_Computacional">Cadernos</a></p></li>
-  <li><h3>D.U.L.C.E.</h3><p>Estatística de loterias, com palpites gravados antes e conferidos depois. PostgreSQL, Docker e 276 testes.</p><p class="elos"><a href="dulce.html">Página do projeto</a> <span>Código fechado</span></p></li>
-  <li><h3>Aton</h3><p>Coletor que ficou três dias desligado e recuperou sozinho os 30 sorteios que faltavam.</p><p class="elos"><a href="aton.html">Página do projeto</a> <span>Código fechado</span></p></li>
+  <li><h3>D.U.L.C.E.</h3><p>Estatística e análise preditiva, com previsões gravadas antes e conferidas depois. PostgreSQL, Docker e 276 testes.</p><p class="elos"><a href="dulce.html">Página do projeto</a> <span>Código fechado</span></p></li>
+  <li><h3>Aton</h3><p>Coletor que ficou três dias desligado e recuperou sozinho os 30 registros que faltavam.</p><p class="elos"><a href="aton.html">Página do projeto</a> <span>Código fechado</span></p></li>
+  <li><h3>Homelab</h3><p>Proxmox em um notebook, com servidores virtuais, VPN e cópias testadas. É onde ensaio antes de mexer em produção.</p><p class="elos"><a href="homelab.html">Página do projeto</a></p></li>
 </ul></div></section>
 
 {CONTATO}'''
@@ -162,14 +172,19 @@ caso3 = '''<header class="capa azulao"><div class="in"><p class="tipo">Estudo de
 <ol class="fluxo"><li><b>Coletar</b><p>Um programa em Python, ligado ao CUPS, anota quem imprimiu, onde, quando e se foi frente e verso. O pedido segue para a impressora sem esperar.</p><small>Ubuntu Server, CUPS, Python</small></li><li><b>Tratar</b><p>Outro serviço lê cada anotação, conta as páginas do documento e converte páginas em folhas. Se o mesmo pedido chegar duas vezes, ele atualiza em vez de duplicar.</p><small>Python em contêiner Docker</small></li><li><b>Guardar</b><p>O registro vai para o banco. Produção e teste têm bancos separados, e o detalhe é apagado depois de 30 dias.</p><small>PostgreSQL</small></li><li><b>Apresentar</b><p>O painel mostra o dia, o mês e cada impressora. Relatórios semanais e mensais saem por e-mail, em PDF.</p><small>FastAPI, contas de rede da equipe</small></li></ol>
 <p>Em paralelo, o sistema lê o contador físico de cada impressora pela rede, de hora em hora. É a segunda opinião que mostra se algo passou por fora.</p>
 <h2 id="telas">O painel por dentro</h2><p>Estas são telas do programa real, com pessoas, setores e números inventados. Rodei uma cópia fora do hospital só para fotografar. Toque para ampliar.</p><figure class="tela"><a href="imagens/nvcups-visao.jpg"><img src="imagens/nvcups-visao.jpg" width="1760" height="1100" loading="lazy" alt="Visão geral do painel: impressões, páginas, folhas, resmas, linha do tempo e análise automática do período"></a><figcaption><b>Visão geral.</b> O mês em números, comparado ao anterior, com uma leitura automática em frases.</figcaption></figure><figure class="tela"><a href="imagens/nvcups-impressoras.jpg"><img src="imagens/nvcups-impressoras.jpg" width="1760" height="1100" loading="lazy" alt="Tela de impressoras: doze equipamentos fictícios com volume, atividade e uso do carimbo"></a><figcaption><b>Impressoras.</b> Quem está ativa, quem está sobrecarregada e onde o carimbo está ligado.</figcaption></figure><figure class="tela"><a href="imagens/nvcups-auditoria.jpg"><img src="imagens/nvcups-auditoria.jpg" width="1760" height="1100" loading="lazy" alt="Tela de auditoria: lista de impressões fictícias com hora, pessoa, impressora, documento e código"></a><figcaption><b>Auditoria.</b> Quem, o quê, quando e onde. O código é o mesmo carimbado na folha.</figcaption></figure>
+<h2 id="relatorio">O relatório que chega sozinho</h2><p>Aprendi a entregar análise por e-mail na <a href="dulce.html">D.U.L.C.E.</a>, meu projeto pessoal. No nvCUPS, a mesma ideia virou entrega de trabalho: toda segunda-feira e todo dia 1º, a gestão recebe um resumo pronto, com PDF e planilhas em anexo.</p>
+<figure class="tela carta"><a href="imagens/nvcups-relatorio.jpg"><img src="imagens/nvcups-relatorio.jpg" width="1020" height="1625" loading="lazy" alt="E-mail de relatório com páginas, folhas, custo em reais, economia com frente e verso, consumo por impressora e uma anomalia de acesso"></a><figcaption>E-mail gerado pelo programa real, com pessoas, números e preço da resma inventados.</figcaption></figure>
+<h3>Do papel ao dinheiro</h3><p>Folha poupada não convence ninguém em uma reunião. Reais convencem. O relatório divide as folhas poupadas por 500, multiplica pelo preço da resma e projeta o mês e o ano. No exemplo acima, 4.480 folhas viram R$ 224 em uma semana.</p>
+<h3>Anomalias, com cuidado</h3><p>O sistema aponta o que foge do normal: o mesmo login em dois computadores no mesmo minuto, uma conta de quem já saiu ainda imprimindo, uma impressora parada. Cada caso é um indício para alguém verificar, e não uma acusação.</p>
+<h3>Alertas na hora</h3><p>Se a cópia de segurança falha, um e-mail sai logo depois e outro avisa quando tudo volta ao normal. Ninguém precisa lembrar de olhar.</p>
 <h2>Automação e monitoramento</h2><p>São 20 rotinas próprias, da checagem das filas a cada minuto ao relatório mensal. Pela agenda, passam de 23 mil execuções por dia. Uma delas restaura uma cópia de segurança toda semana, porque cópia nunca testada é só esperança.</p><p><a href="historia.html#hospital">Ver o relógio das rotinas</a></p>
-<h2>O dia de desligar o principal</h2><p>Restaurei uma réplica em cerca de 16 minutos, desliguei o servidor principal e ela assumiu a impressão. Experimente:</p>
+<h2>O dia de desligar o principal</h2><p>Primeiro ensaiei no <a href="homelab.html">meu laboratório em casa</a>: um script reconstruiu o serviço do zero em menos de um minuto, com os dados íntegros. Depois, no hospital, restaurei uma réplica em cerca de 16 minutos, desliguei o servidor principal e ela assumiu a impressão. Experimente:</p>
 <div class="simula"><canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas><div class="barra"><button class="btn" id="desligar">Desligar o principal</button><p id="aviso" aria-live="polite">Tudo normal.</p><p><b id="paginas">0</b> folhas impressas</p></div></div><p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente.</p>
 <h2>Os indicadores</h2><p>Todos existem no sistema em produção. Os números reais são internos, então o painel público usa dados simulados.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><thead><tr><th>Indicador</th><th>Decisão que ele apoia</th><th>Na demonstração</th></tr></thead><tbody><tr><th>Volume de impressão</th><td>Perceber mudança de rotina</td><td>Sim, simulado</td></tr><tr><th>Folhas e resmas</th><td>Planejar a compra de papel</td><td>Sim, simulado</td></tr><tr><th>Impressão por setor</th><td>Saber com quem conversar primeiro</td><td>Sim, simulado</td></tr><tr><th>Uso de cada impressora</th><td>Remanejar equipamento parado ou sobrecarregado</td><td>Sim, simulado</td></tr><tr><th>Frente e verso</th><td>Medir o papel poupado</td><td>Sim, simulado</td></tr><tr><th>Contador físico contra registro</th><td>Descobrir impressão que não passou pelo servidor</td><td>Não, só no sistema real</td></tr></tbody></table></div>
 <h2>Os resultados até aqui</h2><ol class="reco"><li><b>Troca feita,</b> com o serviço antigo desligado.</li><li><b>Recuperação ensaiada ao vivo</b> e documentada.</li><li><b>Toda folha tem um código,</b> que permite achar a origem de um papel esquecido.</li><li><b>Registros apagados em 30 dias,</b> para guardar só o necessário.</li></ol>
 <h2>O que ainda não posso afirmar</h2><p>Não divulgo percentual de economia de papel. A medição pelo novo sistema começou em dezembro de 2026, e o sistema antigo contava de outro jeito. Comparar os dois daria um número bonito e errado.</p>
-<h2>Os próximos passos</h2><p>Fechar um trimestre medido com a mesma régua, definir metas por setor e levar o plano de redução de papel à gestão.</p>
+<h2>Os próximos passos</h2><p>Fechar um trimestre medido com a mesma régua, definir metas por setor e levar o plano de redução de papel à gestão. Depois, um projeto ESG: mostrar a mesma economia também em impacto ambiental, com a fonte de cada conta.</p>
 <p class="codigo"><a href="nvcups.html">Mexer no painel de demonstração</a> <a href="caso-impressao.html">Ver o estudo de papel</a></p>
 </article>
 ''' + CONTATO
@@ -196,7 +211,7 @@ caso4 = '''<header class="capa grafite"><div class="in"><p class="tipo">Estudo d
 
 pessoa = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Edson Henrique Ferreira da Silva", "alternateName": "Henrique Silva", "url": SITE, "image": f"{SITE}/imagens/henrique.jpg", "jobTitle": "Técnico de informática", "address": {"@type": "PostalAddress", "addressRegion": "PE", "addressCountry": "BR"}, "sameAs": ["https://www.linkedin.com/in/henriquesilvatech/", "https://github.com/86HenriqueSilva"], "knowsAbout": ["Análise de dados", "Python", "SQL", "Automação", "Linux"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Uninassau"}]}}
 ld = f'<script type="application/ld+json">{json.dumps(pessoa, ensure_ascii=False)}</script>\n'
-menu_i = "".join(f'<a href="#{a}">{b}</a>' for a, b in (("estudos", "Estudos"), ("curriculo", "Currículo"), ("competencias", "Competências"), ("experiencia", "Experiência"), ("formacao", "Formação"), ("codigo", "Código"), ("contato", "Contato"))) + '<a href="historia.html">Minha história</a>'
+menu_i = "".join(f'<a href="#{a}">{b}</a>' for a, b in (("nvcups", "nvCUPS"), ("estudos", "Estudos"), ("dulce", "D.U.L.C.E."), ("curriculo", "Currículo"), ("experiencia", "Experiência"), ("formacao", "Formação"), ("sobre", "Sobre"), ("contato", "Contato"))) + '<a href="historia.html">Minha história</a>'
 
 
 def menu(atual):
