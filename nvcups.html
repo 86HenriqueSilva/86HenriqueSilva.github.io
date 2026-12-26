@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>nvCUPS</title>
 <meta name="description" content="Servidor de impressão com auditoria. Mexa no painel de demonstração: páginas, folhas, frente e verso e busca por código.">
+<link rel="canonical" href="https://86henriquesilva.github.io/nvcups.html">
 <meta property="og:title" content="nvCUPS, projeto de Henrique Silva">
 <meta property="og:description" content="Servidor de impressão com auditoria. Mexa no painel de demonstração: páginas, folhas, frente e verso e busca por código.">
 <meta property="og:url" content="https://86henriquesilva.github.io/nvcups.html">
@@ -14,11 +15,11 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=20261226g">
-<link rel="stylesheet" href="assets/projetos.css?v=20261226g">
+<link rel="stylesheet" href="assets/estilo.css?v=20261226h">
+<link rel="stylesheet" href="assets/projetos.css?v=20261226h">
 </head>
 <body class="proj">
-<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html">Aton</a><a href="nvcups.html" aria-current=page>nvCUPS</a><a href="laboratorio.html">Laboratório</a></nav>
+<nav class="menu" aria-label="Projetos"><b>Henrique Silva</b><a href="index.html">Início</a><a href="historia.html">Minha história</a><a href="dulce.html">D.U.L.C.E.</a><a href="aton.html">Aton</a><a href="nvcups.html" aria-current=page>nvCUPS</a><a href="laboratorio.html">Laboratório</a></nav>
 <main>
 <header class="band azulao"><div class="in cab"><h1>Quem imprimiu, onde, e quanto papel dava para poupar.</h1><p>Projeto interno que criei para a unidade hospitalar onde trabalho, com mais de 50 impressoras. O nvCUPS conta, audita e ajuda a gastar menos. Mexa no painel abaixo.</p></div></header>
 
@@ -26,11 +27,11 @@
   <div class="topo"><b>nvCUPS</b><span class="selo">Demonstração com dados fictícios</span><div class="grupo" id="periodo" role="group" aria-label="Período"><button data-d="7">7 dias</button><button data-d="30" aria-pressed="true">30 dias</button><button data-d="90">90 dias</button></div></div>
   <div class="kpis"><p><b id="k-paginas"></b>páginas</p><p><b id="k-folhas"></b>folhas de papel</p><p><b id="k-resmas"></b>resmas</p><p class="bom"><b id="k-poupadas"></b>folhas poupadas</p></div>
   <h2>Páginas por dia</h2><canvas id="g-dias" role="img" aria-label="Páginas impressas por dia"></canvas>
-  <div class="lado"><div><h2>Impressoras</h2><p class="dica">Ligue o frente e verso de cada uma e veja o papel cair.</p><div class="scroll"><table class="tab"><thead><tr><th>Setor</th><th>Andar</th><th>Páginas</th><th>Toner</th><th>Frente e verso</th></tr></thead><tbody id="t-imp"></tbody></table></div><button class="btn azul" id="todas">Ligar em todas</button></div>
+  <div class="lado"><div><h2>Impressoras</h2><p class="dica">Ligue o frente e verso de cada uma e veja o papel cair.</p><div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><thead><tr><th>Setor</th><th>Andar</th><th>Páginas</th><th>Toner</th><th>Frente e verso</th></tr></thead><tbody id="t-imp"></tbody></table></div><button class="btn azul" id="todas">Ligar em todas</button></div>
   <div><h2>Quando se imprime</h2><p class="dica">Quanto mais escuro, mais páginas. Serve para marcar manutenção fora do pico.</p><div id="calor" role="img" aria-label="Volume por hora e dia da semana, com picos às 9h e às 15h em dias úteis"></div></div></div>
   <h2>Auditoria</h2><p class="dica">Toda folha sai com um código. Encontrou um papel esquecido? Procure o código e descubra de onde saiu.</p>
   <div class="find"><input id="codigo" type="search" placeholder="Código, usuário ou setor" aria-label="Procurar impressão"><button class="btn azul" id="csv">Baixar CSV</button></div><p id="achou" aria-live="polite"></p>
-  <div class="scroll"><table class="tab"><thead><tr><th>Código</th><th>Quando</th><th>Usuário</th><th>Setor</th><th>Origem</th><th>Páginas</th></tr></thead><tbody id="t-reg"></tbody></table></div>
+  <div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><thead><tr><th>Código</th><th>Quando</th><th>Usuário</th><th>Setor</th><th>Origem</th><th>Páginas</th></tr></thead><tbody id="t-reg"></tbody></table></div>
 </div></section>
 
 <section class="band noite" id="desastre"><div class="in">
@@ -47,9 +48,9 @@
   <div><dt>Privacidade</dt><dd>Só a equipe autorizada entra, e os registros de impressão são apagados depois de 30 dias.</dd></div>
   <div><dt>Desastre</dt><dd>Em ensaio ao vivo, restaurei uma réplica em cerca de 16 minutos, desliguei o principal e a impressão continuou nela.</dd></div>
   <div><dt>Próximo passo</dt><dd>Transformar os números em um plano de redução de papel, com metas e campanha de conscientização.</dd></div>
-</dl><a class="btn" href="index.html#hospital">Ver as rotinas automáticas</a></div></section>
+</dl><a class="btn" href="historia.html#hospital">Ver as rotinas automáticas</a></div></section>
 <section class="band sol fim"><div class="in"><h2>Quer ver isso funcionando na sua equipe?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><p class="nota">Outros projetos</p><a class="btn escuro" href="dulce.html">D.U.L.C.E.</a><a class="btn escuro" href="aton.html">Aton</a><a class="btn escuro" href="laboratorio.html">Laboratório</a></div></section>
 </main>
-<script src="assets/nvcups.js?v=20261226g"></script>
+<script src="assets/nvcups.js?v=20261226h"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ export const AREAS: Record<string, string> = {
 
 /** Repositório: único ponto que sabe de onde vêm os dados. */
 export async function carregar<T>(nome: string): Promise<T> {
-  const r = await fetch(`dados/${nome}.json?v=20261226g`);
+  const r = await fetch(`dados/${nome}.json?v=20261226h`);
   if (!r.ok) throw new Error('Não foi possível carregar os dados');
   return r.json() as Promise<T>;
 }

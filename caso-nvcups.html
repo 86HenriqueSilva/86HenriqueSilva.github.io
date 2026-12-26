@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>nvCUPS, estudo de caso | Henrique Silva</title>
+<meta name="description" content="Como criei um servidor de impressão auditado, com réplica ensaiada e rotinas automáticas, para uma unidade hospitalar.">
+<link rel="canonical" href="https://86henriquesilva.github.io/caso-nvcups.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="nvCUPS, estudo de caso | Henrique Silva">
+<meta property="og:description" content="Como criei um servidor de impressão auditado, com réplica ensaiada e rotinas automáticas, para uma unidade hospitalar.">
+<meta property="og:url" content="https://86henriquesilva.github.io/caso-nvcups.html">
+<meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a2b30">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css?v=20261226h">
+<link rel="stylesheet" href="assets/b.css?v=20261226h">
+</head>
+<body class="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html" aria-current=page>nvCUPS</a></nav>
+<main id="conteudo">
+<header class="capa azulao"><div class="in"><p class="tipo">Estudo de caso de engenharia, em produção</p><h1>Como trocar um servidor que não pode parar?</h1><p class="lead">O nvCUPS é um projeto interno que criei para a unidade hospitalar onde trabalho. Ele imprime, registra e cuida de si mesmo em mais de 50 impressoras.</p></div></header>
+<div class="resumo sol"><div class="in"><p>Com a impressão separada da auditoria, uma réplica ensaiada e rotinas que avisam antes do usuário ligar.</p></div></div>
+<article class="texto">
+<h2>O ponto de partida</h2><p>O serviço anterior rodava em um sistema já sem suporte. Imprimia, mas ajudava pouco a responder perguntas simples: quem está gastando papel, qual impressora falha mais, de onde saiu esta folha esquecida.</p>
+<h2>O objetivo</h2><p>Trocar tudo sem interromper o hospital, e fazer cada impressão virar informação útil para a gestão, respeitando a privacidade.</p>
+<h2>A decisão mais importante</h2><p>A impressão e a auditoria seguem caminhos separados. Se o banco de dados cair, a folha sai do mesmo jeito e o registro entra depois.</p>
+<div class="arq" role="img" aria-label="Caminho da impressão: estações, CUPS e impressoras. Caminho da auditoria, que não bloqueia: registro, PostgreSQL e painel"><p>Imprimir, sem esperar</p><div class="rota"><b>Estações</b><b>CUPS</b><b>Impressoras</b></div><p>Registrar, em paralelo</p><div class="rota dois"><b>Registro</b><b>PostgreSQL</b><b>Painel</b></div></div>
+<div class="scroll" tabindex="0" role="group" aria-label="Tabela"><table class="tab"><caption>O que cada peça faz</caption><tbody><tr><th>CUPS em Ubuntu Server</th><td>Recebe e entrega as impressões com um padrão único de configuração</td></tr><tr><th>Python</th><td>Conta páginas, grava o registro e executa as rotinas</td></tr><tr><th>PostgreSQL</th><td>Guarda os registros, com prazo para apagar</td></tr><tr><th>FastAPI</th><td>Serve o painel, com entrada pela conta de rede da equipe</td></tr><tr><th>Docker</th><td>Separa teste e produção, e permite voltar de versão</td></tr></tbody></table></div>
+<h2>Automação e monitoramento</h2><p>São 20 rotinas próprias, da checagem das filas a cada minuto ao relatório mensal. Pela agenda, passam de 23 mil execuções por dia. Uma delas restaura uma cópia de segurança toda semana, porque cópia nunca testada é só esperança.</p><p><a href="historia.html#hospital">Ver o relógio das rotinas</a></p>
+<h2>O dia de desligar o principal</h2><p>Restaurei uma réplica em cerca de 16 minutos, desliguei o servidor principal e ela assumiu a impressão. Experimente:</p>
+<div class="simula"><canvas id="rede" role="img" aria-label="Folhas saem dos setores, passam pelo servidor e chegam à impressora"></canvas><div class="barra"><button class="btn" id="desligar">Desligar o principal</button><p id="aviso" aria-live="polite">Tudo normal.</p><p><b id="paginas">0</b> folhas impressas</p></div></div><p class="nota">Simulação acelerada. No teste real, a troca foi feita manualmente.</p>
+<h2>Os indicadores</h2><ul class="lista-ind"><li><b>Folhas, e não só páginas,</b> por impressora, setor e usuário.</li><li><b>Cobertura:</b> quanto do contador físico passou pelo servidor.</li><li><b>Falhas por equipamento,</b> para justificar manutenção ou troca.</li><li><b>Volume por hora,</b> para marcar parada fora do pico.</li></ul>
+<h2>Os resultados até aqui</h2><ol class="reco"><li><b>Troca feita,</b> com o serviço antigo desligado.</li><li><b>Recuperação ensaiada ao vivo</b> e documentada.</li><li><b>Toda folha tem um código,</b> que permite achar a origem de um papel esquecido.</li><li><b>Registros apagados em 30 dias,</b> para guardar só o necessário.</li></ol>
+<h2>O que ainda não posso afirmar</h2><p>Não divulgo percentual de economia de papel. A medição pelo novo sistema começou em dezembro de 2026, e o sistema antigo contava de outro jeito. Comparar os dois daria um número bonito e errado.</p>
+<h2>Os próximos passos</h2><p>Fechar um trimestre medido com a mesma régua, definir metas por setor e levar o plano de redução de papel à gestão.</p>
+<p class="codigo"><a href="nvcups.html">Mexer no painel de demonstração</a> <a href="caso-impressao.html">Ver o estudo de papel</a></p>
+</article>
+<section class="band sol fim" id="contato"><div class="in"><h2>Tem um número que ninguém explica?</h2><p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
+  <button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a></div></section>
+</main>
+<script src="assets/caso-nvcups.js?v=20261226h"></script>
+</body>
+</html>

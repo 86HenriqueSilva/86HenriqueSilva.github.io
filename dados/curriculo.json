@@ -211,6 +211,91 @@
    ]
   },
   {
+   "id": "analista-de-automacao",
+   "nome": "Analista de Automação",
+   "cargo": "Analista de Automação",
+   "frase": "Se alguém faz a mesma coisa todo dia, existe um script para escrever.",
+   "resumo": "Transformo rotina repetida em processo automático, registrado e testado. No hospital onde trabalho, minhas rotinas executam mais de 23 mil tarefas por dia na impressão.",
+   "focos": [
+    "auto",
+    "infra",
+    "dados"
+   ],
+   "areas": [
+    "Desenvolvimento de software",
+    "Cloud e DevOps",
+    "Linux, redes e infraestrutura"
+   ],
+   "forcas": [
+    [
+     "Automação em produção",
+     "20 rotinas próprias no servidor de impressão, da checagem de filas ao relatório mensal."
+    ],
+    [
+     "Feito para falhar bem",
+     "Uma coleta minha ficou três dias desligada e recuperou sozinha os 30 registros que faltavam."
+    ],
+    [
+     "Tudo registrado",
+     "Cada execução deixa histórico, para auditar e corrigir."
+    ]
+   ],
+   "projetos": [
+    "nvcups",
+    "audio",
+    "aton"
+   ],
+   "competencias": [
+    "Python, Selenium e FastAPI",
+    "PowerShell e shell script",
+    "systemd, Docker e Git",
+    "PostgreSQL e SQLite",
+    "Ubuntu Server e Windows Server"
+   ]
+  },
+  {
+   "id": "desenvolvedor-python",
+   "nome": "Desenvolvedor Python",
+   "cargo": "Desenvolvedor Python",
+   "frase": "Código que roda sozinho, com teste e documentação.",
+   "resumo": "Desenvolvo em Python da coleta ao painel: serviços, integração com banco, automação e análise. Tenho sistemas próprios em operação diária.",
+   "focos": [
+    "auto",
+    "dados",
+    "infra"
+   ],
+   "areas": [
+    "Desenvolvimento de software",
+    "Dados e IA"
+   ],
+   "forcas": [
+    [
+     "Sistemas em operação",
+     "Painel em FastAPI e PostgreSQL usado todos os dias em um hospital."
+    ],
+    [
+     "Teste automatizado",
+     "276 testes no projeto D.U.L.C.E."
+    ],
+    [
+     "Código para outros lerem",
+     "Padrões de projeto e documentação junto do código."
+    ]
+   ],
+   "projetos": [
+    "nvcups",
+    "dulce",
+    "finsight"
+   ],
+   "competencias": [
+    "Python, FastAPI e Pandas",
+    "SQL, PostgreSQL, SQLite e DuckDB",
+    "Docker, Linux e Git",
+    "Scikit-learn e TensorFlow",
+    "TypeScript, HTML e CSS"
+   ]
+  },
+  {
    "id": "assistente-de-dados",
    "nome": "Assistente de Dados",
    "cargo": "Assistente de Dados",
@@ -245,7 +330,7 @@
    "competencias": [
     "Python e Pandas",
     "SQL, SQLite e PostgreSQL",
-    "Power BI e planilhas",
+    "Planilhas e Power BI (em estudo)",
     "Limpeza, padronização e conferência de bases",
     "Noções de LGPD"
    ]
@@ -284,8 +369,8 @@
    ],
    "competencias": [
     "Python, Pandas, Scikit-learn e TensorFlow",
-    "SQL, PostgreSQL e SQLite",
-    "Power BI, Matplotlib e Seaborn",
+    "SQL, DuckDB, PostgreSQL e SQLite",
+    "Matplotlib, Seaborn e Power BI (em estudo)",
     "ETL, análise exploratória e indicadores",
     "Docker, Git e Linux"
    ]

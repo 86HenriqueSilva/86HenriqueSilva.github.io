@@ -3,11 +3,13 @@
  * Estratégia "rede primeiro": com internet, vale sempre a versão mais nova.
  * Sem internet, entra a cópia guardada.
  */
-const CAIXA = 'henrique-v4';
-const ESSENCIAL = ['./', 'index.html', 'dulce.html', 'aton.html', 'nvcups.html', 'laboratorio.html', 'icone.svg',
-  ...['app', 'dulce', 'aton', 'nvcups', 'laboratorio'].map(n => `assets/${n}.js`), 'assets/estilo.css', 'assets/projetos.css',
-  ...['anybody', 'schibsted', 'jetbrains'].map(n => `fontes/${n}.woff2`), ...['certificados', 'curriculo', 'churn', 'nvcups'].map(n => `dados/${n}.json`),
-  ...['henrique.jpg', 'dulce-grande.jpg', 'oci.jpg', 'google.png', 'hinfo-antes.jpg', 'hinfo-hoje.jpg'].map(n => `imagens/${n}`)];
+const CAIXA = 'henrique-v6';
+const ESSENCIAL = ['./', 'icone.svg',
+  ...['index', 'historia', 'caso-cancelamento', 'caso-impressao', 'caso-nvcups', 'dulce', 'aton', 'nvcups', 'laboratorio'].map(n => `${n}.html`),
+  ...['inicio', 'historia', 'cancelamento', 'impressao', 'caso-nvcups', 'dulce', 'aton', 'nvcups', 'laboratorio'].map(n => `assets/${n}.js`),
+  ...['estilo', 'b', 'projetos'].map(n => `assets/${n}.css`), ...['anybody', 'schibsted', 'jetbrains'].map(n => `fontes/${n}.woff2`),
+  ...['certificados', 'curriculo', 'estudos', 'churn', 'nvcups'].map(n => `dados/${n}.json`),
+  ...['henrique', 'dulce-grande', 'hinfo-antes', 'hinfo-hoje'].map(n => `imagens/${n}.jpg`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ESSENCIAL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(n => Promise.all(n.filter(k => k !== CAIXA).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

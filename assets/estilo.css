@@ -40,10 +40,7 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(-
 .scroll{overflow-x:auto}#relatorio table{border-collapse:collapse;width:100%;font:17px/1.4 "JetBrains Mono",ui-monospace,monospace}#relatorio th,#relatorio td{text-align:left;padding:15px 14px;border-top:2px solid var(--line);white-space:nowrap}#relatorio tbody td{transition:background .5s}#relatorio td:first-child{min-width:9.5em}#relatorio td:nth-child(2){min-width:7em}#relatorio td:nth-child(4){min-width:8em}#relatorio td:last-child{min-width:8em}#relatorio.pronto td:first-child,#relatorio.pronto td:last-child{background:var(--sun);color:#1f2024}
 
 
-#stack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}#stack li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-content:start;align-items:baseline}#stack b{font-size:20px}#stack em{font-style:normal;font-size:15px}#stack i{grid-column:1/-1;height:10px;background:linear-gradient(var(--blue) 0 0) 0/var(--v) 100% no-repeat,var(--tint)}#stack span{grid-column:1/-1;color:var(--soft);font-size:16px;line-height:1.45}
 .exp{list-style:none;margin:32px 0 0;padding:0}.exp li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:2px solid var(--line)}.exp p{color:var(--soft);max-width:70ch}
-.dip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:32px 0 44px;padding:0;list-style:none}.dip li{background:var(--sun);color:#1f2024;padding:20px}.dip b{font-size:clamp(28px,3.4vw,44px);display:block;margin-bottom:8px}
-.cert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-bottom:52px}.cert div{border-top:6px solid var(--sun);padding-top:14px}.cert a{display:inline-block;padding:10px 0;color:var(--sun);font-weight:700}
 .find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin:14px 0}.find input{height:52px;padding:0 16px;border:0;background:#fff;color:#1f2024}.all{list-style:none;margin:0 0 18px;padding:0}.all li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,200px) 74px;gap:4px 18px;padding:11px 0;border-top:1px solid #6f90ff;align-items:baseline}.all span{font-size:15px}.all li>:last-child{text-align:right;font-weight:700}
 .fim h2{font-size:clamp(38px,7vw,84px);margin-bottom:18px}.fim p{font-size:19px}.fim .btn{margin-top:22px}.fim .nota{font-size:15px;margin-top:40px}
 
@@ -56,7 +53,6 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(-
 .sol-aton{background:radial-gradient(circle at 50% 50%,#ffcb0c 0 27%,transparent 27.4%),repeating-conic-gradient(#ffcb0c 0 6deg,transparent 6deg 20deg) 50%/100%,#0b4dff;position:relative}.sol-aton::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 27%,#0b4dff 27.4% 32%,transparent 32.4% 47%,#0b4dff 47.4%)}
 .folhas{background:linear-gradient(#1f2024 0 0) 50% 34%/34% 3%,linear-gradient(#1f2024 0 0) 50% 42%/34% 3%,linear-gradient(#1f2024 0 0) 50% 50%/34% 3%,linear-gradient(#fff 0 0) 50% 38%/48% 52%,linear-gradient(#e5361f 0 0) 50% 78%/70% 20%,#ffcb0c;background-repeat:no-repeat}
 @media(max-width:760px){.vitrine{grid-template-columns:minmax(0,1fr)}.vitrine img,.vitrine i{aspect-ratio:16/10}}
-.cert .link{border:0;background:none;padding:10px 0;color:var(--sun);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 summary{cursor:pointer;padding:10px 0}code{font:14px/1.6 "JetBrains Mono",monospace;overflow-wrap:anywhere}
 /* Currículo por vaga */
 .vagas{display:flex;flex-wrap:wrap;gap:8px}.vagas button{border:0;background:var(--bg);min-height:50px;padding:0 20px;font-weight:700;font-size:18px}.vagas button[aria-pressed=true]{background:var(--blue);color:#fff}
@@ -96,7 +92,7 @@ summary{cursor:pointer;padding:10px 0}code{font:14px/1.6 "JetBrains Mono",monosp
 .trilha{display:grid;grid-template-columns:clamp(64px,17vw,230px) minmax(0,1fr);gap:clamp(16px,5vw,80px);position:relative}.trilha svg{width:100%;height:100%;display:block;overflow:visible;position:absolute;left:0;top:0;width:clamp(64px,17vw,230px)}#fases{grid-column:2;list-style:none;margin:0;padding:0}
 #fio,#fio-fundo{fill:none;stroke-linejoin:round;stroke-width:clamp(6px,1vw,11px)}#fio-fundo{stroke:var(--tint)}#fio{stroke:var(--sun)}
 .fase{padding-bottom:clamp(64px,8vw,116px);min-height:250px}.fase:last-child{padding-bottom:20px}.fase h3{font-size:clamp(20px,2.2vw,28px);margin-top:10px}.fase>p:not(.ano){max-width:58ch;margin-top:8px;color:var(--soft)}
-.ano{font-size:clamp(32px,6.4vw,92px);font-stretch:60%;color:light-dark(#9ba0ae,#6e727e);transition:font-stretch .7s cubic-bezier(.2,.9,.3,1),color .4s;white-space:nowrap}.acesa .ano{font-stretch:125%;color:var(--ink)}
+.ano{font-size:clamp(32px,6.4vw,92px);font-stretch:60%;color:light-dark(#6b7080,#9a9eaa);transition:font-stretch .7s cubic-bezier(.2,.9,.3,1),color .4s;white-space:nowrap}.acesa .ano{font-stretch:125%;color:var(--ink)}
 .fase .evolui,.fase .pontas{margin-inline:0;max-width:680px}.fase .evolui{margin-top:22px}.fase .pontas button{background:var(--tint);color:var(--ink)}.fase .pontas button[aria-pressed=true]{background:var(--sun);color:#1f2024}
 
 /* Rotinas do hospital */

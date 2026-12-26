@@ -9,7 +9,6 @@
     return e;
   }
   var numero = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-  var semAcento = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   var AREAS = {
     "Dados e IA": "#ffcb0c",
@@ -20,7 +19,7 @@
     "Energia solar": "#a4f277"
   };
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json?v=20261226g`);
+    const r = await fetch(`dados/${nome}.json?v=20261226h`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }
@@ -159,13 +158,8 @@
   // src/contato.ts
   var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
   var correio = () => PARTES.correio.join(String.fromCharCode(64));
-  var fone = () => `(${PARTES.fone[1]}) ${PARTES.fone[2]}-${PARTES.fone[3]}`;
   var assunto = "o seu trabalho";
   var titulo = "Contato pelo site";
-  var definirAssunto = (vaga) => {
-    assunto = `a vaga de ${vaga}`;
-    titulo = `Vaga de ${vaga}`;
-  };
   var mensagem = () => `Olá, Henrique! Vi o seu site e gostaria de conversar sobre ${assunto}.`;
   function iniciarContato() {
     document.addEventListener("click", async (e) => {
@@ -187,158 +181,6 @@
         }, 2200);
       }
     });
-  }
-
-  // src/curriculo.ts
-  var peso = (marcas, focos) => Math.max(0, ...marcas.map((m) => {
-    const i = focos.indexOf(m);
-    return i < 0 ? 0 : focos.length - i;
-  }));
-  function montarFolha(c, v) {
-    const bloco = (titulo2, ...filhos) => {
-      const s = el("section");
-      s.append(el("h4", titulo2), ...filhos);
-      return s;
-    };
-    const lista = (itens, classe = "") => {
-      const u = el("ul", null, classe);
-      itens.forEach((i) => u.append(el("li", i)));
-      return u;
-    };
-    const topo = el("header");
-    topo.append(el("h3", "Edson Henrique Ferreira da Silva"), el("p", v.cargo, "cargo"), el("p", "", "papel-contato"), el("p", v.resumo));
-    const forcas = el("dl");
-    v.forcas.forEach(([t, d]) => {
-      const x = el("div");
-      x.append(el("dt", t), el("dd", d));
-      forcas.append(x);
-    });
-    const exp = c.experiencias.map((e, i) => {
-      const d = el("div", null, "emprego"), h = el("p");
-      h.append(el("b", e.titulo), el("span", e.periodo));
-      const itens = e.itens.map(([t, m]) => ({ t, p: peso(m, v.focos) })).sort((a, b) => b.p - a.p).slice(0, i ? 2 : 3).filter((x, k) => !k || x.p);
-      d.append(h, lista(itens.map((x) => x.t)));
-      return d;
-    });
-    const proj = v.projetos.map((id) => {
-      const p = el("p");
-      p.append(el("b", c.projetos[id][0].replace(/\.$/, "") + ". "), c.projetos[id][1]);
-      return p;
-    });
-    return [topo, bloco("Por que me chamar", forcas), bloco("Experiência", ...exp), bloco("Projetos", ...proj), bloco("Competências", lista(v.competencias, "colunas")), bloco("Formação", lista(c.formacao)), bloco("Certificações", lista(c.certificacoes))];
-  }
-  var NS = "http://www.w3.org/2000/svg";
-  function svg(tag, a, texto) {
-    const e = document.createElementNS(NS, tag);
-    Object.entries(a).forEach(([k, x]) => e.setAttribute(k, String(x)));
-    if (texto) e.textContent = texto;
-    return e;
-  }
-  function rosca(n, total) {
-    const s = svg("svg", { viewBox: "0 0 220 220", role: "img", "aria-label": `${n} de ${total} formações` }), r = 84, volta = 2 * Math.PI * r, arco = svg("circle", { cx: 110, cy: 110, r, class: "arco", "stroke-dasharray": `${n / total * volta} ${volta}`, transform: "rotate(-90 110 110)" });
-    arco.style.setProperty("--volta", String(volta));
-    s.append(svg("circle", { cx: 110, cy: 110, r, class: "trilho" }), arco, svg("text", { x: 110, y: 118, class: "grande" }, String(n)), svg("text", { x: 110, y: 142, class: "meio" }, `de ${total}`));
-    return s;
-  }
-  function crescimento(anos) {
-    const de = 2007, ate = 2026, L2 = 320, A2 = 200, x = (a) => 8 + (a - de) / (ate - de) * (L2 - 16), acum = Array.from({ length: ate - de + 1 }, (_, i) => anos.filter((a) => a <= de + i).length), teto = Math.max(1, acum[acum.length - 1]), y = (v) => A2 - 28 - v / teto * (A2 - 62);
-    const s = svg("svg", { viewBox: `0 0 ${L2} ${A2}`, role: "img", "aria-label": `De ${acum[0]} formações em ${de} a ${teto} em ${ate}` }), pts = acum.map((v, i) => `${x(de + i)},${y(v)}`).join(" ");
-    s.append(svg("polygon", { points: `${x(de)},${A2 - 28} ${pts} ${x(ate)},${A2 - 28}`, class: "area" }), svg("polyline", { points: pts, class: "linha", pathLength: 1 }), svg("circle", { cx: x(ate), cy: y(teto), r: 6, class: "ponta" }), svg("text", { x: x(ate) - 2, y: y(teto) - 13, class: "fim" }, String(teto)), svg("text", { x: 8, y: A2 - 8 }, String(de)), svg("text", { x: L2 - 8, y: A2 - 8, class: "fim" }, String(ate)));
-    return s;
-  }
-  function linhaDoTempo(c, v) {
-    const L2 = 320, de = 2008, ate = 2027, x = (a) => (a - de) / (ate - de) * L2, s = svg("svg", { viewBox: `0 0 ${L2} 230`, role: "img", "aria-label": "Linha do tempo das experiências" });
-    [...c.experiencias].reverse().forEach((e, i) => {
-      const y = 6 + i * 33, w = Math.max(9, x(e.fim) - x(e.inicio)), forte = e.itens.some(([, m]) => m.includes(v.focos[0])), letras = e.curto.length * 8 + 12, dentro2 = w > letras, direita = !dentro2 && x(e.inicio) < letras;
-      const r = svg("rect", { x: x(e.inicio), y, width: w, height: 24, class: forte ? "forte" : "fraco" });
-      r.style.setProperty("--i", String(i));
-      s.append(r, svg("text", { x: dentro2 ? x(e.inicio) + 7 : direita ? x(e.fim) + 6 : x(e.inicio) - 6, y: y + 17, class: dentro2 ? "dentro" + (forte ? " claro" : "") : direita ? "dentro" : "fim" }, e.curto));
-    });
-    s.append(svg("text", { x: 0, y: 224 }, "2008"), svg("text", { x: L2, y: 224, class: "fim" }, "hoje"));
-    return s;
-  }
-  async function iniciarCurriculo(dados) {
-    const c = await carregar("curriculo"), folha = $("folha"), graficos = $("graficos");
-    let atual = c.vagas[c.vagas.length - 1], rodada = 0;
-    const quadro = (titulo3, g, nota) => {
-      const f = el("figure");
-      f.append(el("figcaption", titulo3), g, el("p", nota));
-      return f;
-    };
-    const botoes = c.vagas.map((v) => {
-      const b = el("button", v.nome);
-      b.onclick = () => {
-        definirAssunto(v.nome);
-        escolher(v);
-        if (innerWidth <= 900) $("mesa-curriculo").scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
-      };
-      $("vagas").append(b);
-      return b;
-    });
-    function escolher(v) {
-      atual = v;
-      const minha = ++rodada;
-      botoes.forEach((b, i) => b.setAttribute("aria-pressed", String(c.vagas[i] === v)));
-      $("frase").textContent = v.frase;
-      const partes = montarFolha(c, v);
-      partes.forEach((p, i) => p.style.setProperty("--i", String(i)));
-      folha.replaceChildren(...partes);
-      folha.scrollTop = 0;
-      const cargo = folha.querySelector(".cargo");
-      if (!calmo) {
-        let n = 0;
-        cargo.textContent = " ";
-        const id = setInterval(() => {
-          if (minha !== rodada) {
-            clearInterval(id);
-            return;
-          }
-          cargo.textContent = v.cargo.slice(0, ++n);
-          if (n >= v.cargo.length) clearInterval(id);
-        }, 32);
-      }
-      const meus = dados.filter((d) => v.areas.includes(d.area));
-      const fortes = c.experiencias.filter((e) => e.itens.some(([, m]) => m.includes(v.focos[0]))).length;
-      graficos.replaceChildren(quadro("Formações nas áreas desta vaga", rosca(meus.length, dados.length), v.areas.join(" · ")), quadro("Como esse estudo cresceu", crescimento(meus.map((d) => d.ano).filter(Boolean)), "Total acumulado de certificados, ano a ano."), quadro("Onde já vivi isso", linhaDoTempo(c, v), `Em azul, ${fortes} de ${c.experiencias.length} experiências com o foco principal da vaga.`));
-    }
-    const titulo2 = document.title;
-    addEventListener("beforeprint", () => {
-      folha.querySelector(".cargo").textContent = atual.cargo;
-      folha.querySelector(".papel-contato").textContent = `Olinda, PE | ${fone()} | ${correio()} | linkedin.com/in/henriquesilvatech | 86henriquesilva.github.io`;
-      document.title = `Curriculo Henrique Silva - ${atual.nome}`;
-    });
-    addEventListener("afterprint", () => {
-      folha.querySelector(".papel-contato").textContent = "";
-      document.title = titulo2;
-    });
-    $("pdf").onclick = () => print();
-    $("link").onclick = async () => {
-      const b = $("link"), u = `https://86henriquesilva.github.io/?vaga=${atual.id}#curriculo`;
-      try {
-        await navigator.clipboard.writeText(u);
-        b.textContent = "Link copiado";
-      } catch {
-        b.textContent = u;
-        return;
-      }
-      setTimeout(() => {
-        b.textContent = "Copiar link desta vaga";
-      }, 2200);
-    };
-    const pedida = c.vagas.find((v) => v.id === new URLSearchParams(location.search).get("vaga"));
-    if (pedida) {
-      atual = pedida;
-      definirAssunto(pedida.nome);
-    }
-    escolher(atual);
-    if (pedida) requestAnimationFrame(() => $("curriculo").scrollIntoView({ behavior: "auto" }));
-    const io = new IntersectionObserver((e) => {
-      if (e.some((x) => x.isIntersecting)) {
-        io.disconnect();
-        escolher(atual);
-      }
-    }, { threshold: 0.15 });
-    io.observe($("mesa-curriculo"));
   }
 
   // src/energia.ts
@@ -801,11 +643,11 @@
     dados: (u) => [0, 0.2, 0.1, 0.45, 0.3, 0.6, 0.5, 0.95][Math.min(7, Math.floor(u * 8))]
   };
   function iniciarTrajetoria() {
-    const area = $("fases"), caminho = $("fio"), sombra = $("fio-fundo"), svg2 = caminho.ownerSVGElement, fases = [...area.querySelectorAll(".fase")];
+    const area = $("fases"), caminho = $("fio"), sombra = $("fio-fundo"), svg = caminho.ownerSVGElement, fases = [...area.querySelectorAll(".fase")];
     let total = 0;
     const montar = () => {
-      const topo = area.getBoundingClientRect().top, alto = area.offsetHeight, larg = svg2.clientWidth, meio = larg / 2, amp = larg * 0.36;
-      svg2.setAttribute("viewBox", `0 0 ${larg} ${alto}`);
+      const topo = area.getBoundingClientRect().top, alto = area.offsetHeight, larg = svg.clientWidth, meio = larg / 2, amp = larg * 0.36;
+      svg.setAttribute("viewBox", `0 0 ${larg} ${alto}`);
       let d = `M${meio} 0`;
       fases.forEach((f) => {
         const r = f.getBoundingClientRect(), y0 = r.top - topo, faixa = Math.min(r.height * 0.72, 330), forma = FORMAS[f.dataset.onda];
@@ -986,24 +828,7 @@
     });
   }
 
-  // src/main.ts
-  var STACK = [
-    ["PowerShell", "Avisos sonoros do hospital e rotinas do Windows", null],
-    ["Python", "Previsão de cancelamento, D.U.L.C.E., painel do nvCUPS e automação de chamados", /python/],
-    ["Java e Kotlin", "Formação de 440 h e bootcamp de back-end com Spring", /java|kotlin|spring|junit/],
-    ["Cloud", "Certificação Oracle Cloud e formação em AWS", /aws|cloud|nuvem|amazon/],
-    ["Linux", "Servidores Ubuntu em casa e no trabalho", /linux/],
-    ["Aprendizado de máquina", "Previsão de cancelamento, FinSight AI e D.U.L.C.E.", /machine learning|deep|neurais|inteligencia artificial|svm|geneticos|\bia\b|\bai\b/],
-    ["Redes e segurança", "Firewall pfSense, VPN e backup cifrado", /rede|pfsense|protocolos|seguranca/],
-    ["Containers", "nvCUPS, com produção e testes separados", /docker|container/],
-    ["SQL", "PostgreSQL no D.U.L.C.E. e no nvCUPS, SQLite no Aton", /sql/],
-    ["Visão computacional", "Reconhecimento facial e OCR com OpenCV, TensorFlow e Keras", /visao computacional/],
-    ["Eletrônica", "Bancada, conserto de nobreaks e curso na Leiaut", /eletronica|eletrica|hardware/],
-    ["Power BI", "Limpeza, modelagem e dashboards em curso", /power bi|kpis/],
-    ["Git e GitHub", "Versão e deploy dos servidores", /\bgit/],
-    ["TypeScript, HTML e CSS", "Este site e 276 h de front-end", /front-end|aplicacao web/],
-    ["Virtualização", "Proxmox no laboratório próprio", null]
-  ];
+  // src/historia.ts
   function ligarAreas(palco) {
     const caixa = $("areas"), botoes = Object.entries(AREAS).map(([a, cor]) => {
       const b = el("button", null, "chip"), i = el("i");
@@ -1021,42 +846,6 @@
       return b;
     });
   }
-  function montarStack(dados) {
-    const linhas = STACK.map(([t, u, re]) => ({ t, u, n: re ? dados.filter((d) => re.test(semAcento(d.titulo))).length : 0 })), maior = Math.max(...linhas.map((l) => l.n));
-    linhas.forEach(({ t, u, n }) => {
-      const li = el("li"), b = el("i");
-      b.style.setProperty("--v", n / maior * 100 + "%");
-      li.append(el("b", t), el("em", n ? `${n} ${n > 1 ? "formações" : "formação"}` : "Na prática"), b, el("span", u));
-      $("stack").append(li);
-    });
-  }
-  function montarLista(dados) {
-    let limite = 10;
-    const busca = $("busca"), mais = $("mais");
-    const listar = () => {
-      const q = semAcento(busca.value).split(/\s+/).filter(Boolean);
-      const r = dados.filter((d) => {
-        const s = semAcento(`${d.titulo} ${d.instituicao} ${d.area} ${d.tipo} ${d.ano}`);
-        return q.every((p) => s.includes(p));
-      }).sort((a, b) => (b.horas ?? 0) - (a.horas ?? 0));
-      $("lista").replaceChildren(...r.slice(0, limite).map((d) => {
-        const li = el("li");
-        li.append(el("span", d.ano), el("b", d.titulo), el("span", d.instituicao), el("span", d.horas ? numero(d.horas) + " h" : "–"));
-        return li;
-      }));
-      $("conta").textContent = `${r.length} de ${dados.length} registros`;
-      mais.hidden = r.length <= limite;
-    };
-    busca.oninput = () => {
-      limite = 10;
-      listar();
-    };
-    mais.onclick = () => {
-      limite += 40;
-      listar();
-    };
-    listar();
-  }
   iniciarContato();
   iniciarNobreak();
   iniciarEnergia();
@@ -1068,16 +857,7 @@
   void document.fonts.ready.then(iniciarTrajetoria);
   Promise.all([carregar("certificados"), document.fonts?.ready]).then(([dados]) => {
     ligarAreas(new Palco($("palco"), dados));
-    montarStack(dados);
-    montarLista(dados);
-    return iniciarCurriculo(dados);
   }).catch((e) => {
     $("agora").textContent = e.message;
   });
-  $("verDio").onclick = () => {
-    const b = $("busca");
-    b.value = "dio";
-    b.dispatchEvent(new Event("input"));
-    b.scrollIntoView({ block: "center" });
-  };
 })();

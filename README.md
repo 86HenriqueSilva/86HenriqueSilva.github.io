@@ -1,60 +1,54 @@
-# Site de carreira de Henrique Silva
+# Portfólio de Henrique Silva
 
 **Acesse:** https://86henriquesilva.github.io
 
-Comecei consertando nobreak, e o site conta essa história: o visitante corta a energia da página e ela continua. Depois monta meu currículo para a vaga que quiser, acompanha a trajetória, vê as rotinas automáticas de um hospital e testa visão computacional no próprio navegador.
+Estudos de caso em dados, automação em ambiente hospitalar e um currículo que se monta para cada vaga.
 
-## O que tem por dentro
+## Páginas
 
-- **TypeScript** sem framework, com Canvas 2D, SVG, Web Audio e câmera
-- **Service worker**: depois da primeira visita, o site abre sem internet
-- **CSS** com fontes variáveis locais, tema claro e escuro e transição entre páginas
-- **Node** para verificar os tipos e montar (esbuild)
-- **Python** para treinar o modelo de cancelamento e gerar os dados de demonstração
-
-## Estrutura
-
-| Arquivo | Função |
+| Página | Conteúdo |
 | --- | --- |
-| `src/energia.ts` | Abertura com a rede elétrica e a bateria, e cópia local do site |
-| `src/trajetoria.ts` | Linha contínua que muda de forma em cada fase da carreira |
-| `src/rotinas.ts` | Relógio das rotinas automáticas do nvCUPS |
-| `src/avisos.ts` | Simulação do dia de avisos sonoros do hospital |
-| `src/visao.ts` | Sobel, LBP e histogramas, sem biblioteca |
-| `src/particulas.ts` | Formações em pontos. Cada cena define o destino de cada ponto |
-| `src/coleta.ts` | Simulação da coleta e da auditoria do D.U.L.C.E. |
-| `src/impressao.ts` | Simulação da recuperação de desastre do nvCUPS |
-| `src/retrato.ts` | Retrato que se forma em pontos |
-| `src/margem.ts` | Ponte de margem, com dados fictícios |
-| `src/marca.ts` | Evolução da marca H.info |
-| `src/churn.ts` | Simulador com o resultado real do modelo na base de teste |
-| `src/curriculo.ts` | Currículo montado conforme a vaga, com gráficos e PDF |
-| `src/contato.ts` | WhatsApp e e-mail com mensagem pronta |
-| `ferramentas/gerar_churn.py` | Treina o modelo e gera `dados/churn.json` |
-| `assets/app.js` | Arquivo montado. Não edite: altere `src/` e monte de novo |
+| `index.html` | Apresentação, estudos, currículo por vaga, competências, experiência e formação |
+| `caso-cancelamento.html` | Quem vai cancelar? Base pública, SQL, filtros e recomendação |
+| `caso-impressao.html` | Onde poupar papel? Dados simulados |
+| `caso-nvcups.html` | Estudo de engenharia do nvCUPS |
+| `historia.html` | Minha trajetória, em uma página interativa |
+| `dulce.html`, `aton.html`, `nvcups.html`, `laboratorio.html` | Projetos e demonstrações |
+
+## Organização
+
+| Pasta | O que tem |
+| --- | --- |
+| `analises/` | Consultas SQL dos estudos e o script que as executa (DuckDB) |
+| `src/` | Código em TypeScript, sem framework |
+| `ferramentas/` | Scripts em Python que geram páginas e dados |
+| `dados/` | JSON lido pelas páginas |
+| `assets/` | CSS e os arquivos montados. Para mudar um `.js`, altere `src/` |
+
+O SQL mostrado nas páginas é lido dos mesmos arquivos que geraram os números.
 
 ## Como montar
 
 ```bash
 npm install
-npm run montar
+npm run montar                                  # TypeScript para assets/
+python3 ferramentas/montar_paginas.py           # página principal e estudos
+
+pip install duckdb                              # só para refazer as análises
+python3 analises/gerar.py TelecomX_Data_Final_Ajustado.csv
 ```
 
-Para desenvolver com atualização automática, use `npm run desenvolver`.
+A base dos clientes está em [Challenge-Telecon-x_2-](https://github.com/86HenriqueSilva/Challenge-Telecon-x_2-).
 
-## Acessibilidade
+## Próximos passos
 
-Quem pede menos movimento no sistema vê o site sem animações, com o mesmo conteúdo.
+- Um segundo estudo com dados públicos de saúde
+- Um painel em Power BI
+- Fechar um trimestre de medição do nvCUPS
 
-## Páginas de projeto
+## Detalhes
 
-| Página | O que mostra |
-|---|---|
-| `dulce.html` | Sequência de processos do D.U.L.C.E. e teste de métodos contra o acaso |
-| `aton.html` | Recuperação do servidor de coleta depois de três dias desligado |
-| `laboratorio.html` | Modelo de cancelamento, ponte de margem e relatório anonimizado |
-| `nvcups.html` | Painel de demonstração do servidor de impressão, com dados fictícios |
-
-Os dados do painel são gerados por `python3 ferramentas/gerar_painel_nvcups.py`.
-
-Fontes: Anybody, Schibsted Grotesk e JetBrains Mono, sob a SIL Open Font License (`fontes/LICENCAS.txt`).
+- Funciona sem internet depois da primeira visita (service worker).
+- Tema claro e escuro, navegação por teclado e respeito a quem pede menos movimento.
+- Fontes sob a SIL Open Font License (`fontes/LICENCAS.txt`).
+- A versão anterior está guardada na marcação `versao-a`.
