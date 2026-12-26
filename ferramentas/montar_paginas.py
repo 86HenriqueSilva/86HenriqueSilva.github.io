@@ -6,7 +6,7 @@ Uso, na raiz do projeto: python3 ferramentas/montar_paginas.py
 from pathlib import Path
 import json
 
-SITE, V = "https://86henriquesilva.github.io", "20261226q"
+SITE, V = "https://86henriquesilva.github.io", "20261226r"
 TODAS = ["historia.html", "dulce.html", "aton.html", "nvcups.html", "laboratorio.html"]  # páginas mantidas à mão
 PAGINAS = [("index.html", "Início"), ("caso-cancelamento.html", "Clientes"), ("caso-impressao.html", "Hospital"), ("caso-nvcups.html", "nvCUPS"), ("caso-margem.html", "Lucro")]
 
@@ -61,7 +61,7 @@ COMPETENCIAS = [
 EXPERIENCIA = [
     ("2024 até hoje", "Técnico de informática", "Hospital Nossa Senhora das Graças (Hospital Alfa), FGH", "Criei o nvCUPS, automatizei os avisos sonoros e contribuí para a acreditação ONA Nível 1. Atendo o MV SOUL em 1º e 2º níveis."),
     ("2023", "Estágio em sistemas", "Gruner", "Automatizei em dupla o relatório de faturamento, com Python e Pandas."),
-    ("2017 a 2023", "Consultor por conta própria", "H.info", "Minha empresa, já encerrada. Servidores, redes e treinamento de equipes, com Windows, Linux, AWS e Docker."),
+    ("2017 a 2023", "Consultor por conta própria", "H.info", "Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte."),
     ("2013 a 2016", "Analista de TI", "Ponto Forte Construções, filial Recife", "Implantei o firewall pfSense e cuidei de servidores e ERP."),
     ("2010 a 2013", "Analista de sistemas", "Instituto de Olhos do Recife", "Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde."),
     ("2008 a 2010", "Técnico de bancada", "Tamar Informática", "Comecei pelo conserto de nobreaks."),
