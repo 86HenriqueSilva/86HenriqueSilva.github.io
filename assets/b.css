@@ -27,3 +27,5 @@
 @media(max-width:900px){.heroi .in,.provas,.duas,.outros{grid-template-columns:minmax(0,1fr)}.casos a{grid-template-columns:minmax(0,1fr)}.casos h3{grid-row:auto}.casos a>p:not(.resposta),.casos u{grid-column:1;grid-row:auto}}
 @media(max-width:640px){#filtros{grid-template-columns:minmax(0,1fr)}.barras-h li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.barras-h i{grid-column:1/-1;grid-row:2;height:18px}.medidas{gap:12px}.medidas dt{font-size:14px}.provas dl div{grid-template-columns:minmax(0,1fr)}.rota b{font-size:14px;padding:14px 2px}.tab{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.achado .traca{stroke-dasharray:none}}
+.heroi .btn.escuro{background:var(--ink);color:var(--bg)}
+.b .eu .btn.escuro{background:var(--ink);color:var(--bg)}

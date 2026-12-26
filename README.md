@@ -51,4 +51,4 @@ A base dos clientes está em [Challenge-Telecon-x_2-](https://github.com/86Henri
 - Funciona sem internet depois da primeira visita (service worker).
 - Tema claro e escuro, navegação por teclado e respeito a quem pede menos movimento.
 - Fontes sob a SIL Open Font License (`fontes/LICENCAS.txt`).
-- A versão anterior está guardada na marcação `versao-a`.
+- A versão anterior está no histórico, em [72d10d8](https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/72d10d8).
