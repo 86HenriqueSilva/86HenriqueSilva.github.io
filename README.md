@@ -1,6 +1,6 @@
 # Site de carreira de Henrique Silva
 
-Portfólio interativo: 190 formações viram pontos animados, e o visitante pode derrubar servidores simulados, testar um modelo de churn e consultar o currículo em SQL.
+Portfólio interativo: 190 formações viram pontos animados, e o visitante pode derrubar servidores simulados, testar um modelo de churn e montar o currículo para cada vaga.
 
 **Acesse:** https://86henriquesilva.github.io
 
@@ -9,7 +9,6 @@ Portfólio interativo: 190 formações viram pontos animados, e o visitante pode
 - **TypeScript** nas animações e simulações, com Canvas 2D e sem framework
 - **Node** para verificar os tipos e montar o site (esbuild)
 - **Python** para treinar o modelo de churn e gerar os dados do simulador
-- **SQLite** no navegador, com [sql.js](https://github.com/sql-js/sql.js) (licença em `assets/sql-js-LICENSE.txt`)
 - **CSS** com tema claro e escuro, e **JSON** como formato dos dados
 
 ## Estrutura
@@ -23,7 +22,8 @@ Portfólio interativo: 190 formações viram pontos animados, e o visitante pode
 | `src/margem.ts` | Ponte de margem, com dados fictícios |
 | `src/marca.ts` | Evolução da marca H.info |
 | `src/churn.ts` | Simulador com o resultado real do modelo na base de teste |
-| `src/consulta.ts` | Console SQL |
+| `src/curriculo.ts` | Currículo montado conforme a vaga, com gráficos e PDF |
+| `src/contato.ts` | WhatsApp e e-mail com mensagem pronta |
 | `ferramentas/gerar_churn.py` | Treina o modelo e gera `dados/churn.json` |
 | `assets/app.js` | Arquivo montado. Não edite: altere `src/` e monte de novo |
 

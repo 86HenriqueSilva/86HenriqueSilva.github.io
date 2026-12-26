@@ -4,6 +4,7 @@
  * Um único estado (período e frente e verso) alimenta todas as partes da tela.
  */
 import { $, ajustar, carregar, el, semAcento } from '../base';
+import { iniciarContato } from '../contato';
 
 interface Impressora { id: string; setor: string; andar: number; duplex: boolean; toner: number }
 interface Registro { codigo: string; quando: string; usuario: string; impressora: string; origem: string; paginas: number }
@@ -47,3 +48,4 @@ async function iniciar() {
   new ResizeObserver(() => { [g, l, h] = ajustar(c); grafico(); }).observe(c); matchMedia('(prefers-color-scheme:dark)').onchange = grafico; atualizar(); listar();
 }
 iniciar().catch(() => { $('achou').textContent = 'Não foi possível carregar os dados do painel. Recarregue a página.'; });
+iniciarContato();

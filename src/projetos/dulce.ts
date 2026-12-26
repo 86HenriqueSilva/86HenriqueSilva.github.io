@@ -1,5 +1,6 @@
 /** Página do D.U.L.C.E.: a sequência de processos e o teste de métodos contra o acaso. */
 import { $, ajustar, calmo, el } from '../base';
+import { iniciarContato } from '../contato';
 
 const ETAPAS: [string, string, string][] = [
   ['Aton', 'coleta', 'O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura.'],
@@ -44,3 +45,4 @@ function iniciarCorrida() {
   new ResizeObserver(() => { [g, l, h] = ajustar(c); desenhar(); }).observe(c); matchMedia('(prefers-color-scheme:dark)').onchange = desenhar;
 }
 iniciarCiclo(); iniciarCorrida();
+iniciarContato();

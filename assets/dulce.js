@@ -17,6 +17,34 @@
     return [g, l, a];
   }
 
+  // src/contato.ts
+  var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
+  var correio = () => PARTES.correio.join(String.fromCharCode(64));
+  var assunto = "o seu trabalho";
+  var titulo = "Contato pelo site";
+  var mensagem = () => `Olá, Henrique! Vi o seu site e gostaria de conversar sobre ${assunto}.`;
+  function iniciarContato() {
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-contato]");
+      if (!b) return;
+      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "copiar") {
+        const antes = b.textContent;
+        try {
+          await navigator.clipboard.writeText(correio());
+          b.textContent = "E-mail copiado";
+        } catch {
+          b.textContent = correio();
+          return;
+        }
+        setTimeout(() => {
+          b.textContent = antes;
+        }, 2200);
+      }
+    });
+  }
+
   // src/projetos/dulce.ts
   var ETAPAS = [
     ["Aton", "coleta", "O servidor de coleta confirma o resultado e grava no banco dele. O D.U.L.C.E. só tem permissão de leitura."],
@@ -167,4 +195,5 @@
   }
   iniciarCiclo();
   iniciarCorrida();
+  iniciarContato();
 })();

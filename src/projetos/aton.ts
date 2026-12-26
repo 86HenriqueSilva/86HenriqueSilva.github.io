@@ -1,5 +1,6 @@
 /** Página do Aton: a queda de dezembro de 2026, com as quantidades reais por dia. */
 import { $, calmo, el } from '../base';
+import { iniciarContato } from '../contato';
 
 /** Dia, sorteios esperados do Caminho da Sorte e quantos faltaram. */
 const DIAS: [string, number, number][] = [['Dom, 6', 4, 1], ['Seg, 7', 9, 9], ['Ter, 8', 9, 9], ['Qua, 9', 9, 9]];
@@ -17,3 +18,4 @@ function iniciarQueda() {
     const passo = () => { const f = fila.shift(); if (!f) { anotar('base completa, D.U.L.C.E. liberado', 'bom'); botao.disabled = false; botao.dataset.fim = '1'; botao.textContent = 'Ver de novo'; return; } f.i.className = 'volta'; placar(++v); if (f.fim) anotar(`${f.nome}: ${f.q} ${f.q > 1 ? 'recuperados' : 'recuperado'}`); setTimeout(passo, calmo ? 20 : 130); }; setTimeout(passo, calmo ? 0 : 700); };
 }
 iniciarQueda();
+iniciarContato();

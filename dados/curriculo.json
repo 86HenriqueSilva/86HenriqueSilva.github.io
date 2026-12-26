@@ -1,0 +1,70 @@
+{
+ "vagas": [
+  {"id":"tecnico-em-informatica","nome":"Técnico em Informática","cargo":"Técnico em Informática","frase":"Comecei na bancada, e ainda gosto de descobrir por que parou.",
+   "resumo":"Trabalho com tecnologia desde 2008, com formação técnica de 1.130 horas em hardware, eletrônica e redes. Hoje atendo um hospital, onde equipamento parado atrasa gente.",
+   "focos":["suporte","infra"],"areas":["Linux, redes e infraestrutura","Cloud e DevOps"],
+   "forcas":[["Base técnica de verdade","Técnico em Informática com 1.130 horas, além do dia a dia de bancada."],["Experiência em ambiente crítico","Dois períodos em instituições de saúde."],["Procuro a causa","Se o problema volta, investigo e registro a solução."]],
+   "projetos":["nvcups","lab"],"competencias":["Manutenção de computadores e impressoras","Windows e Linux","Redes, Active Directory e ativos de TI","CFTV, telefonia e suporte a ERP","Python e PowerShell para rotinas"]},
+  {"id":"suporte-tecnico","nome":"Suporte Técnico","cargo":"Suporte Técnico","frase":"Resolvo o chamado e depois vou atrás da causa.",
+   "resumo":"Atendo usuários em 1º e 2º níveis em um hospital, com sistemas, impressão, rede e equipamentos. Já passei por construção civil e atendi clientes por conta própria.",
+   "focos":["suporte","auto"],"areas":["Linux, redes e infraestrutura","Cloud e DevOps"],
+   "forcas":[["Dois níveis de atendimento","Suporte ao MV SOUL em 1º e 2º níveis, todos os dias."],["Visão do todo","Conheço o caminho do computador do usuário até o servidor."],["Menos repetição","Transformo tarefa repetida em rotina automática."]],
+   "projetos":["nvcups","chamados"],"competencias":["Atendimento em 1º e 2º níveis","MV SOUL, GLPI e ERP TOTVS","Windows, Linux e Active Directory","Redes e impressão","Python, Selenium e PowerShell"]},
+  {"id":"helpdesk","nome":"Helpdesk","cargo":"Analista de Helpdesk","frase":"Do outro lado do chamado tem uma pessoa tentando trabalhar.",
+   "resumo":"Atendo equipes de um hospital em 1º e 2º níveis. Também treinei equipes de clientes como consultor, e isso me ensinou a explicar sem complicar.",
+   "focos":["suporte","auto"],"areas":["Linux, redes e infraestrutura","Negócios e gestão"],
+   "forcas":[["Falo a língua do usuário","Treinei equipes de clientes durante minha consultoria."],["Conheço o balcão","Atendimento diário em 1º e 2º níveis no hospital."],["Chamado bem registrado","Uso o GLPI e automatizo ordens de serviço repetitivas."]],
+   "projetos":["chamados","nvcups"],"competencias":["Atendimento e registro de chamados","GLPI e MV SOUL","Windows, Linux e Active Directory","Treinamento de usuários","Redes, impressão e acesso remoto"]},
+  {"id":"analista-de-suporte","nome":"Analista de Suporte","cargo":"Analista de Suporte","frase":"Quando o chamado se repete, eu automatizo.",
+   "resumo":"Uno atendimento de 1º e 2º níveis, servidores e programação. No hospital onde trabalho, uso Python e PowerShell para tirar tarefas repetitivas da equipe.",
+   "focos":["suporte","auto","infra"],"areas":["Linux, redes e infraestrutura","Cloud e DevOps","Desenvolvimento de software"],
+   "forcas":[["Automação na rotina","Ordens de serviço com Python e avisos sonoros com PowerShell."],["Servidor e usuário","Atendo a ponta e mantenho o que está por trás."],["Sistema de saúde","MV SOUL, faturamento, TISS e TUSS."]],
+   "projetos":["nvcups","chamados","aton"],"competencias":["Suporte em 1º e 2º níveis","Python, Selenium e PowerShell","Ubuntu Server, Windows Server e Active Directory","MV SOUL, GLPI e ERP TOTVS","SQL, Docker e Git"]},
+  {"id":"analista-de-ti","nome":"Analista de TI","cargo":"Analista de TI","frase":"Eu testo a queda antes que ela aconteça.",
+   "resumo":"Construo e mantenho servidores Linux, cuido de redes, cópias de segurança e recuperação. Fui analista em saúde e construção civil e sou certificado em Oracle Cloud.",
+   "focos":["infra","auto"],"areas":["Linux, redes e infraestrutura","Cloud e DevOps"],
+   "forcas":[["Recuperação provada","Réplica do servidor de impressão restaurada em cerca de 16 minutos."],["Segurança com software livre","Firewall pfSense reconhecido pela empresa em carta."],["Nuvem certificada","Oracle Cloud Infrastructure 2025 Foundations Associate."]],
+   "projetos":["nvcups","aton","lab"],"competencias":["Ubuntu Server, Windows Server e Active Directory","Docker, Proxmox e systemd","pfSense, VPN, SSH e backup","Oracle Cloud e AWS","Python, PowerShell e Git"]},
+  {"id":"assistente-de-dados","nome":"Assistente de Dados","cargo":"Assistente de Dados","frase":"Dado limpo primeiro. Gráfico bonito depois.",
+   "resumo":"Estou migrando do suporte para dados, com certificado profissional do Google e projetos próprios. Trato bases, automatizo relatórios e confiro se a conta fecha.",
+   "focos":["dados","auto"],"areas":["Dados e IA"],
+   "forcas":[["Cuido da base","Minha coleta de loterias tem auditoria diária e corrige as próprias lacunas."],["Relatório automático","Padronizei em dupla o faturamento de um grupo de neurocirurgia."],["Já estive na operação","Sei como o dado nasce, porque trabalhei onde ele é digitado."]],
+   "projetos":["churn","aton","faturamento"],"competencias":["Python e Pandas","SQL, SQLite e PostgreSQL","Power BI e planilhas","Limpeza, padronização e conferência de bases","Noções de LGPD"]},
+  {"id":"analista-de-dados","nome":"Analista de Dados","cargo":"Analista de Dados","frase":"Do dado bruto à decisão, com a conta conferida.",
+   "resumo":"Construo a solução de ponta a ponta: coleta, banco, tratamento, análise e modelo. Trago a vivência de quem passou por saúde, construção civil e consultoria.",
+   "focos":["dados","auto"],"areas":["Dados e IA"],
+   "forcas":[["Modelo que prioriza","No grupo de maior risco, cerca de 7 em cada 10 clientes de fato cancelaram."],["Ponta a ponta","Coleto, guardo, analiso e coloco em operação."],["Honestidade com o número","Comparo cada método com o acaso antes de confiar nele."]],
+   "projetos":["churn","dulce","desafio"],"competencias":["Python, Pandas e Scikit-learn","SQL, PostgreSQL e SQLite","Power BI, Matplotlib e Seaborn","ETL, análise exploratória e indicadores","Docker, Git e Linux"]}
+ ],
+ "experiencias": [
+  {"inicio":2024.83,"fim":2027,"periodo":"nov/2024 até hoje","curto":"Hospital","titulo":"Técnico de Informática, hospital em Pernambuco","itens":[
+   ["Atendo o MV SOUL em 1º e 2º níveis e dou suporte a usuários, impressão e equipamentos.",["suporte"]],
+   ["Automatizo rotinas com Python e PowerShell, como ordens de serviço no GLPI e avisos sonoros.",["auto","suporte"]],
+   ["Reconstruí o servidor de impressão, com painel de contagem por impressora, setor e usuário.",["infra","dados"]],
+   ["Apoio servidores, redes e Active Directory, e executei um teste de recuperação ao vivo.",["infra"]]]},
+  {"inicio":2023.67,"fim":2024,"periodo":"set/2023 a dez/2023","curto":"Gruner","titulo":"Estágio em Análise e Desenvolvimento de Sistemas, Gruner","itens":[
+   ["Automatizei em dupla, com Python e Pandas, o relatório de faturamento, padronizando itens e regras de cobrança.",["dados","auto"]],
+   ["Levantei requisitos e testei software.",["suporte","infra"]]]},
+  {"inicio":2017,"fim":2023.67,"periodo":"jan/2017 a ago/2023","curto":"H. Info","titulo":"Consultor de Tecnologia autônomo, H. Info","itens":[
+   ["Administrei servidores e redes de clientes em Windows e Linux, com uso de AWS e Docker.",["infra"]],
+   ["Treinei equipes e atendi clientes diretamente.",["suporte"]]]},
+  {"inicio":2013.83,"fim":2017,"periodo":"nov/2013 a dez/2016","curto":"Ponto Forte","titulo":"Analista de TI, Ponto Forte Construções, filial Recife","itens":[
+   ["Implantei o firewall pfSense, com VPN e balanceamento de carga, reconhecido pela empresa em carta.",["infra"]],
+   ["Cuidei de servidores, ativos de TI, CFTV, telefonia e suporte a ERP (TOTVS).",["suporte"]]]},
+  {"inicio":2010.08,"fim":2013.83,"periodo":"fev/2010 a out/2013","curto":"IOR","titulo":"Analista de Sistemas, Instituto de Olhos do Recife","itens":[
+   ["Validei guias médicas e cobranças em XML (TISS e TUSS) e mantive tabelas e dados dos sistemas de saúde.",["dados"]],
+   ["Cuidei da rede e dos sistemas de saúde usados no atendimento.",["suporte","infra"]]]}
+ ],
+ "projetos": {
+  "churn":["Previsão de cancelamento, Telecom X","Modelo em Python que ordena clientes por risco, feito no programa Oracle Next Education com a Alura."],
+  "dulce":["D.U.L.C.E.","Plataforma de estatística de loterias com PostgreSQL, Docker, testes automatizados e palpites auditados."],
+  "aton":["Aton","Coletor em Ubuntu Server e SQLite. Ficou três dias desligado e recuperou sozinho os 30 sorteios que faltavam."],
+  "nvcups":["nvCUPS","Servidor de impressão com auditoria para mais de 50 impressoras, em Python, Docker e PostgreSQL."],
+  "desafio":["Desafio técnico de análise de dados","Diagnóstico de negócio da base bruta ao painel, com DuckDB, modelo de risco e cenários. Material confidencial."],
+  "faturamento":["Relatório de faturamento","Tratamento automático com Python e Pandas, com pacientes anonimizados na versão de demonstração."],
+  "chamados":["Automação de chamados","Robô em Python e Selenium que preenche ordens de serviço repetitivas, em testes com a equipe."],
+  "lab":["Laboratório próprio","Virtualização com Proxmox, VPN e backup cifrado para testar mudanças antes da produção."]
+ },
+ "formacao":["Ciência da Computação, Wyden, em andamento","Tecnólogo em Análise e Desenvolvimento de Sistemas, Uninassau, 2025","Técnico em Desenvolvimento de Sistemas, FAT, 2026","Técnico em Marketing, FAT, 2025","Técnico em Informática, ECPIE, 2009"],
+ "certificacoes":["Oracle Cloud Infrastructure 2025 Certified Foundations Associate, 2026","Google Data Analytics Professional Certificate, 2024","Google AI Essentials, 2025"]
+}

@@ -5,7 +5,8 @@
 import { $, AREAS, BaseChurn, Formacao, carregar, el, numero, semAcento } from './base';
 import { iniciarChurn } from './churn';
 import { iniciarColeta } from './coleta';
-import { iniciarConsulta } from './consulta';
+import { iniciarContato } from './contato';
+import { iniciarCurriculo } from './curriculo';
 import { iniciarImpressao } from './impressao';
 import { Palco } from './particulas';
 import { iniciarMargem } from './margem';
@@ -22,7 +23,7 @@ const STACK: [string, string, RegExp | null][] = [
   ['Aprendizado de máquina', 'Churn com Scikit-learn e estudos com Keras', /machine learning|deep|neurais|inteligencia artificial|svm|geneticos|\bia\b|\bai\b/],
   ['Redes e segurança', 'Firewall pfSense, VPN e backup cifrado', /rede|pfsense|protocolos|seguranca/],
   ['Containers', 'nvCUPS, com produção e testes separados', /docker|container/],
-  ['SQL e SQLite', 'Banco do D.U.L.C.E. e o console desta página', /sql/],
+  ['SQL', 'PostgreSQL no D.U.L.C.E. e no nvCUPS, SQLite no Aton', /sql/],
   ['Power BI', 'Limpeza, modelagem e dashboards em curso', /power bi|kpis/],
   ['Git e GitHub', 'Versão e deploy dos servidores', /\bgit/],
   ['TypeScript, HTML e CSS', 'Este site e 276 h de front-end', /front-end|aplicacao web/],
@@ -49,10 +50,10 @@ function montarLista(dados: Formacao[]) {
   busca.oninput = () => { limite = 10; listar(); }; mais.onclick = () => { limite += 40; listar(); }; listar();
 }
 
-iniciarRetrato(); iniciarColeta(); iniciarImpressao(); iniciarMargem(); iniciarMarca(); iniciarRelatorio();
+iniciarContato(); iniciarRetrato(); iniciarColeta(); iniciarImpressao(); iniciarMargem(); iniciarMarca(); iniciarRelatorio();
 carregar<BaseChurn>('churn').then(iniciarChurn).catch(e => { $('contatos').textContent = (e as Error).message; });
 Promise.all([carregar<Formacao[]>('certificados'), document.fonts?.ready]).then(([dados]) => {
-  ligarRoteiro(new Palco($<HTMLCanvasElement>('palco'), dados)); montarStack(dados); montarLista(dados); iniciarConsulta(dados);
+  ligarRoteiro(new Palco($<HTMLCanvasElement>('palco'), dados)); montarStack(dados); montarLista(dados); return iniciarCurriculo(dados);
 }).catch(e => { $('agora').textContent = (e as Error).message; });
 
 // Atalho do cartão da DIO: filtra o acervo e leva até ele.

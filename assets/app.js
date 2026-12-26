@@ -182,135 +182,189 @@
     });
   }
 
-  // src/consulta.ts
-  var PROJETOS = [
-    ["Previsão de churn, Telecom X", "Descobrir quais clientes vão cancelar", "Python, Pandas, Scikit-learn, SMOTE", "Concluído, código no GitHub"],
-    ["Desafio técnico de análise de dados", "Diagnóstico de negócio, da base bruta ao painel", "Python, DuckDB, Scikit-learn, Plotly", "Concluído, material confidencial"],
-    ["D.U.L.C.E.", "Estatística de loterias com palpites auditados", "Python, PostgreSQL, Docker, LightGBM, TensorFlow, PyTorch", "Em operação, site em breve"],
-    ["Aton", "Resultados de loteria dispersos e com lacunas", "Python, SQLite, systemd, Ubuntu Server", "Em operação"],
-    ["nvCUPS", "Impressão sem controle em ambiente hospitalar", "Ubuntu Server, CUPS, Docker, Python, FastAPI, PostgreSQL", "Em produção"],
-    ["Relatório de faturamento, Gruner", "Itens sem padrão e regras de cobrança manuais", "Python, Pandas", "Entregue no estágio"],
-    ["Automação de chamados", "Ordens de serviço repetitivas", "Python, Selenium", "Em testes com a equipe"],
-    ["Avisos sonoros do hospital", "Avisos em horários fixos e aleatórios, com registro", "PowerShell", "Concluído"],
-    ["Laboratório de servidores", "Testar antes de levar para a produção", "Proxmox, Linux, VPN, SSH", "Em operação"]
-  ];
-  var EXPERIENCIAS = [
-    ["2010 a 2013", "Instituto de Olhos do Recife (IOR)", "Analista de sistemas", "Sistemas de saúde, guias e cobranças em XML (TISS, TUSS)"],
-    ["2013 a 2016", "Ponto Forte Construções, Recife", "Analista de TI", "Servidores, ERP e firewall pfSense, reconhecido em carta"],
-    ["2017 a 2023", "H. Info (autônomo)", "Consultor de tecnologia", "Servidores, redes, AWS e Docker"],
-    ["2023", "Gruner", "Estágio em sistemas", "Relatórios de faturamento automatizados com Python e Pandas"],
-    ["2024 até hoje", "Hospital em Pernambuco", "Técnico de informática", "Suporte, servidores e automação"]
-  ];
-  var PERGUNTAS = [
-    ["Como a área de dados cresceu ano a ano?", "SELECT ano, COUNT(*) AS formacoes\nFROM formacoes\nWHERE area = 'Dados e IA'\nGROUP BY ano ORDER BY ano;"],
-    ["Onde estão suas maiores cargas horárias?", "SELECT titulo, ano, horas\nFROM formacoes\nWHERE horas >= 60\nORDER BY horas DESC;"],
-    ["Quais projetos você construiu?", "SELECT nome, problema, tecnologias\nFROM projetos;"],
-    ["Quais são suas certificações?", "SELECT titulo, instituicao, ano\nFROM formacoes\nWHERE tipo = 'Certificação'\nORDER BY data DESC;"],
-    ["Por onde você já passou?", "SELECT periodo, onde, papel, entrega\nFROM experiencias;"]
-  ];
-  var Banco = {
-    pronto: null,
-    abrir(dados) {
-      return this.pronto ??= new Promise((ok, erro) => {
-        const s = el("script");
-        s.src = "assets/sql-asm.js";
-        s.onload = () => ok();
-        s.onerror = () => erro(new Error("Não foi possível carregar o SQLite"));
-        document.head.append(s);
-      }).then(() => initSqlJs()).then((SQL) => {
-        const db = new SQL.Database();
-        db.run("CREATE TABLE formacoes(titulo TEXT,instituicao TEXT,area TEXT,tipo TEXT,data TEXT,ano INTEGER,horas REAL);CREATE TABLE projetos(nome TEXT,problema TEXT,tecnologias TEXT,situacao TEXT);CREATE TABLE experiencias(periodo TEXT,onde TEXT,papel TEXT,entrega TEXT);");
-        dados.forEach((d) => db.run("INSERT INTO formacoes VALUES(?,?,?,?,?,?,?)", [d.titulo, d.instituicao, d.area, d.tipo, d.data, d.ano, d.horas]));
-        PROJETOS.forEach((p) => db.run("INSERT INTO projetos VALUES(?,?,?,?)", p));
-        EXPERIENCIAS.forEach((e) => db.run("INSERT INTO experiencias VALUES(?,?,?,?)", e));
-        db.run("PRAGMA query_only=1");
-        return db;
-      });
-    },
-    async consultar(sql, dados) {
-      const r = (await this.abrir(dados)).exec(sql);
-      return r[r.length - 1];
-    }
+  // src/contato.ts
+  var PARTES = { fone: ["55", "81", "99953", "1516"], correio: ["edson.henriquetech", "outlook.com.br"] };
+  var correio = () => PARTES.correio.join(String.fromCharCode(64));
+  var fone = () => `(${PARTES.fone[1]}) ${PARTES.fone[2]}-${PARTES.fone[3]}`;
+  var assunto = "o seu trabalho";
+  var titulo = "Contato pelo site";
+  var definirAssunto = (vaga) => {
+    assunto = `a vaga de ${vaga}`;
+    titulo = `Vaga de ${vaga}`;
   };
-  function iniciarConsulta(dados) {
-    const campo = $("consulta"), saida = $("saida"), msg = $("msg");
-    let digitando = 0;
-    const executar = async () => {
-      msg.className = "msg";
-      msg.textContent = "Consultando...";
-      try {
-        const t = performance.now(), r = await Banco.consultar(campo.value, dados);
-        if (!r) {
-          saida.replaceChildren();
-          msg.textContent = "Nenhuma linha encontrada.";
+  var mensagem = () => `Olá, Henrique! Vi o seu site e gostaria de conversar sobre ${assunto}.`;
+  function iniciarContato() {
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-contato]");
+      if (!b) return;
+      if (b.dataset.contato === "whatsapp") window.open(`https://wa.me/${PARTES.fone.join("")}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+      if (b.dataset.contato === "email") location.href = `mailto:${correio()}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(mensagem())}`;
+      if (b.dataset.contato === "copiar") {
+        const antes = b.textContent;
+        try {
+          await navigator.clipboard.writeText(correio());
+          b.textContent = "E-mail copiado";
+        } catch {
+          b.textContent = correio();
           return;
         }
-        const tab = el("table"), cab = tab.createTHead().insertRow(), corpo = tab.createTBody(), num = r.columns.map((c, j) => c !== "ano" && r.values.some((v) => typeof v[j] === "number"));
-        const maior = r.columns.map((_, j) => Math.max(1, ...r.values.map((v) => typeof v[j] === "number" ? v[j] : 0)));
-        r.columns.forEach((c, j) => cab.append(el("th", c, num[j] ? "num" : "")));
-        r.values.slice(0, 200).forEach((v, i) => {
-          const tr = corpo.insertRow();
-          tr.style.setProperty("--i", String(Math.min(i, 14)));
-          v.forEach((c, j) => {
-            const td = tr.appendChild(el("td", num[j] ? null : c ?? "–", num[j] ? "num" : ""));
-            if (num[j]) {
-              const b = td.appendChild(el("i"));
-              b.style.setProperty("--v", (c ?? 0) / maior[j] * 100 + "%");
-              td.append(el("b", c == null ? "–" : numero(c)));
-            }
-          });
-        });
-        saida.replaceChildren(tab);
-        saida.scrollTop = 0;
-        msg.textContent = `${r.values.length} ${r.values.length === 1 ? "linha" : "linhas"} em ${numero(performance.now() - t)} ms`;
-      } catch (e) {
-        msg.className = "msg bad";
-        msg.textContent = "Erro: " + e.message;
+        setTimeout(() => {
+          b.textContent = antes;
+        }, 2200);
       }
+    });
+  }
+
+  // src/curriculo.ts
+  var peso = (marcas, focos) => Math.max(0, ...marcas.map((m) => {
+    const i = focos.indexOf(m);
+    return i < 0 ? 0 : focos.length - i;
+  }));
+  function montarFolha(c, v) {
+    const bloco = (titulo2, ...filhos) => {
+      const s = el("section");
+      s.append(el("h4", titulo2), ...filhos);
+      return s;
     };
-    const usar = (i) => {
-      const sql = PERGUNTAS[i][1];
-      clearInterval(digitando);
-      document.querySelectorAll(".ask").forEach((b, j) => b.classList.toggle("on", j === i));
-      if (calmo) {
-        campo.value = sql;
-        void executar();
+    const lista = (itens, classe = "") => {
+      const u = el("ul", null, classe);
+      itens.forEach((i) => u.append(el("li", i)));
+      return u;
+    };
+    const topo = el("header");
+    topo.append(el("h3", "Edson Henrique Ferreira da Silva"), el("p", v.cargo, "cargo"), el("p", "", "papel-contato"), el("p", v.resumo));
+    const forcas = el("dl");
+    v.forcas.forEach(([t, d]) => {
+      const x = el("div");
+      x.append(el("dt", t), el("dd", d));
+      forcas.append(x);
+    });
+    const exp = c.experiencias.map((e, i) => {
+      const d = el("div", null, "emprego"), h = el("p");
+      h.append(el("b", e.titulo), el("span", e.periodo));
+      const itens = e.itens.map(([t, m]) => ({ t, p: peso(m, v.focos) })).sort((a, b) => b.p - a.p).slice(0, i ? 2 : 3).filter((x, k) => !k || x.p);
+      d.append(h, lista(itens.map((x) => x.t)));
+      return d;
+    });
+    const proj = v.projetos.map((id) => {
+      const p = el("p");
+      p.append(el("b", c.projetos[id][0].replace(/\.$/, "") + ". "), c.projetos[id][1]);
+      return p;
+    });
+    return [topo, bloco("Por que me chamar", forcas), bloco("Experiência", ...exp), bloco("Projetos", ...proj), bloco("Competências", lista(v.competencias, "colunas")), bloco("Formação", lista(c.formacao)), bloco("Certificações", lista(c.certificacoes))];
+  }
+  var NS = "http://www.w3.org/2000/svg";
+  function svg(tag, a, texto) {
+    const e = document.createElementNS(NS, tag);
+    Object.entries(a).forEach(([k, x]) => e.setAttribute(k, String(x)));
+    if (texto) e.textContent = texto;
+    return e;
+  }
+  function rosca(n, total) {
+    const s = svg("svg", { viewBox: "0 0 220 220", role: "img", "aria-label": `${n} de ${total} formações` }), r = 84, volta = 2 * Math.PI * r, arco = svg("circle", { cx: 110, cy: 110, r, class: "arco", "stroke-dasharray": `${n / total * volta} ${volta}`, transform: "rotate(-90 110 110)" });
+    arco.style.setProperty("--volta", String(volta));
+    s.append(svg("circle", { cx: 110, cy: 110, r, class: "trilho" }), arco, svg("text", { x: 110, y: 118, class: "grande" }, String(n)), svg("text", { x: 110, y: 142, class: "meio" }, `de ${total}`));
+    return s;
+  }
+  function crescimento(anos) {
+    const de = 2007, ate = 2026, L = 320, A = 200, x = (a) => 8 + (a - de) / (ate - de) * (L - 16), acum = Array.from({ length: ate - de + 1 }, (_, i) => anos.filter((a) => a <= de + i).length), teto = Math.max(1, acum[acum.length - 1]), y = (v) => A - 28 - v / teto * (A - 62);
+    const s = svg("svg", { viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": `De ${acum[0]} formações em ${de} a ${teto} em ${ate}` }), pts = acum.map((v, i) => `${x(de + i)},${y(v)}`).join(" ");
+    s.append(svg("polygon", { points: `${x(de)},${A - 28} ${pts} ${x(ate)},${A - 28}`, class: "area" }), svg("polyline", { points: pts, class: "linha", pathLength: 1 }), svg("circle", { cx: x(ate), cy: y(teto), r: 6, class: "ponta" }), svg("text", { x: x(ate) - 2, y: y(teto) - 13, class: "fim" }, String(teto)), svg("text", { x: 8, y: A - 8 }, String(de)), svg("text", { x: L - 8, y: A - 8, class: "fim" }, String(ate)));
+    return s;
+  }
+  function linhaDoTempo(c, v) {
+    const L = 320, de = 2010, ate = 2027, x = (a) => (a - de) / (ate - de) * L, s = svg("svg", { viewBox: `0 0 ${L} 200`, role: "img", "aria-label": "Linha do tempo das experiências" });
+    [...c.experiencias].reverse().forEach((e, i) => {
+      const y = 6 + i * 33, w = Math.max(9, x(e.fim) - x(e.inicio)), forte = e.itens.some(([, m]) => m.includes(v.focos[0])), letras = e.curto.length * 8 + 12, dentro = w > letras, direita = !dentro && x(e.inicio) < letras;
+      const r = svg("rect", { x: x(e.inicio), y, width: w, height: 24, class: forte ? "forte" : "fraco" });
+      r.style.setProperty("--i", String(i));
+      s.append(r, svg("text", { x: dentro ? x(e.inicio) + 7 : direita ? x(e.fim) + 6 : x(e.inicio) - 6, y: y + 17, class: dentro ? "dentro" + (forte ? " claro" : "") : direita ? "dentro" : "fim" }, e.curto));
+    });
+    s.append(svg("text", { x: 0, y: 194 }, "2010"), svg("text", { x: L, y: 194, class: "fim" }, "hoje"));
+    return s;
+  }
+  async function iniciarCurriculo(dados) {
+    const c = await carregar("curriculo"), folha = $("folha"), graficos = $("graficos");
+    let atual = c.vagas[c.vagas.length - 1], rodada = 0;
+    const quadro = (titulo3, g, nota) => {
+      const f = el("figure");
+      f.append(el("figcaption", titulo3), g, el("p", nota));
+      return f;
+    };
+    const botoes = c.vagas.map((v) => {
+      const b = el("button", v.nome);
+      b.onclick = () => {
+        definirAssunto(v.nome);
+        escolher(v);
+        if (innerWidth <= 900) $("mesa-curriculo").scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
+      };
+      $("vagas").append(b);
+      return b;
+    });
+    function escolher(v) {
+      atual = v;
+      const minha = ++rodada;
+      botoes.forEach((b, i) => b.setAttribute("aria-pressed", String(c.vagas[i] === v)));
+      $("frase").textContent = v.frase;
+      const partes = montarFolha(c, v);
+      partes.forEach((p, i) => p.style.setProperty("--i", String(i)));
+      folha.replaceChildren(...partes);
+      folha.scrollTop = 0;
+      const cargo = folha.querySelector(".cargo");
+      if (!calmo) {
+        let n = 0;
+        cargo.textContent = " ";
+        const id = setInterval(() => {
+          if (minha !== rodada) {
+            clearInterval(id);
+            return;
+          }
+          cargo.textContent = v.cargo.slice(0, ++n);
+          if (n >= v.cargo.length) clearInterval(id);
+        }, 32);
+      }
+      const meus = dados.filter((d) => v.areas.includes(d.area));
+      const fortes = c.experiencias.filter((e) => e.itens.some(([, m]) => m.includes(v.focos[0]))).length;
+      graficos.replaceChildren(quadro("Formações nas áreas desta vaga", rosca(meus.length, dados.length), v.areas.join(" · ")), quadro("Como esse estudo cresceu", crescimento(meus.map((d) => d.ano).filter(Boolean)), "Total acumulado de certificados, ano a ano."), quadro("Onde já vivi isso", linhaDoTempo(c, v), `Em azul, ${fortes} de ${c.experiencias.length} experiências com o foco principal da vaga.`));
+    }
+    const titulo2 = document.title;
+    addEventListener("beforeprint", () => {
+      folha.querySelector(".cargo").textContent = atual.cargo;
+      folha.querySelector(".papel-contato").textContent = `Olinda, PE | ${fone()} | ${correio()} | linkedin.com/in/henriquesilvatech | 86henriquesilva.github.io`;
+      document.title = `Curriculo Henrique Silva - ${atual.nome}`;
+    });
+    addEventListener("afterprint", () => {
+      folha.querySelector(".papel-contato").textContent = "";
+      document.title = titulo2;
+    });
+    $("pdf").onclick = () => print();
+    $("link").onclick = async () => {
+      const b = $("link"), u = `https://86henriquesilva.github.io/?vaga=${atual.id}#curriculo`;
+      try {
+        await navigator.clipboard.writeText(u);
+        b.textContent = "Link copiado";
+      } catch {
+        b.textContent = u;
         return;
       }
-      let n = 0;
-      campo.value = "";
-      digitando = window.setInterval(() => {
-        n += 3;
-        campo.value = sql.slice(0, n);
-        if (n >= sql.length) {
-          clearInterval(digitando);
-          void executar();
-        }
-      }, 16);
+      setTimeout(() => {
+        b.textContent = "Copiar link desta vaga";
+      }, 2200);
     };
-    PERGUNTAS.forEach(([p], i) => {
-      const b = el("button", p, "ask");
-      b.onclick = () => usar(i);
-      $("perguntas").append(b);
-    });
-    $("rodar").onclick = () => {
-      clearInterval(digitando);
-      void executar();
-    };
-    campo.addEventListener("keydown", (e) => {
-      clearInterval(digitando);
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        void executar();
-      }
-    });
-    const io = new IntersectionObserver((v) => {
-      if (v.some((x) => x.isIntersecting)) {
+    const pedida = c.vagas.find((v) => v.id === new URLSearchParams(location.search).get("vaga"));
+    if (pedida) {
+      atual = pedida;
+      definirAssunto(pedida.nome);
+    }
+    escolher(atual);
+    if (pedida) requestAnimationFrame(() => $("curriculo").scrollIntoView({ behavior: "auto" }));
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) {
         io.disconnect();
-        usar(0);
+        escolher(atual);
       }
-    }, { rootMargin: "100px" });
-    io.observe($("sql"));
+    }, { threshold: 0.15 });
+    io.observe($("mesa-curriculo"));
   }
 
   // src/impressao.ts
@@ -855,7 +909,7 @@
     ["Aprendizado de máquina", "Churn com Scikit-learn e estudos com Keras", /machine learning|deep|neurais|inteligencia artificial|svm|geneticos|\bia\b|\bai\b/],
     ["Redes e segurança", "Firewall pfSense, VPN e backup cifrado", /rede|pfsense|protocolos|seguranca/],
     ["Containers", "nvCUPS, com produção e testes separados", /docker|container/],
-    ["SQL e SQLite", "Banco do D.U.L.C.E. e o console desta página", /sql/],
+    ["SQL", "PostgreSQL no D.U.L.C.E. e no nvCUPS, SQLite no Aton", /sql/],
     ["Power BI", "Limpeza, modelagem e dashboards em curso", /power bi|kpis/],
     ["Git e GitHub", "Versão e deploy dos servidores", /\bgit/],
     ["TypeScript, HTML e CSS", "Este site e 276 h de front-end", /front-end|aplicacao web/],
@@ -924,6 +978,7 @@
     };
     listar();
   }
+  iniciarContato();
   iniciarRetrato();
   iniciarColeta();
   iniciarImpressao();
@@ -937,7 +992,7 @@
     ligarRoteiro(new Palco($("palco"), dados));
     montarStack(dados);
     montarLista(dados);
-    iniciarConsulta(dados);
+    return iniciarCurriculo(dados);
   }).catch((e) => {
     $("agora").textContent = e.message;
   });

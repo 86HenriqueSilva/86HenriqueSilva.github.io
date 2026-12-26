@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Henrique Silva</title>
-<meta name="description" content="Henrique Silva: infraestrutura, automação e dados. Derrube um servidor, teste um modelo e consulte meu currículo em SQL.">
+<meta name="description" content="Henrique Silva: infraestrutura, automação e dados. Derrube um servidor, teste um modelo e monte o currículo para a sua vaga.">
 <meta property="og:title" content="Henrique Silva, infraestrutura, automação e dados">
-<meta property="og:description" content="Derrube um servidor, teste um modelo e consulte meu currículo em SQL.">
+<meta property="og:description" content="Derrube um servidor, teste um modelo e monte o currículo para a sua vaga.">
 <meta property="og:url" content="https://86henriquesilva.github.io">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=20261226b">
+<link rel="stylesheet" href="assets/estilo.css?v=20261226c">
 </head>
 <body>
-<nav class="menu" aria-label="Seções"><b>Henrique Silva</b><a href="#quem">Quem sou</a><a href="#projetos">Projetos</a><a href="#churn">Modelo</a><a href="#margem">Margem</a><a href="#sql">SQL</a><a href="#tecnologias">Tecnologias</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+<nav class="menu" aria-label="Seções"><b>Henrique Silva</b><a href="#quem">Quem sou</a><a href="#curriculo">Currículo</a><a href="#projetos">Projetos</a><a href="#churn">Modelo</a><a href="#margem">Margem</a><a href="#tecnologias">Tecnologias</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
 
 <header class="palco">
   <div class="fundo"><canvas id="palco" role="img" aria-label="Cada ponto é uma formação de Henrique. Os pontos formam o nome dele e depois a linha do tempo da carreira."></canvas><p id="agora" aria-live="polite">Cada ponto é uma formação. Passe o mouse ou toque.</p></div>
   <div class="passos">
-    <section class="passo abre"><div><h1>Em busca de conhecimento e crescimento constante</h1><p>Meu nome aí em cima é feito das minhas formações. Eu construo servidores, automações e bases de dados. Role para ver como cheguei aqui.</p></div></section>
+    <section class="passo abre"><div><h1>Em busca de conhecimento e crescimento constante</h1><p>Meu nome aí em cima é feito das minhas formações. Eu construo servidores, automações e bases de dados. Role para ver como cheguei aqui.</p><a class="btn" href="#curriculo">Ver currículo por vaga</a></div></section>
     <section class="passo"><div><h2>2008. Começo na bancada</h2><p>Consertando computadores, aprendi a descobrir por que as coisas param de funcionar. O técnico em Informática veio com 1.130 horas de hardware, eletrônica e redes.</p></div></section>
     <section class="passo"><div><h2>2010. Hospital, obra e conta própria</h2><p>Fui analista no Instituto de Olhos do Recife, cuidei da TI de uma construtora e atendi clientes como consultor. Sempre perto de quem dependia do sistema no ar.</p></div></section>
     <section class="passo"><div><h2>2022. Volto a estudar e não paro</h2><p>Decidi fazer minha primeira faculdade e mudar de direção. Java, front-end, Linux, Docker e nuvem, muitas vezes no mesmo mês.</p></div></section>
@@ -32,6 +32,15 @@
     <p>Sou de Pernambuco e trabalho com tecnologia desde 2008. Gosto do que me faz pensar e criar, e acredito em software livre e em compartilhar o que se aprende.</p>
     <p>Procuro um lugar onde eu possa juntar as três coisas que sei fazer: manter servidores de pé, automatizar o que é repetitivo e transformar dados em decisão.</p>
     <a class="btn" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn azul" href="https://github.com/86HenriqueSilva">GitHub</a></div></div></section>
+
+<section class="band tinta" id="curriculo"><div class="in">
+  <div class="cab nao"><h2>Qual vaga você precisa preencher?</h2><div><p>Escolha e meu currículo se monta na hora, começando pelo que importa para ela.</p></div></div>
+  <div class="vagas nao" id="vagas" role="group" aria-label="Vagas"></div>
+  <p class="frase-vaga nao" id="frase" aria-live="polite"></p>
+  <div class="mesa-cv" id="mesa-curriculo"><article id="folha" tabindex="0" aria-label="Currículo montado para a vaga"></article>
+  <div class="nao"><div id="graficos"></div></div></div>
+  <div class="acoes nao"><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" id="pdf">Salvar em PDF</button><button class="btn claro" id="link">Copiar link desta vaga</button></div>
+</div></section>
 
 <section class="band noite" id="projetos"><div class="in"><h2>Três sistemas que construí e mantenho</h2><div class="vitrine">
   <a href="dulce.html"><img src="imagens/dulce-grande.jpg" width="900" height="900" alt=""><b>D.U.L.C.E.</b><span>Estatística de loterias, do sorteio ao relatório, com cada palpite auditado.</span><u>Ver o projeto</u></a>
@@ -80,13 +89,6 @@
   <p class="nota">Dados fictícios. Nenhuma pessoa ou convênio é real.</p>
 </div></section>
 
-<section class="band noite" id="sql"><div class="in">
-  <div class="cab"><h2>Meu currículo é um banco de dados. Pergunte.</h2><div><p>SQLite de verdade, rodando no seu navegador. Escolha uma pergunta ou escreva a sua.</p></div></div>
-  <div class="lab"><div><label for="consulta">Consulta SQL</label><textarea id="consulta" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button class="btn" id="rodar">Executar</button><div id="perguntas"></div>
-    <details><summary>Tabelas disponíveis</summary><p><code>formacoes</code> (titulo, instituicao, area, tipo, data, ano, horas)</p><p><code>projetos</code> (nome, problema, tecnologias, situacao)</p><p><code>experiencias</code> (periodo, onde, papel, entrega)</p></details></div>
-  <div><div class="out" id="saida" tabindex="0" aria-label="Resultado da consulta"></div><p class="msg" id="msg" aria-live="polite"></p></div></div>
-</div></section>
-
 <section class="band" id="tecnologias"><div class="in"><div class="cab"><h2>Tecnologias, com a prova ao lado</h2><div><p>Onde usei cada uma e quantas formações do acervo tratam do assunto.</p></div></div><ul id="stack"></ul></div></section>
 
 <section class="band tinta" id="experiencia"><div class="in"><h2>Por onde passei</h2><ol class="exp">
@@ -108,9 +110,9 @@
   <h3>O acervo completo</h3><div class="find"><input id="busca" type="search" placeholder="Buscar: python, aws, linux, 2024" aria-label="Buscar formação"><span id="conta" aria-live="polite"></span></div><ul class="all" id="lista"></ul><button class="btn" id="mais">Mostrar mais</button>
 </div></section>
 
-<section class="band sol fim" id="contato"><div class="in"><h2>Vamos construir algo juntos?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><p>Estou aberto a oportunidades em infraestrutura Linux, automação e análise de dados.</p><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
-  <p class="nota">Feito com TypeScript, Node, Python, CSS e SQLite. Sem framework. <a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io">Ver o código deste site</a></p></div></section>
+<section class="band sol fim" id="contato"><div class="in"><h2>Vamos construir algo juntos?</h2><p class="nome">Edson Henrique Ferreira da Silva</p><p>Estou aberto a oportunidades em infraestrutura Linux, automação e análise de dados.</p><button class="btn azul" data-contato="whatsapp">Chamar no WhatsApp</button><button class="btn azul" data-contato="email">Enviar e-mail</button><button class="btn escuro" data-contato="copiar">Copiar e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  <p class="nota">Feito com TypeScript, Node, Python e CSS. Sem framework. <a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io">Ver o código deste site</a></p></div></section>
 </main>
-<script src="assets/app.js?v=20261226b"></script>
+<script src="assets/app.js?v=20261226c"></script>
 </body>
 </html>
