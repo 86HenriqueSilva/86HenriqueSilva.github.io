@@ -20,7 +20,7 @@
     "Energia solar": "#a4f277"
   };
   async function carregar(nome) {
-    const r = await fetch(`dados/${nome}.json`);
+    const r = await fetch(`dados/${nome}.json?v=20261226d`);
     if (!r.ok) throw new Error("Não foi possível carregar os dados");
     return r.json();
   }

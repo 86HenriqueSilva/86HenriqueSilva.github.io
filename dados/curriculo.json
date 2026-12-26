@@ -37,7 +37,7 @@
    "projetos":["churn","dulce","desafio"],"competencias":["Python, Pandas e Scikit-learn","SQL, PostgreSQL e SQLite","Power BI, Matplotlib e Seaborn","ETL, análise exploratória e indicadores","Docker, Git e Linux"]}
  ],
  "experiencias": [
-  {"inicio":2024.83,"fim":2027,"periodo":"nov/2024 até hoje","curto":"Hospital","titulo":"Técnico de Informática, hospital em Pernambuco","itens":[
+  {"inicio":2024.83,"fim":2027,"periodo":"nov/2024 até hoje","curto":"HNSG","titulo":"Técnico de Informática, Hospital Nossa Senhora das Graças (Hospital Alfa), FGH","itens":[
    ["Atendo o MV SOUL em 1º e 2º níveis e dou suporte a usuários, impressão e equipamentos.",["suporte"]],
    ["Automatizo rotinas com Python e PowerShell, como ordens de serviço no GLPI e avisos sonoros.",["auto","suporte"]],
    ["Reconstruí o servidor de impressão, com painel de contagem por impressora, setor e usuário.",["infra","dados"]],
@@ -59,7 +59,7 @@
   "churn":["Previsão de cancelamento, Telecom X","Modelo em Python que ordena clientes por risco, feito no programa Oracle Next Education com a Alura."],
   "dulce":["D.U.L.C.E.","Plataforma de estatística de loterias com PostgreSQL, Docker, testes automatizados e palpites auditados."],
   "aton":["Aton","Coletor em Ubuntu Server e SQLite. Ficou três dias desligado e recuperou sozinho os 30 sorteios que faltavam."],
-  "nvcups":["nvCUPS","Servidor de impressão com auditoria para mais de 50 impressoras, em Python, Docker e PostgreSQL."],
+  "nvcups":["nvCUPS","Projeto interno que criei para a unidade onde trabalho: impressão com auditoria para mais de 50 impressoras, em Python, Docker e PostgreSQL."],
   "desafio":["Desafio técnico de análise de dados","Diagnóstico de negócio da base bruta ao painel, com DuckDB, modelo de risco e cenários. Material confidencial."],
   "faturamento":["Relatório de faturamento","Tratamento automático com Python e Pandas, com pacientes anonimizados na versão de demonstração."],
   "chamados":["Automação de chamados","Robô em Python e Selenium que preenche ordens de serviço repetitivas, em testes com a equipe."],
