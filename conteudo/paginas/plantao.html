@@ -1,0 +1,167 @@
+<header class="band sol">
+  <div class="in cab">
+    <h1>“O sistema não abre.”</h1>
+    <p>Esse chamado chegava várias e várias vezes. Descobri o motivo, escrevi um script em PowerShell e ele virou
+      alívio para a equipe. Depois vieram outros.</p>
+  </div>
+</header>
+<section class="band grafite" id="sessoes">
+  <div class="in">
+    <div class="cab">
+      <h2>O MV estava preso em outra conta</h2>
+      <p>Computador com Windows 10, usado por várias pessoas. Uma bloqueava a tela e saía com o MV, o sistema do
+        hospital, ainda aberto. A próxima entrava com a própria conta, e para ela o MV não abria.</p>
+    </div>
+    <div class="estacao">
+      <div>
+        <h3 id="estacao-nome">Computador do Hospital Cassiopeia</h3>
+        <ul class="contas" id="contas" aria-labelledby="estacao-nome"></ul>
+      </div>
+      <div>
+        <p id="mv" aria-live="polite"></p>
+        <pre tabindex="0" aria-label="Terminal"><code id="terminal"></code></pre>
+        <div class="acoes">
+          <button class="btn contorno" id="abrir">Abrir o MV</button><button class="btn" id="liberar">Rodar o
+            script</button>
+        </div>
+      </div>
+    </div>
+    <p class="nota">Hospital e contas fictícios. O <a href="codigo/liberar-mv.ps1">script para baixar</a> é uma versão
+      limpa, feita para o site, com <a href="codigo/testar-liberar-mv.ps1">testes</a>.</p>
+  </div>
+</section>
+<section class="band" id="decisao">
+  <div class="in">
+    <div class="cab">
+      <h2>Fechar só o que atrapalha</h2>
+      <p>Reiniciar o computador também resolveria. Só que levaria junto o trabalho de todo mundo que ainda estava com
+        a conta aberta ali.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>O que o script faz</dt>
+        <dd>Encontra o MV aberto nas outras contas e encerra apenas ele. Quem está na tela não é afetado.</dd>
+      </div>
+      <div>
+        <dt>O que ele não faz</dt>
+        <dd>Não derruba a conta, não fecha outros programas e não apaga arquivos.</dd>
+      </div>
+      <div>
+        <dt>O detalhe técnico</dt>
+        <dd>No Windows, todo programa aberto carrega o número da sessão em que nasceu. Comparar esse número basta para
+          saber de quem ele é.</dd>
+      </div>
+      <div>
+        <dt>O cuidado</dt>
+        <dd>O que não foi salvo no MV se perde. Por isso ele pode simular antes e, depois de encerrar, confere se
+          funcionou.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<section class="band nevoa" id="manutencao">
+  <div class="in">
+    <div class="cab">
+      <h2>Três níveis de manutenção</h2>
+      <p>Nem todo computador lento precisa de formatação. Separei os cuidados por profundidade, e cada execução deixa
+        um registro do que deu certo e do que falhou.</p>
+    </div>
+    <ol class="ensaio niveis">
+      <li><b>Rápida</b>
+      <p>Fecha navegadores, limpa cache e arquivos temporários e esvazia a lixeira.</p>
+      </li>
+      <li><b>Completa</b>
+      <p>Faz a rápida e limpa a fundo o navegador usado pelo sistema do hospital.</p>
+      </li>
+      <li><b>Profunda</b>
+      <p>Repara arquivos do Windows, otimiza o disco, confere atualizações pendentes e destrava a fila de
+        impressão.</p>
+      </li>
+    </ol>
+    <p class="nota">No fim, o registro também guarda um inventário da máquina: processador, memória e antivírus,
+      entre outros. Quem atende depois já começa sabendo.</p>
+  </div>
+</section>
+<section class="band" id="ferramentas">
+  <div class="in">
+    <div class="cab">
+      <h2>Um problema de cada vez</h2>
+      <p>Desde março de 2025, a cada problema do plantão, uma ferramenta a mais para a equipe. As datas são as dos
+        próprios arquivos.</p>
+    </div>
+    <ol class="cronologia">
+      <li><b>Março de 2025</b>
+      <div>
+        <h3>O painel que abre sozinho</h3>
+        <p>O computador liga e o quadro de tarefas já aparece em tela cheia. Ninguém precisa lembrar de abrir.</p>
+      </div>
+      </li>
+      <li><b>Abril de 2025</b>
+      <div>
+        <h3>A primeira manutenção</h3>
+        <p>Três versões na mesma manhã. A última já cuidava também das contas esquecidas na estação.</p>
+      </div>
+      </li>
+      <li><b>Outubro de 2025</b>
+      <div>
+        <h3>Os avisos que tocam na hora</h3>
+        <p>O técnico não precisa mais ir até o equipamento para tocar cada áudio.
+          <a href="historia.html#avisos">Ouvir como funciona</a></p>
+      </div>
+      </li>
+      <li><b>Novembro de 2025</b>
+      <div>
+        <h3>O treino de senha</h3>
+        <p>Uma janela gera uma senha forte de exemplo e mostra em que ponto a
+          pessoa errou.</p>
+      </div>
+      </li>
+      <li><b>Dezembro de 2025</b>
+      <div>
+        <h3>A manutenção vira níveis</h3>
+        <p>Rápida ou completa, conforme o caso, com registro do que deu certo e do que falhou.</p>
+      </div>
+      </li>
+      <li><b>Janeiro de 2026</b>
+      <div>
+        <h3>A impressora de etiquetas que sumia</h3>
+        <p>Antes havia um arquivo para cada setor. Virou um só, que encontra a impressora, refaz a ligação e, se algo
+          faltar, diz ao técnico o que fazer. Saiu com documentação.</p>
+      </div>
+      </li>
+      <li><b>Janeiro de 2026</b>
+      <div>
+        <h3>A tela aberta e ninguém na cadeira</h3>
+        <p>Avisa quem está por perto e bloqueia o computador parado, para proteger os dados do paciente.</p>
+      </div>
+      </li>
+      <li><b>Fevereiro de 2026</b>
+      <div>
+        <h3>A manutenção profunda</h3>
+        <p>Repara o Windows e mostra o andamento em uma janela.</p>
+      </div>
+      </li>
+      <li><b>Abril de 2026</b>
+      <div>
+        <h3>“O sistema está lento” é da rede?</h3>
+        <p>Mede mil vezes o caminho até o sistema na nuvem e guarda o resultado. A conversa passa a ter número.</p>
+      </div>
+      </li>
+      <li><b>Novembro de 2026</b>
+      <div>
+        <h3>Qual relógio de ponto parou?</h3>
+        <p>Um programa em Python testa cada relógio na rede, pelo endereço e pela porta, e mostra quem não
+          responde.</p>
+      </div>
+      </li>
+      <li><b>Dezembro de 2026</b>
+      <div>
+        <h3>Bateu ou não bateu o ponto?</h3>
+        <p>Uma consulta em SQL procura a marcação em todos os relógios e mostra onde ela ficou. Virou um
+          <a href="caso-ponto.html">estudo de caso com dados inventados</a>.</p>
+      </div>
+      </li>
+    </ol>
+  </div>
+</section>
+{{convite}}

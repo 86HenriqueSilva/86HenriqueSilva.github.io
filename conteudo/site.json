@@ -22,6 +22,7 @@
         ["caso-cancelamento.html", "Clientes"],
         ["caso-impressao.html", "Hospital"],
         ["caso-nvcups.html", "nvCUPS"],
+        ["caso-ponto.html", "Ponto"],
         ["caso-margem.html", "Lucro"]
       ]
     },
@@ -46,6 +47,7 @@
         ["aton.html", "Aton"],
         ["nvcups.html", "nvCUPS"],
         ["homelab.html", "Homelab"],
+        ["plantao.html", "Plantão"],
         ["laboratorio.html", "Laboratório"]
       ]
     },
@@ -97,6 +99,12 @@
       "familia": "estudo"
     },
     {
+      "id": "caso-ponto",
+      "titulo": "Bateu ou não bateu o ponto? | Henrique Silva",
+      "descricao": "Estudo com dados simulados: como cruzar relógios e folha com SQL para descobrir onde uma marcação de ponto se perdeu.",
+      "familia": "estudo"
+    },
+    {
       "id": "historia",
       "titulo": "Minha história | Henrique Silva",
       "tituloSocial": "Minha história, Henrique Silva",
@@ -142,6 +150,14 @@
       "descricao": "Teste um modelo que prevê cancelamento, descubra por que o lucro encolheu e veja um relatório se organizar.",
       "familia": "projeto",
       "atalhos": ["dulce", "aton", "nvcups"]
+    },
+    {
+      "id": "plantao",
+      "titulo": "Scripts de plantão",
+      "tituloSocial": "Scripts de plantão, de Henrique Silva",
+      "descricao": "Ferramentas em PowerShell para problemas que se repetem no suporte de um hospital. Descubra por que o sistema não abre e libere você mesmo.",
+      "familia": "projeto",
+      "atalhos": ["nvcups", "homelab", "dulce"]
     }
   ]
 }

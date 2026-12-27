@@ -3,7 +3,7 @@
  * Estratégia "rede primeiro": com internet, vale sempre a versão mais nova.
  * Sem internet, entra a cópia guardada.
  */
-const CAIXA = 'henrique-e0e1b91d63';
+const CAIXA = 'henrique-bd314abd72';
 const ESSENCIAL = [
   "./",
   "icone.svg",
@@ -12,17 +12,20 @@ const ESSENCIAL = [
   "caso-impressao.html",
   "caso-nvcups.html",
   "caso-margem.html",
+  "caso-ponto.html",
   "historia.html",
   "dulce.html",
   "aton.html",
   "nvcups.html",
   "homelab.html",
   "laboratorio.html",
+  "plantao.html",
   "assets/aton.js",
   "assets/caso-cancelamento.js",
   "assets/caso-impressao.js",
   "assets/caso-margem.js",
   "assets/caso-nvcups.js",
+  "assets/caso-ponto.js",
   "assets/dulce.js",
   "assets/estilo.css",
   "assets/estudos.css",
@@ -31,6 +34,7 @@ const ESSENCIAL = [
   "assets/index.js",
   "assets/laboratorio.js",
   "assets/nvcups.js",
+  "assets/plantao.js",
   "assets/projetos.css",
   "fontes/anybody.woff2",
   "fontes/jetbrains.woff2",
@@ -42,6 +46,7 @@ const ESSENCIAL = [
   "dados/estudos.json",
   "dados/modelo.json",
   "dados/nvcups.json",
+  "dados/ponto.json",
   "imagens/dulce-grande.jpg",
   "imagens/henrique.jpg",
   "imagens/hinfo-antes.jpg",

@@ -1,0 +1,65 @@
+<header class="capa azulao">
+  <div class="in">
+    <p class="tipo">Estudo de caso com dados simulados</p>
+    <h1>A pessoa bateu o ponto. Por que a folha diz que não?</h1>
+    <p class="lead">Falta uma saída no fechamento do mês. Pode ser esquecimento, relógio com defeito ou falha no
+      caminho. Vamos descobrir antes de culpar alguém.</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>Faltavam 22 marcações na folha, e 15 estavam guardadas nos relógios. Treze delas vinham do mesmo aparelho.</p>
+  </div>
+</div>
+<article class="texto">
+  <p class="aviso-sim">O método veio de um caso real que investiguei. A empresa, as pessoas, os relógios e os números
+    desta página são inventados, gerados por um script.</p>
+  <h2>A pergunta certa</h2>
+  <p>Quem fecha a folha só vê a ausência. Eu precisava saber <strong>onde</strong> a marcação se perdeu, porque cada
+    lugar tem um responsável diferente.</p>
+  <ul>
+    <li><strong>Está no relógio e não está na folha:</strong> a pessoa bateu. O problema é a importação.</li>
+    <li><strong>Não está em relógio nenhum:</strong> pode ser esquecimento ou falha do aparelho. É hora de
+      conversar.</li>
+  </ul>
+  <h2>Os dados</h2>
+  <p>Três tabelas, de 20 pessoas em 30 dias: o que a escala previa, o que os cinco relógios guardaram e o que chegou à
+    folha. São 600 marcações esperadas.</p>
+  <h2>Investigue você</h2>
+  <p>Escolha uma ausência e procure nos relógios.</p>
+  <div class="painel-ex">
+    <div class="escolhas" id="ausencias" role="group" aria-label="Marcações ausentes na folha"></div>
+    <ul class="relogios" id="relogios"></ul>
+    <p id="veredito" class="leitura" aria-live="polite"></p>
+  </div>
+  <h2>A pegadinha: olhar um relógio só</h2>
+  <p>Quem entra pela portaria pode sair pela garagem. Aqui, em <strong>79%</strong> das jornadas a entrada e a saída
+    ficaram em aparelhos diferentes. Procurar só no relógio da entrada acusaria gente que bateu o ponto direito.</p>
+  <div id="s-troca"></div>
+  <h2>Onde as 22 se perderam?</h2>
+  <p>Duas em cada três foram registradas pela pessoa e sumiram depois. Cobrar justificativa de todo mundo seria
+    injusto.</p>
+  <div id="g-situacao"></div>
+  <div id="s-situacao"></div>
+  <h2>De qual relógio elas saíram?</h2>
+  <p>A Garagem perde cerca de 11% das marcações no caminho. Nos outros, a perda não chega a 1%. O volume é parecido
+    entre todos, então não é por uso maior.</p>
+  <div id="g-relogios"></div>
+  <div id="s-relogios"></div>
+  <h2>O que eu recomendo</h2>
+  <ol class="reco">
+    <li><b>Lançar as 15 marcações comprovadas,</b> com data, hora e relógio como evidência.</li>
+    <li><b>Conversar sobre as outras 7,</b> sem concluir nada antes. O dado não diz se foi esquecimento.</li>
+    <li><b>Revisar a importação da Garagem</b> e reenviar o período.</li>
+    <li><b>Rodar esta conferência antes do fechamento,</b> e não depois da reclamação.</li>
+  </ol>
+  <h2>O cuidado com o registro</h2>
+  <p>Marcação de ponto tem valor legal. Por isso toda a análise é só de leitura: nada é criado, corrigido ou apagado
+    no banco dos relógios. A correção é feita por quem responde pela folha.</p>
+  <h2>O que este estudo não mostra</h2>
+  <p>Ele aponta onde a marcação sumiu, e não por quê. Para fechar a causa, falta ver o registro da importação e o
+    histórico do aparelho.</p>
+  <p class="codigo"><a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/main/analises">Ver o
+    código</a> <a href="plantao.html">Outros problemas que viraram script</a></p>
+</article>
+{{contato}}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bateu ou não bateu o ponto? | Henrique Silva</title>
+<meta name="description" content="Estudo com dados simulados: como cruzar relógios e folha com SQL para descobrir onde uma marcação de ponto se perdeu.">
+<link rel="canonical" href="https://86henriquesilva.github.io/caso-ponto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bateu ou não bateu o ponto? | Henrique Silva">
+<meta property="og:description" content="Estudo com dados simulados: como cruzar relógios e folha com SQL para descobrir onde uma marcação de ponto se perdeu.">
+<meta property="og:url" content="https://86henriquesilva.github.io/caso-ponto.html">
+<meta property="og:image" content="https://86henriquesilva.github.io/imagens/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a2b30">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css?v=bd314abd72">
+<link rel="stylesheet" href="assets/estudos.css?v=bd314abd72">
+
+</head>
+<body class="b">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<nav class="menu" aria-label="Principal"><b>Henrique Silva</b><a href="index.html">Início</a><a href="caso-cancelamento.html">Clientes</a><a href="caso-impressao.html">Hospital</a><a href="caso-nvcups.html">nvCUPS</a><a href="caso-ponto.html" aria-current="page">Ponto</a><a href="caso-margem.html">Lucro</a></nav>
+<main id="conteudo">
+<header class="capa azulao">
+  <div class="in">
+    <p class="tipo">Estudo de caso com dados simulados</p>
+    <h1>A pessoa bateu o ponto. Por que a folha diz que não?</h1>
+    <p class="lead">Falta uma saída no fechamento do mês. Pode ser esquecimento, relógio com defeito ou falha no
+      caminho. Vamos descobrir antes de culpar alguém.</p>
+  </div>
+</header>
+<div class="resumo sol">
+  <div class="in">
+    <p>Faltavam 22 marcações na folha, e 15 estavam guardadas nos relógios. Treze delas vinham do mesmo aparelho.</p>
+  </div>
+</div>
+<article class="texto">
+  <p class="aviso-sim">O método veio de um caso real que investiguei. A empresa, as pessoas, os relógios e os números
+    desta página são inventados, gerados por um script.</p>
+  <h2>A pergunta certa</h2>
+  <p>Quem fecha a folha só vê a ausência. Eu precisava saber <strong>onde</strong> a marcação se perdeu, porque cada
+    lugar tem um responsável diferente.</p>
+  <ul>
+    <li><strong>Está no relógio e não está na folha:</strong> a pessoa bateu. O problema é a importação.</li>
+    <li><strong>Não está em relógio nenhum:</strong> pode ser esquecimento ou falha do aparelho. É hora de
+      conversar.</li>
+  </ul>
+  <h2>Os dados</h2>
+  <p>Três tabelas, de 20 pessoas em 30 dias: o que a escala previa, o que os cinco relógios guardaram e o que chegou à
+    folha. São 600 marcações esperadas.</p>
+  <h2>Investigue você</h2>
+  <p>Escolha uma ausência e procure nos relógios.</p>
+  <div class="painel-ex">
+    <div class="escolhas" id="ausencias" role="group" aria-label="Marcações ausentes na folha"></div>
+    <ul class="relogios" id="relogios"></ul>
+    <p id="veredito" class="leitura" aria-live="polite"></p>
+  </div>
+  <h2>A pegadinha: olhar um relógio só</h2>
+  <p>Quem entra pela portaria pode sair pela garagem. Aqui, em <strong>79%</strong> das jornadas a entrada e a saída
+    ficaram em aparelhos diferentes. Procurar só no relógio da entrada acusaria gente que bateu o ponto direito.</p>
+  <div id="s-troca"></div>
+  <h2>Onde as 22 se perderam?</h2>
+  <p>Duas em cada três foram registradas pela pessoa e sumiram depois. Cobrar justificativa de todo mundo seria
+    injusto.</p>
+  <div id="g-situacao"></div>
+  <div id="s-situacao"></div>
+  <h2>De qual relógio elas saíram?</h2>
+  <p>A Garagem perde cerca de 11% das marcações no caminho. Nos outros, a perda não chega a 1%. O volume é parecido
+    entre todos, então não é por uso maior.</p>
+  <div id="g-relogios"></div>
+  <div id="s-relogios"></div>
+  <h2>O que eu recomendo</h2>
+  <ol class="reco">
+    <li><b>Lançar as 15 marcações comprovadas,</b> com data, hora e relógio como evidência.</li>
+    <li><b>Conversar sobre as outras 7,</b> sem concluir nada antes. O dado não diz se foi esquecimento.</li>
+    <li><b>Revisar a importação da Garagem</b> e reenviar o período.</li>
+    <li><b>Rodar esta conferência antes do fechamento,</b> e não depois da reclamação.</li>
+  </ol>
+  <h2>O cuidado com o registro</h2>
+  <p>Marcação de ponto tem valor legal. Por isso toda a análise é só de leitura: nada é criado, corrigido ou apagado
+    no banco dos relógios. A correção é feita por quem responde pela folha.</p>
+  <h2>O que este estudo não mostra</h2>
+  <p>Ele aponta onde a marcação sumiu, e não por quê. Para fechar a causa, falta ver o registro da importação e o
+    histórico do aparelho.</p>
+  <p class="codigo"><a href="https://github.com/86HenriqueSilva/86HenriqueSilva.github.io/tree/main/analises">Ver o
+    código</a> <a href="plantao.html">Outros problemas que viraram script</a></p>
+</article>
+<section class="band sol fim" id="contato">
+  <div class="in">
+    <h2>Tem um número que ninguém explica?</h2>
+    <p>Me conte o problema. Respondo por WhatsApp ou e-mail.</p>
+    <button class="btn azul" data-contato="whatsapp">Chamar no
+      WhatsApp</button><button class="btn azul" data-contato="email">Enviar
+      e-mail</button><button class="btn escuro" data-contato="copiar">Copiar
+      e-mail</button><a class="btn escuro" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
+  </div>
+</section>
+</main>
+<script src="assets/caso-ponto.js?v=bd314abd72"></script>
+</body>
+</html>
