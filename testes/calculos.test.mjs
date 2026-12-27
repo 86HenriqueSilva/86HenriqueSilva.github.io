@@ -56,6 +56,13 @@ test('em toda vaga, toda experiência mostra ao menos um item', () => {
   }
 });
 
+test('toda vaga mostra as atribuições do emprego atual que escolheu', () => {
+  for (const vaga of curriculo.vagas) {
+    assert.ok(vaga.hoje.length >= 6, vaga.id);
+    assert.equal(relevancia.atribuicoes(curriculo.experiencias[0].itens, vaga.hoje).length, vaga.hoje.length, vaga.id);
+  }
+});
+
 test('toda vaga cita apenas projetos cadastrados', () => {
   for (const vaga of curriculo.vagas) {
     for (const projeto of vaga.projetos) assert.ok(curriculo.projetos[projeto], `${vaga.id}: ${projeto}`);

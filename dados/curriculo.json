@@ -5,8 +5,9 @@
    "nome": "Técnico em Informática",
    "cargo": "Técnico em Informática",
    "frase": "Comecei consertando nobreak, e ainda gosto de descobrir por que parou.",
-   "resumo": "Trabalho com tecnologia desde 2008, quando comecei na bancada de uma assistência técnica. Hoje atendo um hospital, onde equipamento parado atrasa gente.",
+   "resumo": "Sou o primeiro combate da TI em um hospital. No plantão, vou ao setor e resolvo: computador, impressora, cabo de rede, telefone e MV SOUL. Trabalho com tecnologia desde 2008.",
    "focos": [
+    "campo",
     "suporte",
     "infra"
    ],
@@ -16,16 +17,16 @@
    ],
    "forcas": [
     [
-     "Base técnica de verdade",
-     "1.379 horas de informática, elétrica e eletrônica na Leiaut, e dois anos de bancada."
+     "Raiz de campo",
+     "Dois anos de bancada e 1.379 horas de informática, elétrica e eletrônica na Leiaut."
     ],
     [
-     "Experiência em ambiente crítico",
-     "Dois períodos em instituições de saúde."
+     "Calma na urgência",
+     "Em hospital, equipamento parado atrasa atendimento. Aprendi a priorizar."
     ],
     [
-     "Procuro a causa",
-     "Se o problema volta, investigo e registro a solução."
+     "Entrego além do cargo",
+     "Fui contratado para o 1º nível e, por iniciativa própria, criei o servidor de impressão que o hospital usa."
     ]
    ],
    "projetos": [
@@ -35,10 +36,19 @@
    ],
    "competencias": [
     "Manutenção de computadores, nobreaks e impressoras",
-    "Windows e Linux",
-    "Redes, Active Directory e ativos de TI",
-    "CFTV, telefonia e suporte a ERP",
+    "Cabeamento de rede, telefonia e CFTV",
+    "Windows, Linux e Active Directory",
+    "MV SOUL, MV PEP e GLPI",
     "Python e PowerShell para rotinas"
+   ],
+   "hoje": [
+    "plantao",
+    "equipamentos",
+    "rede",
+    "mv",
+    "helpdesk",
+    "ponto",
+    "nvcups"
    ]
   },
   {
@@ -46,10 +56,10 @@
    "nome": "Suporte Técnico",
    "cargo": "Suporte Técnico",
    "frase": "Resolvo o chamado e depois vou atrás da causa.",
-   "resumo": "Atendo usuários em 1º nível em um hospital, com sistemas, impressão e equipamentos. Já passei por construção civil e atendi clientes por conta própria.",
+   "resumo": "Seguro o plantão de TI de um hospital: MV SOUL e PEP, chamados, rede, telefonia, impressão e computadores. Resolvo na hora e depois vou atrás da causa.",
    "focos": [
     "suporte",
-    "auto"
+    "campo"
    ],
    "areas": [
     "Linux, redes e infraestrutura",
@@ -58,28 +68,37 @@
    "forcas": [
     [
      "Linha de frente em hospital",
-     "Suporte de 1º nível ao MV SOUL, em regime de plantão."
+     "Atendo equipes clínicas e administrativas que não podem parar."
     ],
     [
      "Visão do todo",
      "Conheço o caminho do computador do usuário até o servidor."
     ],
     [
-     "Menos repetição",
-     "Transformo tarefa repetida em rotina automática."
+     "Entrego além do cargo",
+     "Fui contratado para o 1º nível e, por iniciativa própria, criei o servidor de impressão que o hospital usa."
     ]
    ],
    "projetos": [
-    "audio",
+    "sessao",
     "nvcups",
-    "chamados"
+    "audio"
    ],
    "competencias": [
-    "Atendimento em 1º nível",
-    "MV SOUL, GLPI e ERP TOTVS",
+    "MV SOUL, MV PEP, GLPI e ERP TOTVS",
+    "Triagem, atendimento e registro de chamados",
     "Windows, Linux e Active Directory",
-    "Redes e impressão",
+    "Redes, cabeamento, telefonia e impressão",
     "Python, Selenium e PowerShell"
+   ],
+   "hoje": [
+    "mv",
+    "plantao",
+    "helpdesk",
+    "equipamentos",
+    "rede",
+    "sessao",
+    "nvcups"
    ]
   },
   {
@@ -87,10 +106,10 @@
    "nome": "Helpdesk",
    "cargo": "Analista de Helpdesk",
    "frase": "Do outro lado do chamado tem uma pessoa tentando trabalhar.",
-   "resumo": "Atendo equipes de um hospital em 1º nível. Também treinei equipes de clientes como consultor, e isso me ensinou a explicar sem complicar.",
+   "resumo": "Atendo as equipes de um hospital em 1º nível, no plantão: escuto, faço a triagem, resolvo ou encaminho, e registro tudo. Também treinei equipes de clientes como consultor.",
    "focos": [
     "suporte",
-    "auto"
+    "ensino"
    ],
    "areas": [
     "Linux, redes e infraestrutura",
@@ -99,27 +118,87 @@
    "forcas": [
     [
      "Falo a língua do usuário",
-     "Treinei equipes de clientes durante minha consultoria."
+     "Do médico ao administrativo, explico sem complicar."
     ],
     [
-     "Conheço o balcão",
-     "Atendimento de 1º nível no hospital, em regime de plantão."
+     "Triagem que funciona",
+     "Separo o que é urgente do que pode esperar, com o hospital em movimento."
     ],
     [
-     "Chamado bem registrado",
-     "Uso o GLPI e automatizo ordens de serviço repetitivas."
+     "Entrego além do cargo",
+     "Fui contratado para o 1º nível e, por iniciativa própria, criei o servidor de impressão que o hospital usa."
     ]
    ],
    "projetos": [
     "chamados",
+    "sessao",
     "audio"
    ],
    "competencias": [
-    "Atendimento e registro de chamados",
-    "GLPI e MV SOUL",
+    "Atendimento, triagem e registro de chamados",
+    "MV SOUL, MV PEP e GLPI",
     "Windows, Linux e Active Directory",
-    "Treinamento de usuários",
-    "Redes, impressão e acesso remoto"
+    "Redes, telefonia, impressão e acesso remoto",
+    "Treinamento de usuários"
+   ],
+   "hoje": [
+    "helpdesk",
+    "mv",
+    "orientacao",
+    "plantao",
+    "rede",
+    "sessao",
+    "nvcups"
+   ]
+  },
+  {
+   "id": "suporte-mv",
+   "nome": "Suporte MV",
+   "cargo": "Analista de Suporte MV",
+   "frase": "Conheço o MV pelo lado de quem depende dele às três da manhã.",
+   "resumo": "Atendo usuários de MV SOUL e MV PEP em todo plantão, dentro de um hospital. Entendo a urgência de quem está do outro lado e trago base em SQL, faturamento hospitalar e automação.",
+   "focos": [
+    "saude",
+    "suporte"
+   ],
+   "areas": [
+    "Dados e IA",
+    "Desenvolvimento de software"
+   ],
+   "forcas": [
+    [
+     "MV na vida real",
+     "Triagem, diagnóstico e perfis de usuários, com as equipes clínicas e administrativas."
+    ],
+    [
+     "Saúde além do MV",
+     "No IOR atendi o sistema WPD e validei cobranças TISS e TUSS para convênios."
+    ],
+    [
+     "Vou até a causa",
+     "Criei um script para a sessão do MV que ficava presa e impedia o próximo de entrar."
+    ]
+   ],
+   "projetos": [
+    "sessao",
+    "nvcups",
+    "chamados"
+   ],
+   "competencias": [
+    "MV SOUL e MV PEP",
+    "SQL: PostgreSQL, SQL Server e SQLite",
+    "Chamados: triagem, registro e acompanhamento no GLPI",
+    "Faturamento hospitalar, TISS e TUSS",
+    "Windows, Active Directory, Python e PowerShell"
+   ],
+   "hoje": [
+    "mv",
+    "sessao",
+    "helpdesk",
+    "orientacao",
+    "plantao",
+    "rede",
+    "nvcups"
    ]
   },
   {
@@ -127,11 +206,11 @@
    "nome": "Analista de Suporte",
    "cargo": "Analista de Suporte",
    "frase": "Quando o chamado se repete, eu automatizo.",
-   "resumo": "Atendo em 1º nível e uso programação para ir além do chamado. No hospital onde trabalho, criei o servidor de impressão e automações em Python e PowerShell.",
+   "resumo": "Vivo a operação de um hospital no plantão, com MV SOUL e PEP, infraestrutura e chamados. Uso programação para eliminar o problema que se repete.",
    "focos": [
     "suporte",
-    "auto",
-    "infra"
+    "infra",
+    "auto"
    ],
    "areas": [
     "Linux, redes e infraestrutura",
@@ -140,29 +219,38 @@
    ],
    "forcas": [
     [
-     "Automação na rotina",
-     "Ordens de serviço com Python e avisos sonoros com PowerShell."
-    ],
-    [
-     "Servidor e usuário",
-     "Atendo a ponta e criei o servidor por onde passa a impressão."
-    ],
-    [
      "Sistema de saúde",
-     "MV SOUL, faturamento, TISS e TUSS."
+     "MV SOUL e PEP hoje, faturamento, TISS e TUSS antes."
+    ],
+    [
+     "Automação na rotina",
+     "Ordens de serviço em Python, avisos sonoros e sessões presas do MV em PowerShell."
+    ],
+    [
+     "Entrego além do cargo",
+     "Fui contratado para o 1º nível e, por iniciativa própria, criei o servidor de impressão que o hospital usa."
     ]
    ],
    "projetos": [
     "nvcups",
-    "audio",
+    "sessao",
     "chamados"
    ],
    "competencias": [
-    "Suporte em 1º nível",
-    "Python, Selenium e PowerShell",
+    "MV SOUL, MV PEP, GLPI e ERP TOTVS",
+    "Diagnóstico de sistema, rede e equipamento",
     "Ubuntu Server, Windows Server e Active Directory",
-    "MV SOUL, GLPI e ERP TOTVS",
-    "SQL, Docker e Git"
+    "SQL: PostgreSQL, SQL Server e SQLite",
+    "Python, Selenium, PowerShell, Docker e Git"
+   ],
+   "hoje": [
+    "mv",
+    "sessao",
+    "helpdesk",
+    "plantao",
+    "automacao",
+    "ponto",
+    "nvcups"
    ]
   },
   {
@@ -170,10 +258,10 @@
    "nome": "Analista de TI",
    "cargo": "Analista de TI",
    "frase": "Eu testo a queda antes que ela aconteça.",
-   "resumo": "Monto servidores Linux em projetos próprios e já administrei servidores e redes de clientes. Fui analista em saúde e construção civil e sou certificado em Oracle Cloud.",
+   "resumo": "Uno campo e servidor. Atendo o plantão de TI de um hospital e, por iniciativa própria, implantei o servidor de impressão da unidade. Já administrei redes e servidores em saúde e construção civil.",
    "focos": [
     "infra",
-    "auto"
+    "campo"
    ],
    "areas": [
     "Linux, redes e infraestrutura",
@@ -203,11 +291,21 @@
     "lab"
    ],
    "competencias": [
-    "Ubuntu Server, Windows Server e Active Directory",
+    "Ubuntu Server, Windows Server, redes e Active Directory",
     "Docker, Proxmox e systemd",
     "pfSense, VPN, SSH e backup",
     "Oracle Cloud e AWS",
-    "Python, PowerShell e Git"
+    "Python, PowerShell e Git",
+    "MV SOUL, MV PEP, GLPI e ERP TOTVS"
+   ],
+   "hoje": [
+    "nvcups",
+    "continuidade",
+    "rede",
+    "ponto",
+    "mv",
+    "plantao",
+    "equipamentos"
    ]
   },
   {
@@ -215,11 +313,11 @@
    "nome": "Analista de Automação",
    "cargo": "Analista de Automação",
    "frase": "Se alguém faz a mesma coisa todo dia, existe um script para escrever.",
-   "resumo": "Transformo rotina repetida em processo automático, registrado e testado. No hospital onde trabalho, minhas rotinas executam mais de 23 mil tarefas por dia na impressão.",
+   "resumo": "Transformo rotina repetida em processo automático, registrado e testado. No plantão de um hospital vejo onde o tempo se perde: minhas rotinas executam mais de 23 mil tarefas por dia na impressão.",
    "focos": [
     "auto",
-    "infra",
-    "dados"
+    "codigo",
+    "infra"
    ],
    "areas": [
     "Desenvolvimento de software",
@@ -251,6 +349,14 @@
     "systemd, Docker e Git",
     "PostgreSQL e SQLite",
     "Ubuntu Server e Windows Server"
+   ],
+   "hoje": [
+    "nvcups-codigo",
+    "automacao",
+    "sessao",
+    "relatorios",
+    "continuidade",
+    "mv"
    ]
   },
   {
@@ -258,8 +364,9 @@
    "nome": "Desenvolvedor Python",
    "cargo": "Desenvolvedor Python",
    "frase": "Código que roda sozinho, com teste e documentação.",
-   "resumo": "Desenvolvo em Python da coleta ao painel: serviços, integração com banco, automação e análise. Tenho sistemas próprios em operação diária.",
+   "resumo": "Desenvolvo em Python da coleta ao painel: serviços, integração com banco, automação e análise. Tenho sistemas próprios em operação diária, um deles em um hospital.",
    "focos": [
+    "codigo",
     "auto",
     "dados",
     "infra"
@@ -293,6 +400,14 @@
     "Docker, Linux e Git",
     "Scikit-learn e TensorFlow",
     "TypeScript, HTML e CSS"
+   ],
+   "hoje": [
+    "nvcups-codigo",
+    "relatorios",
+    "automacao",
+    "registros",
+    "conferencia",
+    "continuidade"
    ]
   },
   {
@@ -300,10 +415,11 @@
    "nome": "Assistente de Dados",
    "cargo": "Assistente de Dados",
    "frase": "Dado limpo primeiro. Gráfico bonito depois.",
-   "resumo": "Estou migrando do suporte para dados, com certificado profissional do Google e projetos próprios. Trato bases, automatizo relatórios e confiro se a conta fecha.",
+   "resumo": "Estou migrando do suporte para dados, com certificado profissional do Google. No hospital, conheço o dado na origem, dentro do MV, e já tratei milhões de registros em Python.",
    "focos": [
     "dados",
-    "auto"
+    "saude",
+    "apoio"
    ],
    "areas": [
     "Dados e IA"
@@ -311,28 +427,54 @@
    "forcas": [
     [
      "Cuido da base",
-     "Minha coleta de dados públicos tem auditoria diária e corrige as próprias lacunas."
+     "Dado repetido, faltando ou errado não passa sem explicação."
     ],
     [
-     "Relatório automático",
-     "Padronizei em dupla o faturamento de um grupo de neurocirurgia."
+     "Relatório que chega sozinho",
+     "Automatizo a entrega, em linguagem que a gestão entende."
     ],
     [
-     "Já estive na operação",
-     "Sei como o dado nasce, porque trabalhei onde ele é digitado."
+     "Conheço a operação",
+     "Sei como o dado nasce, porque atendo quem digita no sistema."
     ]
    ],
    "projetos": [
     "churn",
-    "finsight",
     "faturamento"
    ],
    "competencias": [
     "Python e Pandas",
-    "SQL, SQLite e PostgreSQL",
+    "SQL: PostgreSQL, SQL Server, SQLite e DuckDB",
     "Planilhas e Power BI (em estudo)",
     "Limpeza, padronização e conferência de bases",
     "Noções de LGPD"
+   ],
+   "hoje": [
+    "conferencia",
+    "relatorios",
+    "nvcups",
+    "ponto",
+    "mv",
+    "plantao"
+   ],
+   "destaques": [
+    [
+     "nvCUPS, dados de impressão de um hospital",
+     [
+      "Coleta: registro automático de cada impressão no PostgreSQL, com usuário, impressora, páginas e horário.",
+      "Limpeza: tratei 7,8 milhões de registros do sistema antigo com Python e DuckDB.",
+      "Painel: consumo por impressora, setor e usuário, com filtros por período, em FastAPI."
+     ]
+    ],
+    [
+     "D.U.L.C.E., plataforma de coleta e análise de dados",
+     [
+      "Coleta: um servidor busca resultados públicos, confere o que falta todos os dias e corrige as próprias lacunas.",
+      "Qualidade: isolei 110 registros errados da fonte, que criavam uma falsa descoberta, e documentei o motivo.",
+      "Organização: um CSV e 34 scripts viraram um banco PostgreSQL com 34 tabelas e 276 testes.",
+      "Entrega: relatórios automáticos por e-mail e em PDF, em linguagem simples."
+     ]
+    ]
    ]
   },
   {
@@ -340,39 +482,66 @@
    "nome": "Analista de Dados",
    "cargo": "Analista de Dados",
    "frase": "Do dado bruto à decisão, com a conta conferida.",
-   "resumo": "Construo a solução de ponta a ponta: coleta, banco, tratamento, análise e modelo. Trago a vivência de quem passou por saúde, construção civil e consultoria.",
+   "resumo": "Construo a solução de ponta a ponta: coleta, banco, tratamento, análise e modelo. Trabalho dentro de um hospital e conheço o dado na origem, no MV SOUL e no PEP.",
    "focos": [
     "dados",
-    "auto"
+    "saude",
+    "apoio"
    ],
    "areas": [
     "Dados e IA"
    ],
    "forcas": [
     [
-     "Modelo que prioriza",
-     "No grupo de maior risco, cerca de 7 em cada 10 clientes de fato cancelaram."
+     "Do dado bruto ao modelo",
+     "Faço a coleta, o banco, o tratamento, o treino e a entrega."
     ],
     [
-     "Ponta a ponta",
-     "Coleto, guardo, analiso e coloco em operação."
+     "Domínio de saúde",
+     "Convivo com MV, prontuário e faturamento, e sei o que o número representa."
     ],
     [
      "Honestidade com o número",
-     "Comparo cada método com o acaso antes de confiar nele."
+     "Digo quando o modelo falha, acho a causa e meço de novo."
     ]
    ],
    "projetos": [
     "finsight",
-    "churn",
-    "dulce"
+    "churn"
    ],
    "competencias": [
-    "Python, Pandas, Scikit-learn e TensorFlow",
-    "SQL, DuckDB, PostgreSQL e SQLite",
+    "Python, Pandas, Scikit-learn, LightGBM e TensorFlow",
+    "SQL: PostgreSQL, SQL Server, SQLite e DuckDB",
     "Matplotlib, Seaborn e Power BI (em estudo)",
-    "ETL, análise exploratória e indicadores",
+    "ETL, estatística, análise exploratória e indicadores",
     "Docker, Git e Linux"
+   ],
+   "hoje": [
+    "relatorios",
+    "conferencia",
+    "nvcups",
+    "automacao",
+    "ponto",
+    "mv"
+   ],
+   "destaques": [
+    [
+     "nvCUPS, dados de impressão de um hospital",
+     [
+      "Coleta: cada impressão vira um registro no PostgreSQL, com usuário, impressora, páginas e horário.",
+      "Tratamento: analisei 7,8 milhões de registros do sistema antigo com Python e DuckDB, para medir o consumo antes e depois.",
+      "Painel: consumo por impressora, setor e usuário, com filtros por período, em FastAPI."
+     ]
+    ],
+    [
+     "D.U.L.C.E., plataforma de estatística e análise preditiva",
+     [
+      "Arquitetura: 34 scripts soltos viraram 13 módulos em Python e 34 tabelas no PostgreSQL, recalculados a cada 15 minutos.",
+      "Estatística: teste qui-quadrado, correção de Bonferroni e independência sobre uma série que começa em 1962.",
+      "Modelos: comparei LightGBM, PyTorch e regras fixas com o acaso, em 2.560 previsões que ficaram trancadas até o fim. Nenhum venceu, e publiquei o resultado assim mesmo.",
+      "Qualidade: 276 testes automatizados e documentação técnica de 123 páginas."
+     ]
+    ]
    ]
   }
  ],
@@ -382,37 +551,114 @@
    "fim": 2027,
    "periodo": "nov/2024 até hoje",
    "curto": "HNSG",
-   "titulo": "Técnico de Informática, Hospital Nossa Senhora das Graças (Hospital Alfa), FGH",
+   "titulo": "Técnico de Informática, plantonista, Hospital Alfa (Hospital Nossa Senhora das Graças), FGH",
    "itens": [
     [
-     "Atendo usuários em 1º nível, de plantão: MV SOUL, impressão e equipamentos.",
+     "MV SOUL e MV PEP: faço o primeiro atendimento às equipes clínicas e administrativas, com triagem, diagnóstico e ajuste de perfis de usuários.",
      [
+      "mv",
+      "saude",
       "suporte"
      ]
     ],
     [
-     "Faço triagem de chamados, ajuste de perfis de usuários e manutenção preventiva e corretiva.",
+     "Causa do \"sistema não abre\": descobri que a conta anterior ficava aberta no MV e criei um script que encerra só o sistema, sem reiniciar o computador.",
      [
+      "sessao",
+      "saude",
+      "auto"
+     ]
+    ],
+    [
+     "Plantão 12x36: sou o primeiro combate da TI. Quando algo para, vou ao setor e restabeleço o atendimento.",
+     [
+      "plantao",
+      "campo"
+     ]
+    ],
+    [
+     "Helpdesk: recebo, trato e registro chamados de 1º nível no GLPI e encaminho o que exige outra equipe.",
+     [
+      "helpdesk",
       "suporte"
      ]
     ],
     [
-     "Automatizo rotinas com Python e PowerShell, como ordens de serviço no GLPI e avisos sonoros.",
+     "Orientação: explico o uso dos sistemas a quem está no atendimento e documento procedimentos para a equipe.",
      [
+      "orientacao",
+      "ensino"
+     ]
+    ],
+    [
+     "Equipamentos: manutenção preventiva e corretiva de computadores e impressoras, em vários setores e andares.",
+     [
+      "equipamentos",
+      "campo"
+     ]
+    ],
+    [
+     "Rede e telefonia: resolvo falhas de cabo, conexão e ramal direto no setor.",
+     [
+      "rede",
+      "campo",
+      "infra"
+     ]
+    ],
+    [
+     "nvCUPS: idealizei e implantei o servidor de impressão da unidade, com painel, auditoria e alertas para mais de 50 impressoras.",
+     [
+      "nvcups",
+      "infra"
+     ]
+    ],
+    [
+     "nvCUPS: desenvolvi o servidor de impressão em Python, FastAPI, PostgreSQL e Docker, com 20 rotinas automáticas em produção.",
+     [
+      "nvcups-codigo",
       "auto",
-      "suporte"
+      "codigo"
      ]
     ],
     [
-     "Criei, como projeto interno, o nvCUPS: servidor de impressão com painel por impressora, setor e usuário.",
+     "Relatório à gestão: envio automático por e-mail com consumo, anomalias e economia em reais.",
      [
-      "infra",
+      "relatorios",
       "dados"
      ]
     ],
     [
-     "Ensaiei ao vivo a recuperação do nvCUPS, com a réplica assumindo a impressão.",
+     "Conferência: comparo o que o sistema registra com o contador físico das impressoras, para a conta fechar.",
      [
+      "conferencia",
+      "dados"
+     ]
+    ],
+    [
+     "Análise de dados: tratei 7,8 milhões de registros de impressão com Python e DuckDB, para medir consumo e apoiar a redução de papel.",
+     [
+      "registros",
+      "dados"
+     ]
+    ],
+    [
+     "Automação: avisos sonoros em PowerShell, que acabaram com o acionamento manual, e ordens de serviço em Python com Selenium.",
+     [
+      "automacao",
+      "auto"
+     ]
+    ],
+    [
+     "Ponto eletrônico: diagnostico a comunicação dos relógios com a rede e acompanho a coleta.",
+     [
+      "ponto",
+      "infra"
+     ]
+    ],
+    [
+     "Continuidade: ensaiei ao vivo a recuperação do nvCUPS, com a réplica assumindo a impressão.",
+     [
+      "continuidade",
       "infra"
      ]
     ]
@@ -429,14 +675,24 @@
      "Coletei, tratei e padronizei dados de faturamento com Python e Pandas, automatizando em dupla o relatório.",
      [
       "dados",
-      "auto"
+      "auto",
+      "codigo",
+      "saude"
      ]
     ],
     [
-     "Levantei requisitos e testei software.",
+     "Fiz análise exploratória para achar padrões e erros de cobrança.",
+     [
+      "dados",
+      "saude"
+     ]
+    ],
+    [
+     "Levantei requisitos com a área e testei software.",
      [
       "suporte",
-      "infra"
+      "infra",
+      "campo"
      ]
     ]
    ]
@@ -449,21 +705,45 @@
    "titulo": "Consultor de Tecnologia autônomo, H.info",
    "itens": [
     [
+     "Treinei equipes de clientes no uso das ferramentas.",
+     [
+      "suporte",
+      "ensino"
+     ]
+    ],
+    [
      "Instalei cabeamento de rede e câmeras de segurança e implantei firewall pfSense em pequenas e médias empresas.",
      [
-      "infra"
+      "infra",
+      "campo"
      ]
     ],
     [
      "Administrei servidores e redes de clientes em Windows e Linux, com uso de AWS e Docker.",
      [
-      "infra"
+      "infra",
+      "codigo"
      ]
     ],
     [
-     "Dei manutenção em computadores e notebooks, suporte técnico, consultoria e treinamento a pequenas e médias empresas, inclusive na pandemia.",
+     "Diagnostiquei e consertei computadores e notebooks, inclusive na pandemia.",
      [
+      "campo",
       "suporte"
+     ]
+    ],
+    [
+     "Dei suporte técnico e consultoria a pequenas e médias empresas, para melhorar sistemas e reduzir custos.",
+     [
+      "suporte",
+      "apoio"
+     ]
+    ],
+    [
+     "Desenvolvi e integrei soluções sob demanda, com AWS e Docker.",
+     [
+      "auto",
+      "codigo"
      ]
     ]
    ]
@@ -482,15 +762,30 @@
      ]
     ],
     [
-     "Cuidei de servidores, ativos de TI, CFTV, telefonia e suporte a ERP (TOTVS).",
+     "Planejei e mantive a rede local, as câmeras e a telefonia fixa e móvel.",
      [
+      "campo",
+      "infra"
+     ]
+    ],
+    [
+     "Dei manutenção preventiva e corretiva em computadores, notebooks e servidores Windows e Linux.",
+     [
+      "campo",
       "suporte"
      ]
     ],
     [
-     "Administrei redes e servidores Windows e Linux e controlei o patrimônio de TI.",
+     "Dei suporte ao ERP TOTVS e aos usuários de todos os departamentos.",
      [
-      "infra"
+      "suporte",
+      "apoio"
+     ]
+    ],
+    [
+     "Controlei os ativos de TI e o patrimônio da empresa.",
+     [
+      "apoio"
      ]
     ]
    ]
@@ -503,22 +798,31 @@
    "titulo": "Analista de Sistemas, Instituto de Olhos do Recife",
    "itens": [
     [
-     "Validei guias médicas e cobranças em XML (TISS e TUSS) e mantive tabelas e dados dos sistemas de saúde.",
-     [
-      "dados"
-     ]
-    ],
-    [
-     "Cuidei da rede e dos sistemas de saúde usados no atendimento.",
-     [
-      "suporte",
-      "infra"
-     ]
-    ],
-    [
-     "Analisei guias médicas e o processo de faturamento e apoiei a integração entre sistemas.",
+     "Inspecionei guias médicas e validei cobranças em XML para os convênios, atuando na prevenção de perdas no faturamento.",
      [
       "dados",
+      "saude"
+     ]
+    ],
+    [
+     "Mantive as tabelas dos sistemas de acordo com as normas da ANS, TISS e TUSS.",
+     [
+      "dados",
+      "saude"
+     ]
+    ],
+    [
+     "Dei suporte ao sistema de saúde WPD e à integração entre sistemas.",
+     [
+      "suporte",
+      "saude"
+     ]
+    ],
+    [
+     "Monitorei e mantive a rede e os sistemas usados no atendimento.",
+     [
+      "infra",
+      "campo",
       "suporte"
      ]
     ]
@@ -534,7 +838,8 @@
     [
      "Fiz manutenção de computadores e eletrônicos em assistência técnica, começando pelo conserto de nobreaks.",
      [
-      "suporte"
+      "suporte",
+      "campo"
      ]
     ]
    ]
@@ -584,6 +889,10 @@
   "visao": [
    "Reconhecimento de expressões faciais",
    "Projeto de estudo com OpenCV que compara três algoritmos: Eigenfaces, Fisherfaces e LBPH."
+  ],
+  "sessao": [
+   "Sessão presa do MV",
+   "Script em PowerShell que encerra só o MV quando a conta anterior ficou aberta, sem reiniciar o computador. Aliviou o chamado \"o sistema não abre\"."
   ]
  },
  "formacao": [

@@ -8,8 +8,12 @@ export interface Vaga {
   frase: string;
   resumo: string;
   focos: string[];
+  /** Atribuições do emprego atual, na ordem em que esta vaga quer ler. */
+  hoje: string[];
   areas: string[];
   forcas: [string, string][];
+  /** Projetos contados por etapa, antes da experiência. Só para vagas de dados. */
+  destaques?: [titulo: string, itens: string[]][];
   projetos: string[];
   competencias: string[];
 }

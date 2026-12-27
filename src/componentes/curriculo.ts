@@ -3,7 +3,7 @@
  * Os fatos ficam em dados/curriculo.json e não mudam. Cada vaga só define o
  * que mostrar primeiro (padrão Estratégia): resumo, forças, ordem dos itens.
  */
-import { escolherItens } from '../calculos/relevancia';
+import { atribuicoes, escolherItens } from '../calculos/relevancia';
 import { $, Formacao, calmo, carregar, el } from '../nucleo/base';
 import { Curriculo, Vaga } from './curriculo-tipos';
 import { crescimento, linhaDoTempo, rosca } from './curriculo-graficos';
@@ -17,7 +17,13 @@ function montarFolha(c: Curriculo, v: Vaga): HTMLElement[] {
   };
   const lista = (itens: string[], classe = '') => {
     const u = el('ul', null, classe);
-    itens.forEach(i => u.append(el('li', i)));
+    itens.forEach(i => {
+      const li = el('li'),
+        [, frente, resto] = i.match(/^([^:.]{3,34}): (.+)$/) ?? [];
+      if (frente && !classe) li.append(el('b', `${frente}: `), resto);
+      else li.textContent = i;
+      u.append(li);
+    });
     return u;
   };
   const topo = el('header');
@@ -37,7 +43,14 @@ function montarFolha(c: Curriculo, v: Vaga): HTMLElement[] {
     const d = el('div', null, 'emprego'),
       h = el('p');
     h.append(el('b', e.titulo), el('span', e.periodo));
-    d.append(h, lista(escolherItens(e.itens, v.focos, i ? 2 : 3)));
+    d.append(h, lista(i ? escolherItens(e.itens, v.focos, 2) : atribuicoes(e.itens, v.hoje)));
+    return d;
+  });
+  const destaques = (v.destaques ?? []).map(([titulo, itens]) => {
+    const d = el('div', null, 'emprego'),
+      h = el('p');
+    h.append(el('b', titulo));
+    d.append(h, lista(itens));
     return d;
   });
   const proj = v.projetos.map(id => {
@@ -48,8 +61,9 @@ function montarFolha(c: Curriculo, v: Vaga): HTMLElement[] {
   return [
     topo,
     bloco('Por que me chamar', forcas),
+    ...(destaques.length ? [bloco('Projetos de dados', ...destaques)] : []),
     bloco('Experiência', ...exp),
-    bloco('Projetos', ...proj),
+    bloco(destaques.length ? 'Outros projetos' : 'Projetos', ...proj),
     bloco('Competências', lista(v.competencias, 'colunas')),
     bloco('Formação', lista(c.formacao)),
     bloco('Certificações', lista(c.certificacoes)),

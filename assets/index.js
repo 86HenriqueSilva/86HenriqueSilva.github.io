@@ -60,6 +60,9 @@
   function escolherItens(itens, focos, limite) {
     return itens.map(([texto, marcas]) => ({ texto, valor: peso(marcas, focos) })).sort((a, b) => b.valor - a.valor).slice(0, limite).filter((item, i) => i === 0 || item.valor > 0).map((item) => item.texto);
   }
+  function atribuicoes(itens, nomes) {
+    return nomes.flatMap((nome) => itens.filter(([, marcas]) => marcas[0] === nome).map(([texto]) => texto));
+  }
 
   // src/componentes/curriculo-graficos.ts
   var NS = "http://www.w3.org/2000/svg";
@@ -136,7 +139,12 @@
     };
     const lista = (itens, classe = "") => {
       const u = el("ul", null, classe);
-      itens.forEach((i) => u.append(el("li", i)));
+      itens.forEach((i) => {
+        const li = el("li"), [, frente, resto] = i.match(/^([^:.]{3,34}): (.+)$/) ?? [];
+        if (frente && !classe) li.append(el("b", `${frente}: `), resto);
+        else li.textContent = i;
+        u.append(li);
+      });
       return u;
     };
     const topo = el("header");
@@ -155,7 +163,13 @@
     const exp = c.experiencias.map((e, i) => {
       const d = el("div", null, "emprego"), h = el("p");
       h.append(el("b", e.titulo), el("span", e.periodo));
-      d.append(h, lista(escolherItens(e.itens, v.focos, i ? 2 : 3)));
+      d.append(h, lista(i ? escolherItens(e.itens, v.focos, 2) : atribuicoes(e.itens, v.hoje)));
+      return d;
+    });
+    const destaques = (v.destaques ?? []).map(([titulo2, itens]) => {
+      const d = el("div", null, "emprego"), h = el("p");
+      h.append(el("b", titulo2));
+      d.append(h, lista(itens));
       return d;
     });
     const proj = v.projetos.map((id) => {
@@ -166,8 +180,9 @@
     return [
       topo,
       bloco("Por que me chamar", forcas),
+      ...destaques.length ? [bloco("Projetos de dados", ...destaques)] : [],
       bloco("Experiência", ...exp),
-      bloco("Projetos", ...proj),
+      bloco(destaques.length ? "Outros projetos" : "Projetos", ...proj),
       bloco("Competências", lista(v.competencias, "colunas")),
       bloco("Formação", lista(c.formacao)),
       bloco("Certificações", lista(c.certificacoes))

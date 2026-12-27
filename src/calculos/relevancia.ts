@@ -15,3 +15,8 @@ export function escolherItens(itens: Item[], focos: string[], limite: number): s
     .filter((item, i) => i === 0 || item.valor > 0)
     .map(item => item.texto);
 }
+
+/** Atribuições escolhidas a dedo para a vaga. O nome é a primeira marca de cada item. */
+export function atribuicoes(itens: Item[], nomes: string[]): string[] {
+  return nomes.flatMap(nome => itens.filter(([, marcas]) => marcas[0] === nome).map(([texto]) => texto));
+}

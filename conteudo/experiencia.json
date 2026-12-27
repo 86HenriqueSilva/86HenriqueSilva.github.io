@@ -2,14 +2,17 @@
   {
     "id": "fgh",
     "periodo": "2024 até hoje",
-    "cargo": "Técnico de informática",
+    "cargo": "Técnico de informática, plantonista",
     "local": "Hospital Nossa Senhora das Graças (Hospital Alfa), FGH",
-    "resumo": "Atendo usuários em 1º nível, de plantão. Por iniciativa própria, criei o nvCUPS e automatizei os avisos sonoros. Contribuí para a acreditação ONA Nível 1.",
+    "resumo": "Sou o primeiro combate da TI no plantão: MV, chamados, rede, telefonia, impressão e computadores. Por iniciativa própria, criei o nvCUPS e automatizei os avisos sonoros. Contribuí para a acreditação ONA Nível 1.",
     "atividades": [
-      "Atendo equipes clínicas e administrativas, em regime de plantão.",
-      "Faço a triagem dos chamados e procuro a causa do problema.",
-      "Ajusto perfis de usuários no MV SOUL.",
-      "Faço manutenção preventiva e corretiva de computadores e equipamentos.",
+      "Atendo usuários do MV SOUL e do MV PEP, das equipes clínicas às administrativas.",
+      "Vou ao setor quando algo para e restabeleço o atendimento.",
+      "Faço a triagem, trato e registro os chamados de 1º nível no GLPI.",
+      "Ajusto perfis de usuários.",
+      "Cuido de cabos de rede, telefonia, impressoras e computadores.",
+      "Diagnostico a comunicação dos relógios de ponto com a rede.",
+      "Trato dados em Python para medir consumo e apoiar a redução de papel.",
       "Escrevo scripts em Python e PowerShell para tarefas que se repetem.",
       "Documento procedimentos para a equipe repetir com segurança."
     ]
