@@ -84,6 +84,15 @@ class TesteDoSite(unittest.TestCase):
             with self.subTest(arquivo):
                 self.assertTrue((RAIZ / arquivo).exists())
 
+    def test_impressao_mostra_so_o_curriculo(self):
+        """A capa já saiu no PDF uma vez. Tudo o que não é currículo precisa ficar escondido."""
+        estilo = (RAIZ / "assets" / "estilo.css").read_text(encoding="utf-8")
+        impressao = estilo.split("@media print {", 1)[1]
+        escondidos = impressao.split("display: none", 1)[0]
+        for seletor in ("main:has(> #curriculo) > :not(#curriculo)", "body:has(#curriculo) > :not(main)"):
+            with self.subTest(seletor):
+                self.assertIn(seletor, escondidos)
+
     def test_nada_sensivel_foi_publicado(self):
         proibidos = {
             "endereço de rede interna": r"\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))(?:\.\d{1,3}){2,3}\b",

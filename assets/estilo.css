@@ -1006,6 +1006,11 @@ code {
   size: A4;
   margin: 15mm 16mm;
 }
+/* Página sem margem: o navegador não tem onde escrever data, título e endereço. */
+@page curriculo {
+  size: A4;
+  margin: 0;
+}
 @media print {
   :root {
     color-scheme: light;
@@ -1016,13 +1021,19 @@ code {
   .menu,
   .abertura,
   .sem-rede,
-  main > section:not(#curriculo),
+  main:has(> #curriculo) > :not(#curriculo),
+  body:has(#curriculo) > :not(main),
   .nao {
     display: none !important;
   }
   #curriculo {
+    page: curriculo;
     padding: 0;
+    border: 0;
     background: #fff;
+  }
+  #curriculo > .in {
+    padding: 0;
   }
   .in {
     max-width: none;
@@ -1034,7 +1045,11 @@ code {
     height: auto;
     max-height: none;
     overflow: visible;
-    padding: 0;
+    /* A margem fica na folha e se repete em cada página. */
+    padding: 13mm 16mm;
+    border: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     font-size: 11pt;
     line-height: 1.36;
   }

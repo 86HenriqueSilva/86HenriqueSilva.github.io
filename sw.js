@@ -3,7 +3,7 @@
  * Estratégia "rede primeiro": com internet, vale sempre a versão mais nova.
  * Sem internet, entra a cópia guardada.
  */
-const CAIXA = 'henrique-50d6f2a8c1';
+const CAIXA = 'henrique-ed104afee6';
 const ESSENCIAL = [
   "./",
   "icone.svg",
