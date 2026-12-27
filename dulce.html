@@ -17,8 +17,8 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=4d93fe3375">
-<link rel="stylesheet" href="assets/projetos.css?v=4d93fe3375">
+<link rel="stylesheet" href="assets/estilo.css?v=50d6f2a8c1">
+<link rel="stylesheet" href="assets/projetos.css?v=50d6f2a8c1">
 
 </head>
 <body class="proj">
@@ -49,6 +49,31 @@
     <ol class="etapas" id="etapas"></ol>
     <p class="detalhe" id="detalhe" aria-live="polite"></p>
     <p class="nota">Simulação acelerada da sequência real.</p>
+  </div>
+</section>
+<section class="band" id="origem">
+  <div class="in">
+    <div class="cab">
+      <h2>De 34 scripts soltos a uma plataforma</h2>
+      <p>Durante anos juntei análises em arquivos separados, cada um com duas ou três versões. Funcionava enquanto eu
+        lembrava de rodar. Em 2026 parei, li todos e decidi o destino de cada um.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table class="tab larga">
+        <thead>
+          <tr><th>Antes</th><th>Hoje</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>34 scripts em 15 pastas, com versões repetidas</td><td>13 módulos, um para cada pergunta</td></tr>
+          <tr><td>Um único arquivo CSV</td><td>PostgreSQL com 34 tabelas ligadas entre si</td></tr>
+          <tr><td>Eu digitava os resultados</td><td>O sistema busca, confere e grava</td></tr>
+          <tr><td>Eu precisava lembrar de rodar</td><td>Roda a cada 15 minutos</td></tr>
+          <tr><td>Se quebrasse, ninguém sabia</td><td>Cada execução deixa registro de início, fim e resultado</td></tr>
+          <tr><td>Nenhum teste</td><td>276 testes automatizados</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Nenhuma ideia se perdeu na mudança. O que saiu foi a repetição.</p>
   </div>
 </section>
 <section class="band" id="perguntas">
@@ -189,6 +214,48 @@
     </div>
   </div>
 </section>
+<section class="band tinta" id="licoes">
+  <div class="in">
+    <div class="cab">
+      <h2>O que a inteligência artificial me ensinou</h2>
+      <p>Treinei árvores de decisão, uma rede neural e um leitor de sequências. Aprendi mais com o que eles não
+        conseguiram fazer.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>O modelo que se recusou a aprender</dt>
+        <dd>Em 13 de 26 rodadas, a melhor versão do LightGBM tinha uma ou duas árvores. Ele estava dizendo que não
+          havia padrão para encontrar. Saber ouvir isso também é análise.</dd>
+      </div>
+      <div>
+        <dt>A sorte também parece talento</dt>
+        <dd>Em uma das contagens, o próprio sorteio às cegas passou da nota mínima: 1.385 acertos, contra 1.382
+          exigidos. Quem testa muito sempre encontra um campeão falso.</dd>
+      </div>
+      <div>
+        <dt>Um erro na décima quarta casa decimal</dt>
+        <dd>Um arredondamento minúsculo fez o teste anunciar que alguém tinha vencido o acaso. Achei antes da rodada
+          oficial. Se fosse depois, eu teria divulgado uma descoberta falsa.</dd>
+      </div>
+      <div>
+        <dt>Laboratório de um lado, produção do outro</dt>
+        <dd>As redes neurais, pesadas, ficam no laboratório. Só o que é leve e passou nos testes de código entra no
+          sistema que roda sozinho.</dd>
+      </div>
+    </dl>
+    <h3 class="titulo-codigo">A correção, em poucas linhas</h3>
+    <pre tabindex="0"><code>GANHO_MINIMO = 1e-9  # abaixo disso é arredondamento, não é mérito
+
+
+def venceu_o_acaso(perda_modelo, perda_acaso, competidores):
+    """Só vence quem melhora de verdade, e a exigência cresce com o número de tentativas."""
+    ganhos = perda_acaso - perda_modelo
+    ganhos[abs(ganhos) &lt; GANHO_MINIMO] = 0
+    exigencia = 0.05 / competidores  # correção de Bonferroni
+    return chance_de_ser_sorte(ganhos) &lt; exigencia</code></pre>
+    <p class="nota">Versão simplificada, para explicar a técnica.</p>
+  </div>
+</section>
 <section class="band nevoa" id="acaso">
   <div class="in">
     <div class="cab">
@@ -205,6 +272,73 @@
       depois.</p>
     <p class="nota">O mesmo cuidado vale para vendas, estoque ou atendimento: separar o que é sinal do que é sorte
       antes de decidir.</p>
+  </div>
+</section>
+<section class="band" id="finalidade">
+  <div class="in duo-texto">
+    <h2>Para que ela serve</h2>
+    <div>
+      <p>Ela responde a uma pergunta que vale para qualquer negócio: <b>isto é um padrão de verdade ou só
+        coincidência?</b> Para isso, faz sozinha o trabalho completo de dados: busca, confere, organiza, testa, explica
+        e entrega.</p>
+      <p>Também é a minha sala de aula. Banco de dados, Docker, estatística e inteligência artificial deixaram de ser
+        teoria quando precisei que tudo funcionasse junto, todos os dias. Uso IA também para estudar e escrever código,
+        mas confiro cada resultado com testes e com o dado original.</p>
+      <p>O que ela não faz é prometer resultado. Nenhum modelo adivinha um sorteio justo, e mostrar isso com números é
+        parte da entrega.</p>
+    </div>
+  </div>
+</section>
+<section class="band grafite" id="prova">
+  <div class="in">
+    <div class="cab">
+      <h2>Falar que funciona é fácil. Aqui está o registro.</h2>
+      <p>O sistema anota a duração de cada etapa. Foi assim que defini os limites: olhando o pior caso, e não a
+        média.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+      <table class="tab medidas-ciclo">
+        <thead>
+          <tr><th>Etapa</th><th>Execuções</th><th>Média</th><th>Pior caso</th><th>Limite</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Buscar resultados novos</td><td>992</td><td>6,4 s</td><td>13,8 s</td><td>120 s</td></tr>
+          <tr><td>Recalcular as estatísticas</td><td>991</td><td>53,4 s</td><td>93,4 s</td><td>300 s</td></tr>
+          <tr><td>Conferir as previsões</td><td>991</td><td>0,5 s</td><td>2,8 s</td><td>60 s</td></tr>
+          <tr><td>Treinar e prever</td><td>196</td><td>0,3 s</td><td>27,4 s</td><td>300 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Medição de 30 de outubro de 2026. A última etapa quase sempre leva um instante, porque só trabalha
+      quando chega resultado novo. Quando chega, ela treina de novo com toda a história.</p>
+  </div>
+</section>
+<section class="band" id="escolhas">
+  <div class="in">
+    <div class="cab">
+      <h2>Cada escolha teve uma alternativa</h2>
+      <p>Tecnologia não é enfeite. Para cada peça, sei dizer o que ficou de fora e por quê.</p>
+    </div>
+    <dl class="ficha">
+      <div>
+        <dt>Contêineres, em vez de várias máquinas virtuais</dt>
+        <dd>Cada máquina extra gastaria até 2 GB de memória só para existir. O equipamento tem 16.</dd>
+      </div>
+      <div>
+        <dt>systemd, em vez de um programa em loop</dt>
+        <dd>O loop morre e ninguém percebe. O systemd só chama a próxima etapa se a anterior deu certo, e encerra o que
+          travar.</dd>
+      </div>
+      <div>
+        <dt>PostgreSQL, em vez de planilha ou CSV</dt>
+        <dd>Quatro etapas leem e gravam. Era preciso garantir o tudo ou nada e impedir que duas rodem juntas.</dd>
+      </div>
+      <div>
+        <dt>Recalcular tudo, em vez de atualizar pedaços</dt>
+        <dd>Custa cerca de um minuto por ciclo e elimina uma família inteira de erros: a de esquecer de atualizar uma
+          parte.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 <section class="band tinta">
@@ -270,6 +404,6 @@
   </div>
 </section>
 </main>
-<script src="assets/dulce.js?v=4d93fe3375"></script>
+<script src="assets/dulce.js?v=50d6f2a8c1"></script>
 </body>
 </html>

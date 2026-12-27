@@ -17,8 +17,8 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=4d93fe3375">
-<link rel="stylesheet" href="assets/estudos.css?v=4d93fe3375">
+<link rel="stylesheet" href="assets/estilo.css?v=50d6f2a8c1">
+<link rel="stylesheet" href="assets/estudos.css?v=50d6f2a8c1">
 
 </head>
 <body class="b">
@@ -45,6 +45,25 @@
   <p>Sou técnico de plantão, no atendimento de primeiro nível. Não cuido dos servidores do hospital, mas a
     implementação deste é minha: vi o problema de perto, tive a oportunidade de propor uma solução e construí o
     nvCUPS.</p>
+  <h3>Antes e depois</h3>
+  <p>O antigo contava as impressões com o <a href="https://sourceforge.net/projects/jasmine.berlios">JASmine</a>, um
+    programa de código aberto que cumpriu o papel dele por anos. Não guardei telas, mas a diferença cabe em uma
+    tabela.</p>
+  <div class="scroll" tabindex="0" role="group" aria-label="Tabela">
+    <table class="tab larga">
+      <thead>
+        <tr><th>O que muda</th><th>Com o JASmine</th><th>Com o nvCUPS</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Sistema</th><td>CentOS, já sem atualizações</td><td>Ubuntu Server, com suporte</td></tr>
+        <tr><th>Tecnologia</th><td>Perl, PHP e MySQL</td><td>Python, FastAPI, PostgreSQL e Docker</td></tr>
+        <tr><th>Falha de impressão</th><td>Não aparecia no registro</td><td>Fica registrada e gera alerta</td></tr>
+        <tr><th>Espaço em disco</th><td>Limpeza à mão</td><td>Limpeza automática toda madrugada</td></tr>
+        <tr><th>Visão para a gestão</th><td>Contagem simples</td><td>Setor, custo, papel poupado e anomalias</td></tr>
+        <tr><th>Manutenção</th><td>Comando no terminal</td><td>Botão no painel, com registro de quem pediu</td></tr>
+      </tbody>
+    </table>
+  </div>
   <h2>O objetivo</h2>
   <p>Trocar tudo sem interromper o hospital, e fazer cada impressão virar informação útil para a gestão, respeitando
     a privacidade.</p>
@@ -113,6 +132,19 @@
     <a href="imagens/nvcups-manutencao.jpg"><img src="imagens/nvcups-manutencao.jpg" width="1760" height="1100" loading="lazy" alt="Tela de manutenção com ações em cartões, separadas por risco: destravar fila, folha de teste, ficha técnica e varredura"></a>
     <figcaption><b>Manutenção.</b> Destravar uma fila deixou de depender de quem sabe o comando.</figcaption>
   </figure>
+  <h3>O que acontece quando alguém aperta o botão</h3>
+  <p>A tela não mexe no servidor. Ela deixa um pedido, e outro programa, separado, confere e executa. Por isso nada
+    precisa ser reiniciado, e a impressão dos outros continua.</p>
+  <div class="painel-ex">
+    <button class="btn azul" id="pedir">Destravar a fila da Recepção</button>
+    <ol class="pedido" id="pedido">
+      <li><b>Pedido gravado</b><span>Quem pediu, quando e por quê ficam no banco.</span></li>
+      <li><b>Conferido</b><span>Só passa o que está na lista de ações permitidas.</span></li>
+      <li><b>Executado</b><span>Em segundo plano e com tempo máximo. Fechar o navegador não interrompe.</span></li>
+      <li><b>Registrado</b><span>O resultado volta para a tela, tenha dado certo ou não.</span></li>
+    </ol>
+    <p class="leitura" id="pedido-fim" aria-live="polite">Aperte o botão e acompanhe.</p>
+  </div>
   <h3>A impressora conta uma coisa. O sistema conta outra?</h3>
   <p>Cada impressora tem um contador físico, como o hodômetro de um carro. Comparo esse número com o que passou pelo
     servidor. Se a impressora rodou mais, alguém está imprimindo direto nela, sem registro.</p>
@@ -205,6 +237,6 @@
   </div>
 </section>
 </main>
-<script src="assets/caso-nvcups.js?v=4d93fe3375"></script>
+<script src="assets/caso-nvcups.js?v=50d6f2a8c1"></script>
 </body>
 </html>

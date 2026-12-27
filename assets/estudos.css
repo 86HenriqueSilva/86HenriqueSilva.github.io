@@ -950,3 +950,45 @@
   border-color: #ffcb0c;
   color: #fff;
 }
+
+/* Tabelas de comparação: texto corrido nas células */
+.tab.larga th,
+.tab.larga td {
+  white-space: normal;
+  vertical-align: top;
+  padding-right: 20px;
+}
+
+/* Demonstração do pedido de manutenção */
+.pedido {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.pedido li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 12px 0 12px 16px;
+  border-left: 6px solid var(--line);
+  transition: border-color 0.3s;
+}
+.pedido li.ok {
+  border-left-color: #1c8a4b;
+}
+@media (max-width: 560px) {
+  .pedido li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .tab.larga {
+    font-size: 15px;
+    table-layout: fixed;
+  }
+  .tab.larga th,
+  .tab.larga td {
+    padding-right: 10px;
+    overflow-wrap: break-word;
+  }
+}

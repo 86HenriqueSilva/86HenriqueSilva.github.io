@@ -694,3 +694,25 @@ pre code {
     font-size: 12px;
   }
 }
+
+/* Tabelas de comparação: texto corrido nas células */
+.tab.larga th,
+.tab.larga td {
+  white-space: normal;
+  vertical-align: top;
+  padding-right: 20px;
+}
+.titulo-codigo {
+  margin: 44px 0 14px;
+}
+@media (max-width: 560px) {
+  .tab.larga {
+    font-size: 15px;
+    table-layout: fixed;
+  }
+  .tab.larga th,
+  .tab.larga td {
+    padding-right: 10px;
+    overflow-wrap: break-word;
+  }
+}

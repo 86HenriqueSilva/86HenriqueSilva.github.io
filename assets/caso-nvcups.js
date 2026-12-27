@@ -196,8 +196,28 @@
     });
   }
 
+  // src/componentes/pedido.ts
+  var PASSO = 900;
+  function iniciarPedido() {
+    const botao = $("pedir"), fim = $("pedido-fim"), etapas = [...$("pedido").children];
+    botao.onclick = () => {
+      botao.disabled = true;
+      fim.textContent = "Pedido enviado. A impressão das outras filas continua.";
+      etapas.forEach((e) => e.classList.remove("ok"));
+      etapas.forEach((etapa, i) => setTimeout(() => etapa.classList.add("ok"), PASSO * (i + 1)));
+      setTimeout(
+        () => {
+          fim.textContent = "Fila destravada. O servidor não foi reiniciado.";
+          botao.disabled = false;
+        },
+        PASSO * (etapas.length + 1)
+      );
+    };
+  }
+
   // src/paginas/caso-nvcups.ts
   iniciarContato();
   iniciarNobreak();
   iniciarImpressao();
+  iniciarPedido();
 })();
