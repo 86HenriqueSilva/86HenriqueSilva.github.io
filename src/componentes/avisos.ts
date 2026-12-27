@@ -1,17 +1,18 @@
 /**
- * Um dia de avisos sonoros no hospital.
+ * Um dia de avisos sonoros no Hospital Cassiopeia, que é fictício.
  * Reproduz a regra do script em PowerShell: horários fixos mais 20 avisos
  * sorteados por dia, sem deixar nenhum áudio tocar mais que os outros.
  */
 import { $, ajustar, animar, calmo, el } from '../nucleo/base';
+import { iniciarGravacoes } from './gravacoes';
 
 const AUDIOS = [
-    'Crachá do acompanhante',
-    'Gratuidade do SUS',
-    'Proibido fumar',
-    'Proibida a venda',
-    'Cuidado com pertences',
-    'Risco de queda',
+    'Higiene das mãos',
+    'Silêncio, por favor',
+    'Pulseira de identificação',
+    'Horário de visita',
+    'Prioridade no elevador',
+    'Doação de sangue',
   ],
   CORES = ['#0b4dff', '#e5361f', '#0b7a45', '#8a3ffc', '#b25e00', '#00798c'];
 const FIXOS = [9, 10, 11, 13, 14, 15, 16],
@@ -53,15 +54,18 @@ export function iniciarAvisos() {
   new ResizeObserver(() => {
     [g, l, h] = ajustar(c);
   }).observe(c);
-  const placar = AUDIOS.map((n, i) => {
+  // As boas-vindas abrem a lista: são o aviso fixo, marcado com -1 na agenda do dia.
+  const linhas: HTMLElement[] = [];
+  const placar = [-1, ...AUDIOS.keys()].map(audio => {
     const li = el('li'),
-      p = el('i'),
-      b = el('b', '0');
-    p.style.background = CORES[i];
-    li.append(p, el('span', n), b);
+      conta = el('b', '0');
+    li.style.setProperty('--cor', CORES[audio] ?? '#1f2024');
+    li.append(el('i'), el('span', AUDIOS[audio] ?? 'Boas-vindas'), conta);
     $('placar-audio').append(li);
-    return b;
+    linhas.push(li);
+    return { audio, conta };
   });
+  const silenciar = iniciarGravacoes(linhas);
   const sino = (n: number) => {
     if (!audio) return;
     const t = audio.currentTime;
@@ -80,10 +84,11 @@ export function iniciarAvisos() {
   const relogio = (v: number) =>
     `${String(Math.floor(v)).padStart(2, '0')}:${String(Math.floor((v % 1) * 60)).padStart(2, '0')}`;
   const contar = () =>
-    placar.forEach((b, i) => {
-      b.textContent = String(dia.filter(a => a.audio === i && a.hora <= hora).length);
+    placar.forEach(({ audio, conta }) => {
+      conta.textContent = String(dia.filter(a => a.audio === audio && a.hora <= hora).length);
     });
   rodar.onclick = () => {
+    silenciar();
     dia = montarDia();
     hora = ABRE;
     proximo = 0;
@@ -100,7 +105,7 @@ export function iniciarAvisos() {
       sino(-1);
     }
     som.setAttribute('aria-pressed', String(!!audio));
-    som.textContent = audio ? 'Desligar o som' : 'Ligar o som';
+    som.textContent = audio ? 'Desligar o sinal' : 'Ligar o sinal';
   };
   animar(c, dt => {
     if (andando) {
@@ -108,13 +113,13 @@ export function iniciarAvisos() {
       while (proximo < dia.length && dia[proximo].hora <= hora) {
         const a = dia[proximo++];
         sino(a.audio);
-        falando.textContent = `${relogio(a.hora)} ${a.audio < 0 ? 'Ouvidoria' : AUDIOS[a.audio]}`;
+        falando.textContent = `${relogio(a.hora)} ${a.audio < 0 ? 'Boas-vindas' : AUDIOS[a.audio]}`;
       }
       if (hora >= FECHA) {
         andando = false;
         rodar.disabled = false;
         rodar.textContent = 'Rodar outro dia';
-        falando.textContent = 'Fim do dia. Cada áudio tocou 3 ou 4 vezes, e tudo ficou registrado.';
+        falando.textContent = 'Fim do dia. Nenhum aviso sorteado passou de 4 vezes, e tudo ficou registrado.';
       }
       contar();
     }

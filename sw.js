@@ -3,7 +3,7 @@
  * Estratégia "rede primeiro": com internet, vale sempre a versão mais nova.
  * Sem internet, entra a cópia guardada.
  */
-const CAIXA = 'henrique-15ba82f701';
+const CAIXA = 'henrique-f05beb1c1b';
 const ESSENCIAL = [
   "./",
   "icone.svg",
@@ -35,6 +35,7 @@ const ESSENCIAL = [
   "fontes/anybody.woff2",
   "fontes/jetbrains.woff2",
   "fontes/schibsted.woff2",
+  "dados/avisos.json",
   "dados/certificados.json",
   "dados/churn.json",
   "dados/curriculo.json",
@@ -55,6 +56,6 @@ self.addEventListener('install', e => { e.waitUntil(caches.open(CAIXA).then(c =>
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(n => Promise.all(n.filter(k => k !== CAIXA).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copia = r.clone(); caches.open(CAIXA).then(c => c.put(e.request, copia)); } return r; })
+  e.respondWith(fetch(e.request).then(r => { if (r.status === 200) { const copia = r.clone(); caches.open(CAIXA).then(c => c.put(e.request, copia)); } return r; })
     .catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error())));
 });

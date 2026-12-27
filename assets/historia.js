@@ -50,14 +50,80 @@
     return [g, l, a];
   }
 
+  // src/componentes/gravacoes.ts
+  var SVG = "http://www.w3.org/2000/svg";
+  function desenhar(picos) {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", `0 0 ${picos.length * 4} 28`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const barras = picos.map((p, i) => {
+      const r = document.createElementNS(SVG, "rect"), alt = Math.max(2, p * 28);
+      Object.entries({ x: i * 4, y: 14 - alt / 2, width: 2.6, height: alt }).forEach(
+        ([k, v]) => r.setAttribute(k, String(v))
+      );
+      svg.append(r);
+      return r;
+    });
+    return { svg, avancar: (f) => barras.forEach((b, i) => b.classList.toggle("foi", i / barras.length < f)) };
+  }
+  function iniciarGravacoes(linhas) {
+    const som = new Audio();
+    som.preload = "none";
+    let soltar = () => {
+    };
+    const parar = () => {
+      som.pause();
+      soltar();
+      soltar = () => {
+      };
+    };
+    void carregar("avisos").then(
+      (gravacoes) => gravacoes.forEach((gravacao, i) => {
+        const botao = el("button", null, "ouvir"), { svg, avancar } = desenhar(gravacao.picos), rotulo = (toca) => {
+          botao.setAttribute(
+            "aria-label",
+            toca ? `Parar: ${gravacao.nome}` : `Ouvir: ${gravacao.nome}, ${gravacao.segundos} segundos`
+          );
+          botao.classList.toggle("tocando", toca);
+        };
+        rotulo(false);
+        botao.onclick = () => {
+          const eraEste = botao.classList.contains("tocando");
+          parar();
+          if (eraEste) return;
+          som.src = gravacao.arquivo;
+          som.ontimeupdate = () => avancar(som.currentTime / gravacao.segundos);
+          som.onended = parar;
+          soltar = () => {
+            som.ontimeupdate = null;
+            rotulo(false);
+            avancar(0);
+          };
+          rotulo(true);
+          som.play().catch(parar);
+        };
+        linhas[i].querySelector("i")?.replaceWith(botao);
+        linhas[i].append(svg);
+        if (gravacao.texto) {
+          const caixa = el("details");
+          caixa.append(el("summary", "Ler o aviso"), el("p", gravacao.texto));
+          linhas[i].append(caixa);
+        }
+      })
+    ).catch(() => {
+    });
+    return parar;
+  }
+
   // src/componentes/avisos.ts
   var AUDIOS = [
-    "Crachá do acompanhante",
-    "Gratuidade do SUS",
-    "Proibido fumar",
-    "Proibida a venda",
-    "Cuidado com pertences",
-    "Risco de queda"
+    "Higiene das mãos",
+    "Silêncio, por favor",
+    "Pulseira de identificação",
+    "Horário de visita",
+    "Prioridade no elevador",
+    "Doação de sangue"
   ];
   var CORES = ["#0b4dff", "#e5361f", "#0b7a45", "#8a3ffc", "#b25e00", "#00798c"];
   var FIXOS = [9, 10, 11, 13, 14, 15, 16];
@@ -80,13 +146,16 @@
     new ResizeObserver(() => {
       [g, l, h] = ajustar(c);
     }).observe(c);
-    const placar = AUDIOS.map((n, i) => {
-      const li = el("li"), p = el("i"), b = el("b", "0");
-      p.style.background = CORES[i];
-      li.append(p, el("span", n), b);
+    const linhas = [];
+    const placar = [-1, ...AUDIOS.keys()].map((audio2) => {
+      const li = el("li"), conta = el("b", "0");
+      li.style.setProperty("--cor", CORES[audio2] ?? "#1f2024");
+      li.append(el("i"), el("span", AUDIOS[audio2] ?? "Boas-vindas"), conta);
       $("placar-audio").append(li);
-      return b;
+      linhas.push(li);
+      return { audio: audio2, conta };
     });
+    const silenciar = iniciarGravacoes(linhas);
     const sino = (n) => {
       if (!audio) return;
       const t = audio.currentTime;
@@ -102,10 +171,11 @@
       });
     };
     const relogio = (v) => `${String(Math.floor(v)).padStart(2, "0")}:${String(Math.floor(v % 1 * 60)).padStart(2, "0")}`;
-    const contar = () => placar.forEach((b, i) => {
-      b.textContent = String(dia.filter((a) => a.audio === i && a.hora <= hora).length);
+    const contar = () => placar.forEach(({ audio: audio2, conta }) => {
+      conta.textContent = String(dia.filter((a) => a.audio === audio2 && a.hora <= hora).length);
     });
     rodar.onclick = () => {
+      silenciar();
       dia = montarDia();
       hora = ABRE;
       proximo = 0;
@@ -122,7 +192,7 @@
         sino(-1);
       }
       som.setAttribute("aria-pressed", String(!!audio));
-      som.textContent = audio ? "Desligar o som" : "Ligar o som";
+      som.textContent = audio ? "Desligar o sinal" : "Ligar o sinal";
     };
     animar(c, (dt) => {
       if (andando) {
@@ -130,13 +200,13 @@
         while (proximo < dia.length && dia[proximo].hora <= hora) {
           const a = dia[proximo++];
           sino(a.audio);
-          falando.textContent = `${relogio(a.hora)} ${a.audio < 0 ? "Ouvidoria" : AUDIOS[a.audio]}`;
+          falando.textContent = `${relogio(a.hora)} ${a.audio < 0 ? "Boas-vindas" : AUDIOS[a.audio]}`;
         }
         if (hora >= FECHA) {
           andando = false;
           rodar.disabled = false;
           rodar.textContent = "Rodar outro dia";
-          falando.textContent = "Fim do dia. Cada áudio tocou 3 ou 4 vezes, e tudo ficou registrado.";
+          falando.textContent = "Fim do dia. Nenhum aviso sorteado passou de 4 vezes, e tudo ficou registrado.";
         }
         contar();
       }

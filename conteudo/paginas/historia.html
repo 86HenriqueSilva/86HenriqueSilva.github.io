@@ -119,16 +119,17 @@
     <div class="cab">
       <h2>O hospital fala na hora certa</h2>
       <p>Escrevi em PowerShell o sistema que toca os avisos sonoros. São horários fixos mais 20 avisos sorteados por
-        dia, sem repetir demais nenhum, e tudo fica registrado.</p>
+        dia, sem repetir demais nenhum, e tudo fica registrado. Ouça como funciona no Hospital Cassiopeia, que
+        inventei para esta demonstração.</p>
     </div>
     <canvas id="dia" role="img" aria-label="Linha do dia, das 7h30 às 22h, com cada aviso sonoro"></canvas>
     <div class="barra-dia">
       <button class="btn escuro" id="rodar-dia">Rodar um
-        dia</button><button class="btn branco" id="som" aria-pressed="false">Ligar o som</button>
-      <p id="falando" aria-live="polite">Barras escuras são os avisos fixos da Ouvidoria.</p>
+        dia</button><button class="btn branco" id="som" aria-pressed="false">Ligar o sinal</button>
+      <p id="falando" aria-live="polite">Barras escuras são os avisos fixos. Aperte um botão abaixo para ouvir.</p>
     </div>
     <ul id="placar-audio"></ul>
-    <p class="nota">Simulação com a mesma regra do script. O som é um sinal gerado aqui, e não a gravação original.
+    <p class="nota">Simulação com a mesma regra do script. O número mostra quantas vezes cada aviso tocou no dia. O hospital e os textos são fictícios, e a voz foi gerada por computador.
       <a href="https://github.com/86HenriqueSilva/execucao_de_audio_powershell">Ver o código</a></p>
   </div>
 </section>
