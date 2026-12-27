@@ -1547,6 +1547,12 @@ code {
   border-top: 2px solid var(--line);
   padding: 18px 0 26px;
 }
+.enredo {
+  margin-bottom: 40px;
+}
+.sol .ficha div {
+  border-color: #1f2024;
+}
 .grafite .ficha div,
 .noite .ficha div {
   border-color: #50535c;
