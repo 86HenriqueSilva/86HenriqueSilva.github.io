@@ -46,6 +46,11 @@
     });
   }
 
+  // src/calculos/onda.ts
+  var PAUSA = 0.4;
+  var PARTE_LIGADA = 1 - 2 * Math.asin(PAUSA) / Math.PI;
+  var PICO_DEGRAUS = Math.sqrt(0.5 / PARTE_LIGADA);
+
   // src/nucleo/energia.ts
   function iniciarNobreak() {
     const secao = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
@@ -82,10 +87,10 @@
       alvo.replaceChildren(lista);
     }
     itens.forEach((d, k) => {
-      const [nome, barra, valor] = [...lista.children[k].children];
+      const [nome, barra, valor2] = [...lista.children[k].children];
       nome.textContent = d.nome;
       if (d.nota) nome.append(el("small", d.nota));
-      valor.textContent = d.texto;
+      valor2.textContent = d.texto;
       barra.className = d.forte === false ? "fraca" : "";
       barra.style.setProperty("--v", String(teto ? d.valor / teto : 0));
     });

@@ -1,15 +1,22 @@
 /**
  * Abertura: um osciloscópio com a energia que alimenta o site.
  * Na rede, a onda é uma senoide. Na bateria, um nobreak comum entrega uma onda
- * em degraus, e é isso que aparece. O valor é calculado pelo instante em que o
- * sinal "passou", então a troca atravessa a tela da direita para a esquerda.
+ * em degraus. Enquanto o visitante não mexe, a tela alterna as três formas.
+ * O valor é calculado pelo instante em que o sinal "passou", então a troca
+ * atravessa a tela da direita para a esquerda.
  */
+import { FORMAS, Forma, valor } from '../calculos/onda';
 import { $, ajustar, animar, calmo } from './base';
 
-type Fonte = 'rede' | 'bateria';
 const AUTONOMIA = 24,
-  VELOCIDADE = 230,
-  OMEGA = 2.5;
+  OMEGA = 2.5,
+  PASSEIO = 6; // segundos em cada forma, até o visitante escolher
+
+const EXPLICA: Record<Forma, string> = {
+  senoidal: 'Sobe e desce sem degrau. É a onda da tomada e dos nobreaks mais completos.',
+  quadrada: 'Salta direto do positivo para o negativo. É simples de gerar, mas motores esquentam mais com ela.',
+  degraus: 'A quadrada com uma pausa no zero, para se aproximar da senoide. É comum em nobreaks de escritório.',
+};
 
 export function iniciarEnergia() {
   const c = $<HTMLCanvasElement>('onda'),
@@ -17,20 +24,29 @@ export function iniciarEnergia() {
     chave = $<HTMLButtonElement>('chave'),
     estado = $('estado-energia'),
     carga = $('carga'),
-    texto = $('carga-texto');
+    texto = $('carga-texto'),
+    explica = $('onda-texto'),
+    botoes = new Map(FORMAS.map(f => [f, $<HTMLButtonElement>('onda-' + f)]));
   let [g, l, h] = ajustar(c);
   new ResizeObserver(() => {
     [g, l, h] = ajustar(c);
   }).observe(c);
-  const trocas: { t: number; f: Fonte }[] = [{ t: -99, f: 'rede' }];
+  const trocas: { t: number; f: Forma }[] = [{ t: -99, f: 'senoidal' }];
   let agora = 0,
     nivel = 1,
-    mx = -999;
-  const fonte = () => trocas[trocas.length - 1].f;
-  const trocar = (f: Fonte) => {
-    trocas.push({ t: agora, f });
+    mx = -999,
+    caiu = false,
+    passeando = !calmo;
+  const formar = (f: Forma) => {
+    trocas.push({ t: calmo ? -98 : agora, f });
     if (trocas.length > 12) trocas.shift();
-    const caiu = f === 'bateria';
+    botoes.forEach((b, nome) => b.setAttribute('aria-pressed', String(nome === f)));
+    explica.textContent = EXPLICA[f];
+  };
+  const alimentar = (bateria: boolean) => {
+    caiu = bateria;
+    passeando = false;
+    formar(caiu ? 'degraus' : 'senoidal');
     palco.classList.toggle('na-bateria', caiu);
     chave.setAttribute('aria-checked', String(!caiu));
     $('chave-nome').textContent = caiu ? 'Religar a energia' : 'Cortar a energia';
@@ -38,7 +54,13 @@ export function iniciarEnergia() {
       ? 'A energia caiu. O site continua, agora na bateria.'
       : 'Energia normal. Experimente cortar.';
   };
-  chave.onclick = () => trocar(fonte() === 'rede' ? 'bateria' : 'rede');
+  chave.onclick = () => alimentar(!caiu);
+  botoes.forEach((b, f) => {
+    b.onclick = () => {
+      passeando = false;
+      formar(f);
+    };
+  });
   palco.addEventListener('pointermove', e => {
     mx = e.clientX;
   });
@@ -46,34 +68,63 @@ export function iniciarEnergia() {
     mx = -999;
   });
 
-  const sinal = (t: number) => {
+  /** Valor da onda no instante t. O mouse só puxa a senoide: esticar a quadrada entortaria o topo dela. */
+  const sinal = (t: number, perto: number) => {
     let i = trocas.length - 1;
     while (i && trocas[i].t > t) i--;
-    const { t: desde, f } = trocas[i],
-      s = Math.sin(t * OMEGA);
-    if (t - desde < 0.16 && i) return s * 0.12 * Math.sin(t * 90); // o instante da troca
-    return f === 'rede' ? s : Math.abs(s) < 0.4 ? 0 : Math.sign(s) * 0.8;
+    const { t: desde, f } = trocas[i];
+    if (!calmo && t - desde < 0.16 && i) return Math.sin(t * OMEGA) * 0.12 * Math.sin(t * 90); // o instante da troca
+    return valor(f, t * OMEGA) * (f === 'senoidal' ? 0.76 + 0.24 * perto : 0.76);
   };
   animar(c, dt => {
     if (!calmo) agora += dt;
     else agora = Math.max(agora, 40);
-    nivel = Math.max(0, Math.min(1, nivel + (fonte() === 'bateria' ? -dt / AUTONOMIA : dt / 5)));
+    const atual = trocas[trocas.length - 1];
+    if (passeando && agora - Math.max(0, atual.t) > PASSEIO)
+      formar(FORMAS[(FORMAS.indexOf(atual.f) + 1) % FORMAS.length]);
+    nivel = Math.max(0, Math.min(1, nivel + (caiu ? -dt / AUTONOMIA : dt / 5)));
     carga.style.setProperty('--n', nivel * 100 + '%');
     texto.textContent = `Bateria em ${Math.round(nivel * 100)}%`;
-    if (!nivel && fonte() === 'bateria') trocar('rede');
+    if (!nivel && caiu) alimentar(false);
     const grosso = Math.max(7, Math.min(15, l / 95)),
-      amp = h / 2 - grosso;
+      amp = h / 2 - grosso,
+      velocidade = Math.max(105, Math.min(230, l / 4)), // na tela estreita, comprime para caber mais de um ciclo
+      meio = h / 2,
+      estilo = getComputedStyle(c),
+      positivo = estilo.color,
+      negativo = estilo.getPropertyValue('--negativo');
     g.clearRect(0, 0, l, h);
-    g.strokeStyle = getComputedStyle(c).color;
+    g.fillStyle = positivo;
+    g.fillRect(0, meio - 1, l, 2); // o zero, que separa os dois lados
+    // Uma só curva, pintada com duas cores: a virada do degradê fica exatamente no zero.
+    const lados = g.createLinearGradient(0, 0, 0, h);
+    lados.addColorStop(0.5, positivo);
+    lados.addColorStop(0.5, negativo);
+    g.strokeStyle = lados;
     g.lineWidth = grosso;
     g.lineJoin = 'round';
     g.beginPath();
-    for (let x = -20; x <= l + 20; x += 2) {
+    for (let x = -20; x <= l + 20; x++) {
       const perto = Math.exp(-(((x - mx) / 130) ** 2)),
-        y = h / 2 - sinal(agora - (l - x) / VELOCIDADE) * amp * (0.72 + 0.28 * perto);
+        y = meio - sinal(agora - (l - x) / velocidade, perto) * amp;
       x < -18 ? g.moveTo(x, y) : g.lineTo(x, y);
     }
     g.stroke();
+    // Sinais fixos na borda, sobre um disco, para continuarem legíveis quando a onda passa.
+    const raio = Math.max(13, grosso * 1.15),
+      xs = Math.max(raio + 8, l * 0.05);
+    for (const [y, cor, soma] of [
+      [meio - amp * 0.52, positivo, true],
+      [meio + amp * 0.52, negativo, false],
+    ] as const) {
+      g.fillStyle = cor;
+      g.beginPath();
+      g.arc(xs, y, raio, 0, 7);
+      g.fill();
+      g.fillStyle = estilo.getPropertyValue('--fundo');
+      g.fillRect(xs - raio * 0.55, y - 1.5, raio * 1.1, 3);
+      if (soma) g.fillRect(xs - 1.5, y - raio * 0.55, 3, raio * 1.1);
+    }
   });
   if (calmo) agora = 40;
 }

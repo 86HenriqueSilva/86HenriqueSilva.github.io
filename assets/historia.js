@@ -193,60 +193,110 @@
     });
   }
 
+  // src/calculos/onda.ts
+  var FORMAS = ["senoidal", "quadrada", "degraus"];
+  var PAUSA = 0.4;
+  var PARTE_LIGADA = 1 - 2 * Math.asin(PAUSA) / Math.PI;
+  var PICO_QUADRADA = Math.SQRT1_2;
+  var PICO_DEGRAUS = Math.sqrt(0.5 / PARTE_LIGADA);
+  function valor(forma, angulo) {
+    const s = Math.sin(angulo);
+    if (forma === "senoidal") return s;
+    if (forma === "quadrada") return s < 0 ? -PICO_QUADRADA : PICO_QUADRADA;
+    return Math.abs(s) < PAUSA ? 0 : Math.sign(s) * PICO_DEGRAUS;
+  }
+
   // src/nucleo/energia.ts
   var AUTONOMIA = 24;
-  var VELOCIDADE = 230;
   var OMEGA = 2.5;
+  var PASSEIO = 6;
+  var EXPLICA = {
+    senoidal: "Sobe e desce sem degrau. É a onda da tomada e dos nobreaks mais completos.",
+    quadrada: "Salta direto do positivo para o negativo. É simples de gerar, mas motores esquentam mais com ela.",
+    degraus: "A quadrada com uma pausa no zero, para se aproximar da senoide. É comum em nobreaks de escritório."
+  };
   function iniciarEnergia() {
-    const c = $("onda"), palco = $("abertura"), chave = $("chave"), estado = $("estado-energia"), carga = $("carga"), texto = $("carga-texto");
+    const c = $("onda"), palco = $("abertura"), chave = $("chave"), estado = $("estado-energia"), carga = $("carga"), texto = $("carga-texto"), explica = $("onda-texto"), botoes = new Map(FORMAS.map((f) => [f, $("onda-" + f)]));
     let [g, l, h] = ajustar(c);
     new ResizeObserver(() => {
       [g, l, h] = ajustar(c);
     }).observe(c);
-    const trocas = [{ t: -99, f: "rede" }];
-    let agora = 0, nivel = 1, mx = -999;
-    const fonte = () => trocas[trocas.length - 1].f;
-    const trocar = (f) => {
-      trocas.push({ t: agora, f });
+    const trocas = [{ t: -99, f: "senoidal" }];
+    let agora = 0, nivel = 1, mx = -999, caiu = false, passeando = !calmo;
+    const formar = (f) => {
+      trocas.push({ t: calmo ? -98 : agora, f });
       if (trocas.length > 12) trocas.shift();
-      const caiu = f === "bateria";
+      botoes.forEach((b, nome) => b.setAttribute("aria-pressed", String(nome === f)));
+      explica.textContent = EXPLICA[f];
+    };
+    const alimentar = (bateria) => {
+      caiu = bateria;
+      passeando = false;
+      formar(caiu ? "degraus" : "senoidal");
       palco.classList.toggle("na-bateria", caiu);
       chave.setAttribute("aria-checked", String(!caiu));
       $("chave-nome").textContent = caiu ? "Religar a energia" : "Cortar a energia";
       estado.textContent = caiu ? "A energia caiu. O site continua, agora na bateria." : "Energia normal. Experimente cortar.";
     };
-    chave.onclick = () => trocar(fonte() === "rede" ? "bateria" : "rede");
+    chave.onclick = () => alimentar(!caiu);
+    botoes.forEach((b, f) => {
+      b.onclick = () => {
+        passeando = false;
+        formar(f);
+      };
+    });
     palco.addEventListener("pointermove", (e) => {
       mx = e.clientX;
     });
     palco.addEventListener("pointerleave", () => {
       mx = -999;
     });
-    const sinal = (t) => {
+    const sinal = (t, perto) => {
       let i = trocas.length - 1;
       while (i && trocas[i].t > t) i--;
-      const { t: desde, f } = trocas[i], s = Math.sin(t * OMEGA);
-      if (t - desde < 0.16 && i) return s * 0.12 * Math.sin(t * 90);
-      return f === "rede" ? s : Math.abs(s) < 0.4 ? 0 : Math.sign(s) * 0.8;
+      const { t: desde, f } = trocas[i];
+      if (!calmo && t - desde < 0.16 && i) return Math.sin(t * OMEGA) * 0.12 * Math.sin(t * 90);
+      return valor(f, t * OMEGA) * (f === "senoidal" ? 0.76 + 0.24 * perto : 0.76);
     };
     animar(c, (dt) => {
       if (!calmo) agora += dt;
       else agora = Math.max(agora, 40);
-      nivel = Math.max(0, Math.min(1, nivel + (fonte() === "bateria" ? -dt / AUTONOMIA : dt / 5)));
+      const atual = trocas[trocas.length - 1];
+      if (passeando && agora - Math.max(0, atual.t) > PASSEIO)
+        formar(FORMAS[(FORMAS.indexOf(atual.f) + 1) % FORMAS.length]);
+      nivel = Math.max(0, Math.min(1, nivel + (caiu ? -dt / AUTONOMIA : dt / 5)));
       carga.style.setProperty("--n", nivel * 100 + "%");
       texto.textContent = `Bateria em ${Math.round(nivel * 100)}%`;
-      if (!nivel && fonte() === "bateria") trocar("rede");
-      const grosso = Math.max(7, Math.min(15, l / 95)), amp = h / 2 - grosso;
+      if (!nivel && caiu) alimentar(false);
+      const grosso = Math.max(7, Math.min(15, l / 95)), amp = h / 2 - grosso, velocidade = Math.max(105, Math.min(230, l / 4)), meio = h / 2, estilo = getComputedStyle(c), positivo = estilo.color, negativo = estilo.getPropertyValue("--negativo");
       g.clearRect(0, 0, l, h);
-      g.strokeStyle = getComputedStyle(c).color;
+      g.fillStyle = positivo;
+      g.fillRect(0, meio - 1, l, 2);
+      const lados = g.createLinearGradient(0, 0, 0, h);
+      lados.addColorStop(0.5, positivo);
+      lados.addColorStop(0.5, negativo);
+      g.strokeStyle = lados;
       g.lineWidth = grosso;
       g.lineJoin = "round";
       g.beginPath();
-      for (let x = -20; x <= l + 20; x += 2) {
-        const perto = Math.exp(-(((x - mx) / 130) ** 2)), y = h / 2 - sinal(agora - (l - x) / VELOCIDADE) * amp * (0.72 + 0.28 * perto);
+      for (let x = -20; x <= l + 20; x++) {
+        const perto = Math.exp(-(((x - mx) / 130) ** 2)), y = meio - sinal(agora - (l - x) / velocidade, perto) * amp;
         x < -18 ? g.moveTo(x, y) : g.lineTo(x, y);
       }
       g.stroke();
+      const raio = Math.max(13, grosso * 1.15), xs = Math.max(raio + 8, l * 0.05);
+      for (const [y, cor, soma] of [
+        [meio - amp * 0.52, positivo, true],
+        [meio + amp * 0.52, negativo, false]
+      ]) {
+        g.fillStyle = cor;
+        g.beginPath();
+        g.arc(xs, y, raio, 0, 7);
+        g.fill();
+        g.fillStyle = estilo.getPropertyValue("--fundo");
+        g.fillRect(xs - raio * 0.55, y - 1.5, raio * 1.1, 3);
+        if (soma) g.fillRect(xs - 1.5, y - raio * 0.55, 3, raio * 1.1);
+      }
     });
     if (calmo) agora = 40;
   }
@@ -659,7 +709,7 @@
   }
 
   // src/componentes/trajetoria.ts
-  var FORMAS = {
+  var FORMAS2 = {
     circuito: (u) => [0, 0.8, 0.8, -0.5, -0.5, 0.5, 0.5, 0][Math.min(7, Math.floor(u * 8))],
     senoide: (u) => Math.sin(u * Math.PI * 6),
     pulso: (u) => {
@@ -679,7 +729,7 @@
       svg.setAttribute("viewBox", `0 0 ${larg} ${alto}`);
       let d = `M${meio} 0`;
       fases.forEach((f) => {
-        const r = f.getBoundingClientRect(), y0 = r.top - topo, faixa = Math.min(r.height * 0.72, 330), forma = FORMAS[f.dataset.onda];
+        const r = f.getBoundingClientRect(), y0 = r.top - topo, faixa = Math.min(r.height * 0.72, 330), forma = FORMAS2[f.dataset.onda];
         d += `L${meio} ${y0.toFixed(1)}`;
         const n = 150;
         for (let i = 0; i <= n; i++)

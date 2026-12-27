@@ -46,7 +46,7 @@
    "nome": "Suporte Técnico",
    "cargo": "Suporte Técnico",
    "frase": "Resolvo o chamado e depois vou atrás da causa.",
-   "resumo": "Atendo usuários em 1º e 2º níveis em um hospital, com sistemas, impressão, rede e equipamentos. Já passei por construção civil e atendi clientes por conta própria.",
+   "resumo": "Atendo usuários em 1º nível em um hospital, com sistemas, impressão e equipamentos. Já passei por construção civil e atendi clientes por conta própria.",
    "focos": [
     "suporte",
     "auto"
@@ -57,8 +57,8 @@
    ],
    "forcas": [
     [
-     "Dois níveis de atendimento",
-     "Suporte ao MV SOUL em 1º e 2º níveis, todos os dias."
+     "Linha de frente em hospital",
+     "Suporte de 1º nível ao MV SOUL, em regime de plantão."
     ],
     [
      "Visão do todo",
@@ -75,7 +75,7 @@
     "chamados"
    ],
    "competencias": [
-    "Atendimento em 1º e 2º níveis",
+    "Atendimento em 1º nível",
     "MV SOUL, GLPI e ERP TOTVS",
     "Windows, Linux e Active Directory",
     "Redes e impressão",
@@ -87,7 +87,7 @@
    "nome": "Helpdesk",
    "cargo": "Analista de Helpdesk",
    "frase": "Do outro lado do chamado tem uma pessoa tentando trabalhar.",
-   "resumo": "Atendo equipes de um hospital em 1º e 2º níveis. Também treinei equipes de clientes como consultor, e isso me ensinou a explicar sem complicar.",
+   "resumo": "Atendo equipes de um hospital em 1º nível. Também treinei equipes de clientes como consultor, e isso me ensinou a explicar sem complicar.",
    "focos": [
     "suporte",
     "auto"
@@ -103,7 +103,7 @@
     ],
     [
      "Conheço o balcão",
-     "Atendimento diário em 1º e 2º níveis no hospital."
+     "Atendimento de 1º nível no hospital, em regime de plantão."
     ],
     [
      "Chamado bem registrado",
@@ -127,7 +127,7 @@
    "nome": "Analista de Suporte",
    "cargo": "Analista de Suporte",
    "frase": "Quando o chamado se repete, eu automatizo.",
-   "resumo": "Uno atendimento de 1º e 2º níveis, servidores e programação. No hospital onde trabalho, uso Python e PowerShell para tirar tarefas repetitivas da equipe.",
+   "resumo": "Atendo em 1º nível e uso programação para ir além do chamado. No hospital onde trabalho, criei o servidor de impressão e automações em Python e PowerShell.",
    "focos": [
     "suporte",
     "auto",
@@ -145,7 +145,7 @@
     ],
     [
      "Servidor e usuário",
-     "Atendo a ponta e mantenho o que está por trás."
+     "Atendo a ponta e criei o servidor por onde passa a impressão."
     ],
     [
      "Sistema de saúde",
@@ -158,7 +158,7 @@
     "chamados"
    ],
    "competencias": [
-    "Suporte em 1º e 2º níveis",
+    "Suporte em 1º nível",
     "Python, Selenium e PowerShell",
     "Ubuntu Server, Windows Server e Active Directory",
     "MV SOUL, GLPI e ERP TOTVS",
@@ -170,7 +170,7 @@
    "nome": "Analista de TI",
    "cargo": "Analista de TI",
    "frase": "Eu testo a queda antes que ela aconteça.",
-   "resumo": "Construo e mantenho servidores Linux, cuido de redes, cópias de segurança e recuperação. Fui analista em saúde e construção civil e sou certificado em Oracle Cloud.",
+   "resumo": "Monto servidores Linux em projetos próprios e já administrei servidores e redes de clientes. Fui analista em saúde e construção civil e sou certificado em Oracle Cloud.",
    "focos": [
     "infra",
     "auto"
@@ -385,7 +385,7 @@
    "titulo": "Técnico de Informática, Hospital Nossa Senhora das Graças (Hospital Alfa), FGH",
    "itens": [
     [
-     "Atendo o MV SOUL em 1º e 2º níveis e dou suporte a usuários, impressão e equipamentos.",
+     "Atendo usuários em 1º nível, de plantão: MV SOUL, impressão e equipamentos.",
      [
       "suporte"
      ]
@@ -398,14 +398,14 @@
      ]
     ],
     [
-     "Reconstruí o servidor de impressão, com painel de contagem por impressora, setor e usuário.",
+     "Criei, como projeto interno, o nvCUPS: servidor de impressão com painel por impressora, setor e usuário.",
      [
       "infra",
       "dados"
      ]
     ],
     [
-     "Apoio servidores, redes e Active Directory, e executei um teste de recuperação ao vivo.",
+     "Ensaiei ao vivo a recuperação do nvCUPS, com a réplica assumindo a impressão.",
      [
       "infra"
      ]

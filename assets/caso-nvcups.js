@@ -30,6 +30,11 @@
     });
   }
 
+  // src/calculos/onda.ts
+  var PAUSA = 0.4;
+  var PARTE_LIGADA = 1 - 2 * Math.asin(PAUSA) / Math.PI;
+  var PICO_DEGRAUS = Math.sqrt(0.5 / PARTE_LIGADA);
+
   // src/nucleo/base.ts
   var $ = (id) => document.getElementById(id);
   var calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;

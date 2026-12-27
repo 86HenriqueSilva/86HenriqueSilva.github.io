@@ -12,6 +12,7 @@ async function importar(caminho) {
 
 const margem = await importar('src/calculos/margem.ts');
 const relevancia = await importar('src/calculos/relevancia.ts');
+const onda = await importar('src/calculos/onda.ts');
 const curriculo = JSON.parse(readFileSync('dados/curriculo.json', 'utf8'));
 
 const REAL = { mix: 15, preco: 6, desconto: 5, custo: 8 };
@@ -57,5 +58,20 @@ test('em toda vaga, toda experiência mostra ao menos um item', () => {
 test('toda vaga cita apenas projetos cadastrados', () => {
   for (const vaga of curriculo.vagas) {
     for (const projeto of vaga.projetos) assert.ok(curriculo.projetos[projeto], `${vaga.id}: ${projeto}`);
+  }
+});
+
+test('as três ondas têm o mesmo valor eficaz e o mesmo tanto de positivo e negativo', () => {
+  const PASSOS = 100000;
+  for (const forma of onda.FORMAS) {
+    let soma = 0;
+    let quadrados = 0;
+    for (let i = 0; i < PASSOS; i++) {
+      const v = onda.valor(forma, ((i + 0.5) / PASSOS) * 2 * Math.PI);
+      soma += v;
+      quadrados += v * v;
+    }
+    assert.ok(Math.abs(soma / PASSOS) < 1e-6, forma);
+    assert.ok(Math.abs(Math.sqrt(quadrados / PASSOS) - Math.SQRT1_2) < 1e-3, forma);
   }
 });

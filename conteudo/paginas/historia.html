@@ -1,6 +1,14 @@
 <header class="abertura" id="abertura">
   <h1>Comecei consertando nobreak. Sigo sem deixar nada parar.</h1>
-  <canvas id="onda" role="img" aria-label="Onda da energia elétrica que alimenta o site"></canvas>
+  <canvas id="onda" role="img" aria-label="Onda da energia elétrica que alimenta o site, com o lado positivo acima do zero e o negativo abaixo"></canvas>
+  <div class="ondas">
+    <div role="group" aria-label="Forma da onda">
+      <button id="onda-senoidal" aria-pressed="true">Senoidal</button>
+      <button id="onda-quadrada" aria-pressed="false">Quadrada</button>
+      <button id="onda-degraus" aria-pressed="false">Semissenoidal</button>
+    </div>
+    <p id="onda-texto">Sobe e desce sem degrau. É a onda da tomada e dos nobreaks mais completos.</p>
+  </div>
   <div class="rodape-abertura">
     <div>
       <p class="lead">Edson Henrique Ferreira da Silva. Infraestrutura, automação e dados, em busca de conhecimento
@@ -22,7 +30,7 @@
       <h2>Prazer, Henrique.</h2>
       <p>Sou de Pernambuco e trabalho com tecnologia desde 2008. O primeiro aparelho que aprendi a consertar foi um
         nobreak, e a missão dele virou a minha: quando algo falha, o resto continua.</p>
-      <p>Hoje faço isso com servidores que se recuperam sozinhos, rotinas automáticas e dados que ajudam a decidir.
+      <p>Hoje faço isso com projetos que se recuperam sozinhos, rotinas automáticas e dados que ajudam a decidir.
         Acredito em software livre e em compartilhar o que se aprende.</p>
       <a class="btn azul" href="https://www.linkedin.com/in/henriquesilvatech/">LinkedIn</a><a class="btn escuro" href="https://github.com/86HenriqueSilva">GitHub</a>
     </div>
@@ -83,8 +91,9 @@
         <li class="fase" data-onda="dados">
         <p class="ano">2024 até hoje</p>
         <h3>Hospital Nossa Senhora das Graças (Hospital Alfa), FGH</h3>
-        <p>Técnico de informática. Atendo o MV SOUL, cuido de servidores e automatizo o que se repete. A próxima
-          seção mostra como.</p>
+        <p>Técnico de informática de plantão, no atendimento de primeiro nível: MV SOUL, impressão e equipamentos.
+          Não cuido dos servidores do hospital, mas implementei um deles: o nvCUPS, em Ubuntu Server e Python, no lugar
+          de um sistema antigo em CentOS. A próxima seção mostra o resultado.</p>
         </li>
       </ol>
     </div>
