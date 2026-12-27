@@ -11,7 +11,8 @@ Estudos de caso em dados, automação em ambiente hospitalar e um currículo que
 | `index.html` | Apresentação, estudos, currículo por vaga, competências, experiência e formação |
 | `caso-cancelamento.html` | Quem vai cancelar? Base pública, SQL, filtros e recomendação |
 | `caso-impressao.html` | Onde poupar papel? Dados simulados |
-| `caso-margem.html`, `caso-ponto.html` | Por que o lucro caiu? Dados simulados, com valor de Shapley |
+| `caso-ponto.html` | Bateu ou não bateu o ponto? Dados simulados, SQL em três fontes |
+| `caso-margem.html` | Por que o lucro caiu? Dados simulados, com valor de Shapley |
 | `caso-nvcups.html` | Estudo de engenharia do nvCUPS |
 | `historia.html` | Minha trajetória, em uma página interativa |
 | `dulce.html`, `aton.html`, `nvcups.html`, `homelab.html`, `plantao.html`, `laboratorio.html` | Projetos e demonstrações |
