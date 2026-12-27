@@ -1,6 +1,7 @@
 /** Página do plantão: um computador compartilhado, com o sistema preso em contas bloqueadas, para o visitante liberar. */
 import { Conta, presas } from '../calculos/sessoes';
 import { $, el } from '../nucleo/base';
+import { iniciarMonitor } from '../componentes/monitor';
 import { iniciarContato } from '../nucleo/contato';
 import { iniciarNobreak } from '../nucleo/energia';
 
@@ -67,5 +68,6 @@ function iniciarEstacao() {
   recomecar();
 }
 iniciarEstacao();
+iniciarMonitor();
 iniciarContato();
 iniciarNobreak();

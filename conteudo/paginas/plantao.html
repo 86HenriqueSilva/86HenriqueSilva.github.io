@@ -82,6 +82,22 @@
       entre outros. Quem atende depois já começa sabendo.</p>
   </div>
 </section>
+<section class="band grafite" id="monitor">
+  <div class="in">
+    <div class="cab">
+      <h2>O relógio responde. Então por que não funciona?</h2>
+      <p>Os relógios de ponto perdiam a comunicação sem padrão. Escrevi um monitor que testa cada um a cada dois
+        segundos, de duas formas: o aparelho está vivo? E o serviço dele atende?</p>
+    </div>
+    <div class="limite" role="group" aria-label="Horário">
+      <span>Escolha o horário</span>
+      <div id="momentos"></div>
+    </div>
+    <pre tabindex="0" aria-label="Monitor dos relógios de ponto"><code id="monitor-tela"></code></pre>
+    <p id="monitor-leitura" class="leitura-monitor" aria-live="polite"></p>
+    <p class="nota">Reconstruído a partir de um caso de 5 de novembro de 2026, com nomes e endereços fictícios.</p>
+  </div>
+</section>
 <section class="band" id="ferramentas">
   <div class="in">
     <div class="cab">
@@ -151,7 +167,7 @@
       <div>
         <h3>Qual relógio de ponto parou?</h3>
         <p>Um programa em Python testa cada relógio na rede, pelo endereço e pela porta, e mostra quem não
-          responde.</p>
+          responde. <a href="#monitor">Ver o monitor</a></p>
       </div>
       </li>
       <li><b>Dezembro de 2026</b>

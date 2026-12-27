@@ -648,3 +648,49 @@ pre code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.limite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.limite div {
+  display: flex;
+  gap: 18px;
+}
+.limite button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.limite button[aria-pressed='true'] {
+  border-color: var(--sun);
+}
+#monitor-tela .bom {
+  color: #6ee7a8;
+}
+#monitor-tela .meio {
+  color: #ffcb0c;
+}
+#monitor-tela .mau {
+  color: #ff9c91;
+}
+.leitura-monitor {
+  margin-top: 18px;
+  max-width: 60ch;
+  min-height: 3em;
+  font-size: 20px;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  #monitor-tela {
+    font-size: 12px;
+  }
+}

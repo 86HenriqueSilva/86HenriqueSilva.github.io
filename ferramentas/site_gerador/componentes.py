@@ -26,12 +26,23 @@ def competencias() -> str:
     return "\n".join(grupo(g) for g in ler_json("competencias"))
 
 
+def _lista(emprego: dict) -> str:
+    itens = "".join(f"<li>{atividade}</li>" for atividade in emprego["atividades"])
+    titulo = "O que faço lá" if emprego["periodo"].endswith("hoje") else "O que fiz lá"
+    return f'<details class="feitos"><summary>{titulo}</summary><ul>{itens}</ul></details>'
+
+
 def experiencia() -> str:
     return "\n".join(
         f"<li><b>{e['periodo']}</b><div><h3>{e['cargo']}</h3>"
-        f'<p class="onde">{e["local"]}</p><p>{e["resumo"]}</p></div></li>'
+        f'<p class="onde">{e["local"]}</p><p>{e["resumo"]}</p>{_lista(e)}</div></li>'
         for e in ler_json("experiencia")
     )
+
+
+def atividades() -> dict[str, str]:
+    """As mesmas atividades, uma lista por emprego, para encaixar na página da história: {{feitos_ior}} e outros."""
+    return {f"feitos_{e['id']}": _lista(e) for e in ler_json("experiencia")}
 
 
 def controles() -> str:

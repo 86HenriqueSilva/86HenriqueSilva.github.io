@@ -391,6 +391,12 @@
      ]
     ],
     [
+     "Faço triagem de chamados, ajuste de perfis de usuários e manutenção preventiva e corretiva.",
+     [
+      "suporte"
+     ]
+    ],
+    [
      "Automatizo rotinas com Python e PowerShell, como ordens de serviço no GLPI e avisos sonoros.",
      [
       "auto",
@@ -420,7 +426,7 @@
    "titulo": "Estágio em Análise e Desenvolvimento de Sistemas, Gruner",
    "itens": [
     [
-     "Automatizei em dupla, com Python e Pandas, o relatório de faturamento, padronizando itens e regras de cobrança.",
+     "Coletei, tratei e padronizei dados de faturamento com Python e Pandas, automatizando em dupla o relatório.",
      [
       "dados",
       "auto"
@@ -480,6 +486,12 @@
      [
       "suporte"
      ]
+    ],
+    [
+     "Administrei redes e servidores Windows e Linux e controlei o patrimônio de TI.",
+     [
+      "infra"
+     ]
     ]
    ]
   },
@@ -501,6 +513,13 @@
      [
       "suporte",
       "infra"
+     ]
+    ],
+    [
+     "Analisei guias médicas e o processo de faturamento e apoiei a integração entre sistemas.",
+     [
+      "dados",
+      "suporte"
      ]
     ]
    ]

@@ -70,6 +70,7 @@ class Montador:
             "experiencia": c.experiencia,
             "controles": c.controles,
             "convite": lambda: c.convite(self.site, pagina),
+            **{nome: (lambda lista=lista: lista) for nome, lista in c.atividades().items()},
         }
         return preencher(texto, {nome: fabricas[nome]() for nome in set(MARCADOR.findall(texto))})
 

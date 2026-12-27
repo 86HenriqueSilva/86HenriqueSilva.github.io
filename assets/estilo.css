@@ -1787,3 +1787,23 @@ code {
   left: 8px;
   top: 8px;
 }
+
+/* Atividades de cada emprego */
+.feitos {
+  margin-top: 8px;
+}
+.feitos summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 9px 0;
+}
+.feitos ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.feitos li {
+  display: list-item;
+  padding: 3px 0;
+  border: 0;
+}

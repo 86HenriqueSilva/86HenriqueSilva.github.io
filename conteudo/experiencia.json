@@ -1,38 +1,81 @@
 [
   {
+    "id": "fgh",
     "periodo": "2024 até hoje",
     "cargo": "Técnico de informática",
     "local": "Hospital Nossa Senhora das Graças (Hospital Alfa), FGH",
-    "resumo": "Atendo usuários em 1º nível, de plantão. Por iniciativa própria, criei o nvCUPS e automatizei os avisos sonoros. Contribuí para a acreditação ONA Nível 1."
+    "resumo": "Atendo usuários em 1º nível, de plantão. Por iniciativa própria, criei o nvCUPS e automatizei os avisos sonoros. Contribuí para a acreditação ONA Nível 1.",
+    "atividades": [
+      "Atendo equipes clínicas e administrativas, em regime de plantão.",
+      "Faço a triagem dos chamados e procuro a causa do problema.",
+      "Ajusto perfis de usuários no MV SOUL.",
+      "Faço manutenção preventiva e corretiva de computadores e equipamentos.",
+      "Escrevo scripts em Python e PowerShell para tarefas que se repetem.",
+      "Documento procedimentos para a equipe repetir com segurança."
+    ]
   },
   {
+    "id": "gruner",
     "periodo": "2023",
     "cargo": "Estágio em sistemas",
     "local": "Gruner",
-    "resumo": "Automatizei em dupla o relatório de faturamento, com Python e Pandas."
+    "resumo": "Automatizei em dupla o relatório de faturamento, com Python e Pandas.",
+    "atividades": [
+      "Coletei e tratei dados de faturamento.",
+      "Padronizei itens e regras de cobrança com Python e Pandas.",
+      "Explorei os dados para achar padrões e erros.",
+      "Levantei requisitos e testei software."
+    ]
   },
   {
+    "id": "hinfo",
     "periodo": "2017 a 2023",
     "cargo": "Consultor por conta própria",
     "local": "H.info",
-    "resumo": "Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte."
+    "resumo": "Minha empresa, já encerrada. Infraestrutura para pequenas e médias empresas, também na pandemia: cabeamento, câmeras, firewall pfSense, servidores e suporte.",
+    "atividades": [
+      "Dei manutenção em computadores e notebooks.",
+      "Instalei cabeamento de rede, câmeras e firewall pfSense.",
+      "Administrei servidores e redes, em Windows e Linux.",
+      "Usei AWS e Docker em soluções para clientes.",
+      "Treinei usuários e equipes.",
+      "Atendi também durante a pandemia."
+    ]
   },
   {
+    "id": "pontoforte",
     "periodo": "2013 a 2016",
     "cargo": "Analista de TI",
     "local": "Ponto Forte Construções, filial Recife",
-    "resumo": "Implantei o firewall pfSense e cuidei de servidores e ERP."
+    "resumo": "Implantei o firewall pfSense e cuidei de servidores e ERP.",
+    "atividades": [
+      "Administrei redes e servidores Windows e Linux.",
+      "Implantei e cuidei do firewall pfSense, com VPN e balanceamento de carga.",
+      "Dei suporte a computadores, notebooks e ao ERP TOTVS.",
+      "Cuidei de câmeras e telefonia.",
+      "Controlei os equipamentos e o patrimônio de TI."
+    ]
   },
   {
+    "id": "ior",
     "periodo": "2010 a 2013",
     "cargo": "Analista de sistemas",
     "local": "Instituto de Olhos do Recife",
-    "resumo": "Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde."
+    "resumo": "Validei cobranças em XML, nos padrões TISS e TUSS, e mantive os dados dos sistemas de saúde.",
+    "atividades": [
+      "Cuidei da rede e dos sistemas de saúde.",
+      "Mantive atualizadas as tabelas dos sistemas.",
+      "Analisei guias médicas e o processo de faturamento.",
+      "Preparei e validei arquivos de cobrança em XML, nos padrões TISS e TUSS.",
+      "Apoiei a integração entre sistemas."
+    ]
   },
   {
+    "id": "tamar",
     "periodo": "2008 a 2010",
     "cargo": "Técnico de bancada",
     "local": "Tamar Informática",
-    "resumo": "Comecei pelo conserto de nobreaks."
+    "resumo": "Comecei pelo conserto de nobreaks.",
+    "atividades": ["Consertei nobreaks.", "Fiz manutenção de computadores e eletrônicos em assistência técnica."]
   }
 ]
